@@ -1,3 +1,4 @@
+import { collectOverviews } from '@rijkshuisstijl-community/build-utils-css/collect-overviews';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -22,7 +23,17 @@ const webpackStyleImporter = {
   },
 };
 
+// Aggregate the component-overview.json files of all CSS component packages into
+// dist/component-overviews.json, both for `vite build` and (on every rebuild) `vite build --watch`.
+const collectOverviewsPlugin = () => ({
+  name: 'collect-component-overviews',
+  async writeBundle() {
+    await collectOverviews(__dirname);
+  },
+});
+
 export default defineConfig({
+  plugins: [collectOverviewsPlugin()],
   css: {
     preprocessorOptions: {
       scss: {

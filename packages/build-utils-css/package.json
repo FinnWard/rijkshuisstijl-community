@@ -14,8 +14,10 @@
     "directory": "packages/build-utils-css"
   },
   "bin": {
-    "build-css-package": "./src/index.mjs",
-    "collect-css-overviews": "./src/collect-overviews.mjs"
+    "build-css-package": "./src/index.mjs"
+  },
+  "exports": {
+    "./collect-overviews": "./src/collect-overviews.mjs"
   },
   "scripts": {
     "test": "vitest run"

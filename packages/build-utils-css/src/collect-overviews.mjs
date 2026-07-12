@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -7,13 +6,14 @@ import path from 'node:path';
 const OVERVIEW_FILE = 'dist/component-overview.json';
 const OUTPUT_FILE = 'dist/component-overviews.json';
 
-const collectOverviews = async () => {
-  const packageJson = JSON.parse(await readFile('package.json', 'utf8'));
+export const collectOverviews = async (packageDir = process.cwd()) => {
+  const packageJsonPath = path.join(packageDir, 'package.json');
+  const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf8'));
   const dependencyNames = Object.keys(packageJson.dependencies ?? {}).filter((name) =>
     /^@rijkshuisstijl-community\/.+-css$/.test(name),
   );
 
-  const require = createRequire(path.resolve('package.json'));
+  const require = createRequire(packageJsonPath);
   const overviews = {};
 
   for (const dependencyName of dependencyNames) {
@@ -34,10 +34,9 @@ const collectOverviews = async () => {
     overviews[overview.component] = overview;
   }
 
-  await mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
-  await writeFile(OUTPUT_FILE, `${JSON.stringify(overviews, null, 2)}\n`);
+  const outputFile = path.join(packageDir, OUTPUT_FILE);
+  await mkdir(path.dirname(outputFile), { recursive: true });
+  await writeFile(outputFile, `${JSON.stringify(overviews, null, 2)}\n`);
 
   console.log(`✨ Collected ${Object.keys(overviews).length} component overviews into ${OUTPUT_FILE}`);
 };
-
-await collectOverviews();

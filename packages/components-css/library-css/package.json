@@ -27,7 +27,7 @@
   "scripts": {
     "dev": "vite build --watch",
     "generate": "node src/wrapper/createSpacingCSS.js && prettier --write ./src/wrapper",
-    "build": "pnpm run generate && pnpm run build:css && collect-css-overviews",
+    "build": "pnpm run generate && pnpm run build:css",
     "build:css": "vite build",
     "watch": "vite build --watch"
   },
