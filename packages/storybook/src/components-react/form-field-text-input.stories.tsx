@@ -319,15 +319,15 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
     // TODO: add Figma and NL DesignSystem links
     componentOrigin:
-      'Dit component is overgenomen van de Gemeente Utrecht (daar heeft het de naam FormFieldTextbox), met HTML aanpassingen en styling van de Rijkshuisstijl Community.',
+      'Dit component is overgenomen van de Gemeente Utrecht (daar heet het FormFieldTextbox), met HTML aanpassingen en styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/FormFieldTextInput.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/src/FormFieldTextInput.tsx',
+    website: 'https://rijkshuisstijl-community.nl/form-field-text-input/',
   },
 } satisfies Meta<typeof FormFieldTextInput>;
 

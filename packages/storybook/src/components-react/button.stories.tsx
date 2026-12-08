@@ -2,12 +2,7 @@ import { Button, Icon, IconButton } from '@rijkshuisstijl-community/components-r
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconArrowRight, IconCalendarEvent } from '@tabler/icons-react';
-import readme from '@utrecht/components/button/README.md?raw';
-import anatomyDocs from '@utrecht/components/button/docs/anatomy.nl.md?raw';
-import htmlDocs from '@utrecht/components/button/docs/technology-html.nl.md?raw';
-import visualDesignDocs from '@utrecht/components/button/docs/visual-design.nl.md?raw';
-import wcagDocs from '@utrecht/components/button/docs/wcag.nl.md?raw';
-import rhcReadme from './button.md?raw';
+import readme from './button.md?raw';
 const meta = {
   title: 'Button',
   id: 'rhc-button',
@@ -60,11 +55,12 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: mergeMarkdown([readme, anatomyDocs, visualDesignDocs, htmlDocs, rhcReadme, wcagDocs]),
+        component: mergeMarkdown([readme]),
       },
     },
     github:
       'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/button-react/src/Button.tsx',
+    website: 'https://rijkshuisstijl-community.nl/button/',
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek?node-id=153-1138&p=f&t=bIUNfPQ6Tcm5rDPk-0',
     nldesignsystem: 'https://nldesignsystem.nl/button',

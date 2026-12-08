@@ -87,13 +87,14 @@ const preview: Preview = {
       page: () => {
         const storyParameters: any = useOf<'story'>('story')?.story?.parameters;
         const parameterLabels = {
+          website: 'Richtlijnen op rijkshuisstijl-community.nl',
           nldesignsystem: 'NL Design System',
           figma: 'Figma',
           github: 'GitHub',
         };
         const links = (
           <>
-            {['nldesignsystem', 'figma', 'github']
+            {['website', 'nldesignsystem', 'figma', 'github']
               .filter((parameterKey) => storyParameters?.[parameterKey])
               .map((parameterKey, index) => (
                 <Fragment key={parameterKey}>

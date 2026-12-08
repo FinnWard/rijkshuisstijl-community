@@ -4,7 +4,7 @@ import { mergeCssMeta } from '../helpers/mergeCssMeta';
 
 export default {
   ...mergeCssMeta(reactMeta),
-  title: 'Form field/Form Field Radio',
+  title: 'Form Field/Form Field Radio',
   id: 'css-form-field-radio',
 };
 

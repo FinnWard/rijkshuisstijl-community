@@ -1,5 +1,7 @@
 import { Listbox, ListboxOption } from '@rijkshuisstijl-community/components-react';
+import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
+import readme from './listbox-option.md?raw';
 
 const meta = {
   title: 'Listbox/Listbox Option',
@@ -11,10 +13,15 @@ const meta = {
     'aria-label': 'Listbox option example',
   },
   parameters: {
+    docs: {
+      description: {
+        component: mergeMarkdown([readme]),
+      },
+    },
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Listbox.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/listbox-react/src/Listbox.tsx',
     componentOrigin:
-      'Dit component is overgenomen van de Gemeente Utrecht met styling van de Rijkshuisstijl Community.',
+      'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',
   },
   render: (args) => (
     <Listbox aria-label="Listbox example">

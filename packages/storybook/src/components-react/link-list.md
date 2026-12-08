@@ -1,51 +1,94 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community link list component
+# Rijkshuisstijl Community Link List component
 
-Links met een pijl als voorloopteken worden gebruikt aan het einde van een tekst. Ze verwijzen naar gerelateerde informatie over het onderwerp wat er in de voorafgaande tekst is besproken.
+De `LinkList` is een lijst (`<ul>`) met losse links, elk een `LinkListLink`.
 
-Links zonder pijl als voorloopteken kunnen ook worden gebruikt, deze zijn vaak terug te vinden in footers.
+## Installatie
 
-## Anatomie
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-- `Link:` Een interactief element waarmee de gebruiker naar een andere locatie kan navigeren.
-- `Link List:` Een lijst van meerdere links die samen worden gepresenteerd.
-- `Pijl-icoon:` Een visueel element dat optioneel kan worden toegevoegd aan de links om aan te geven dat ze verwijzen naar aanvullende inhoud.
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/link-list-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-## Usage
+## Gebruik
 
-- In dit voorbeeld worden drie links weergegeven, elk met een pijl-icoon (chevron-right). De links kunnen ook zonder iconen worden weergegeven door de icon prop weg te laten.
+### Eenvoudig voorbeeld
 
-```jsx
-import { Icon } from '@rijkshuisstijl-community/icon-react';
+```tsx
 import { LinkList, LinkListLink } from '@rijkshuisstijl-community/components-react';
 
-<LinkList>
-  <LinkListLink href="#" icon={<Icon icon="chevron-right" />}>
-    Learn about <i lang="fr">joi de vivre</i>, an essential foreign phrase!
-  </LinkListLink>
-  <LinkListLink href="#" icon={<Icon icon="chevron-right" />}>
-    Link 2
-  </LinkListLink>
-  <LinkListLink href="#" icon={<Icon icon="chevron-right" />}>
-    Link 3
-  </LinkListLink>
-</LinkList>;
+export const Voorbeeld = () => (
+  <LinkList>
+    <LinkListLink href="/huurtoeslag/">Huurtoeslag</LinkListLink>
+    <LinkListLink href="/zorgtoeslag/">Zorgtoeslag</LinkListLink>
+  </LinkList>
+);
 ```
 
-## Voorbeelden met verkeerde implementatie
+### Lijst met links
 
-- Link zonder `href` attribuut
+Een pijl voor de link geeft aan dat de link verwijst naar meer informatie over het onderwerp. Zonder pijl gebruik je de lijst bijvoorbeeld in een footer.
 
-```jsx
-<LinkList>
-  <LinkListLink>Invalid Link without href</LinkListLink>
-</LinkList>
+```tsx
+import { Icon, LinkList, LinkListLink } from '@rijkshuisstijl-community/components-react';
+
+export const MetPijl = () => (
+  <LinkList>
+    <LinkListLink href="/huurtoeslag/" icon={<Icon aria-hidden icon="chevron-right" />}>
+      Huurtoeslag
+    </LinkListLink>
+    <LinkListLink href="/zorgtoeslag/" icon={<Icon aria-hidden icon="chevron-right" />}>
+      Zorgtoeslag
+    </LinkListLink>
+  </LinkList>
+);
 ```
 
-- Geen gebruik van LinkList voor de lijst
+### Links in kolommen
 
-```jsx
-<LinkListLink href="#">Link 1</LinkListLink>
-<LinkListLink href="#">Link 2</LinkListLink>
+Zet meerdere lijsten in een [Column Layout](?path=/docs/rhc-columnlayout--docs), elk met een kop.
+
+```tsx
+<ColumnLayout>
+  <section>
+    <Heading level={2}>Toeslagen</Heading>
+    <LinkList>…</LinkList>
+  </section>
+  <section>
+    <Heading level={2}>Belastingen</Heading>
+    <LinkList>…</LinkList>
+  </section>
+</ColumnLayout>
 ```
+
+## Toegankelijkheid in de implementatie
+
+- De lijst is een `<ul>`; schermlezers lezen het aantal links voor (WCAG 1.3.1).
+- Elke link heeft een `href` en een tekst die het doel beschrijft (WCAG 2.4.4).
+- Het icoon is decoratief.
+- Gebruik `lang` op een link of deel van de linktekst in een andere taal (WCAG 3.1.2).
+
+## API Referentie
+
+### LinkList
+
+Overige attributen van `<ul>` worden doorgegeven.
+
+| Prop       | Type        | Default | Beschrijving                   |
+| ---------- | ----------- | ------- | ------------------------------ |
+| `children` | `ReactNode` | -       | De `LinkListLink`-componenten. |
+
+### LinkListLink
+
+Overige attributen van `<a>` worden doorgegeven.
+
+| Prop       | Type        | Default | Beschrijving                                  |
+| ---------- | ----------- | ------- | --------------------------------------------- |
+| `href`     | `string`    | -       | Doel van de link. Verplicht.                  |
+| `icon`     | `ReactNode` | -       | Icoon voor de tekst, meestal `chevron-right`. |
+| `external` | `boolean`   | `false` | Externe link.                                 |
+| `children` | `ReactNode` | -       | Tekst van de link.                            |

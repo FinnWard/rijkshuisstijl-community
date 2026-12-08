@@ -21,9 +21,9 @@ De gebruiker kiest één of meer bestanden met de knop. De gekozen bestanden sta
 
 Vertel vooraf welke bestandstypen zijn toegestaan en hoe groot een bestand mag zijn. Voldoet een bestand niet, dan toont de component een foutmelding bij dat bestand.
 
-### Eigen lijst met bestanden
+### Gekozen bestanden doorgeven
 
-De lijst met gekozen bestanden kan ook op een eigen manier worden getoond, bijvoorbeeld met extra informatie per bestand.
+De gekozen bestanden worden doorgegeven aan het formulier of de applicatie, bijvoorbeeld om ze te uploaden of om ze later in een samenvatting te tonen. Bestanden die de gebruiker al eerder had gekozen, kunnen vooraf in de lijst staan.
 
 ## Zo moet het niet
 

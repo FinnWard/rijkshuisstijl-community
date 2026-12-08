@@ -13,14 +13,14 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structured in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/OrderedList.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/ordered-list-react/src/OrderedList.tsx',
+    website: 'https://rijkshuisstijl-community.nl/ordered-list/',
     nldesignsystem: 'https://nldesignsystem.nl/ordered-list/',
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NL-Design-System----Bibliotheek---Rijkshuisstijl?node-id=823-571',

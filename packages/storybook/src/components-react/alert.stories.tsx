@@ -38,13 +38,13 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: disconnect "Usage" from the current readme, import the readme from Utrecht afterwards and combine with our own Usage
         component: mergeMarkdown([readme]),
       },
     },
     figma: 'https://www.figma.com/design/Q5Imc7Xi9KnBQhcYI3Hytj/NL-Design-System---RHC-Bibliotheek?node-id=1179-3892',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Alert.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/alert-react/src/Alert.tsx',
+    website: 'https://rijkshuisstijl-community.nl/alert/',
     nldesignsystem: 'https://www.nldesignsystem.nl/alert/',
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met HTML aanpassingen en styling van de Rijkshuisstijl Community.',

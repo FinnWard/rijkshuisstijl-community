@@ -1,219 +1,150 @@
 <!-- @license CC0-1.0 -->
 
-# Language Navigation
+# Rijkshuisstijl Community Language Navigation component
 
-The Language Navigation component allows users to switch between different language versions of a page. It's built using a compound component pattern, giving you full control over the structure and styling while maintaining proper accessibility.
+Met de `LanguageNavigation` kiest de gebruiker een andere taal van de pagina. De component bestaat uit vier delen: `LanguageNavigation` (de container met de state), `LanguageNavigation.Trigger`, `LanguageNavigation.Content` en `LanguageNavigation.Item`.
 
-## Usage
+## Installatie
 
-```jsx
-import {
-  LanguageNavigationRoot,
-  LanguageNavigationTrigger,
-  LanguageNavigationContent,
-  LanguageNavigationItem,
-} from '@rijkshuisstijl-community/components-react';
-
-<LanguageNavigationRoot aria-label="Taalkeuze" defaultSelectedLanguage="Nederlands">
-  <LanguageNavigationTrigger />
-  <LanguageNavigationContent>
-    <LanguageNavigationItem lang="nl" languageName="Nederlands" />
-    <LanguageNavigationItem lang="en" languageName="English" localLanguageName="Engels" />
-    <LanguageNavigationItem lang="de" languageName="Deutsch" localLanguageName="Duits" />
-  </LanguageNavigationContent>
-</LanguageNavigationRoot>;
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
 ```
 
-## Compound Components
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/language-navigation-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-The Language Navigation uses a compound component pattern consisting of four parts:
+## Gebruik
 
-| Component                   | Description                                                               |
-| --------------------------- | ------------------------------------------------------------------------- |
-| `LanguageNavigationRoot`    | The container that manages state and provides context to child components |
-| `LanguageNavigationTrigger` | The button that opens/closes the language list                            |
-| `LanguageNavigationContent` | The dropdown container for language options                               |
-| `LanguageNavigationItem`    | Individual language option                                                |
+### Eenvoudig voorbeeld
 
-## Controlled vs Uncontrolled
+```tsx
+import { LanguageNavigation } from '@rijkshuisstijl-community/components-react';
 
-The component supports both controlled and uncontrolled modes:
-
-**Uncontrolled** (default): Use `defaultOpen` and `defaultSelectedLanguage` to set initial values. The component manages its own state internally.
-
-**Controlled**: Use `open`, `onOpenChange`, `selectedLanguage`, and `onLanguageChange` to fully control the state from outside the component.
-
----
-
-## API Reference
-
-### LanguageNavigationRoot
-
-The root container that manages state and provides context to all child components.
-
-| Prop                      | Type                            | Default               | Description                                                                       |
-| ------------------------- | ------------------------------- | --------------------- | --------------------------------------------------------------------------------- |
-| `open`                    | `boolean`                       | -                     | Controlled open state. When provided, the component becomes controlled.           |
-| `defaultOpen`             | `boolean`                       | `false`               | Default open state for uncontrolled usage.                                        |
-| `onOpenChange`            | `(newOpen: boolean) => void`    | -                     | Callback fired when the open state changes.                                       |
-| `selectedLanguage`        | `string`                        | -                     | Controlled selected language. When provided, the selection becomes controlled.    |
-| `defaultSelectedLanguage` | `string`                        | -                     | Default selected language for uncontrolled usage.                                 |
-| `onLanguageChange`        | `(newLanguage: string) => void` | -                     | Callback fired when the selected language changes.                                |
-| `className`               | `string`                        | -                     | Additional CSS class names.                                                       |
-| `aria-label`              | `string`                        | `Language Navigation` | Nav element aria-label to announce the language navigation in the local language. |
-| `ref`                     | `Ref<HTMLDivElement>`           | -                     | Ref to the root element.                                                          |
-
----
-
-### LanguageNavigationTrigger
-
-The button that toggles the visibility of the language options. By default, it displays the currently selected language.
-
-| Prop        | Type                     | Default | Description                                                      |
-| ----------- | ------------------------ | ------- | ---------------------------------------------------------------- |
-| `showIcon`  | `boolean`                | `true`  | Whether to show a chevron icon indicating the open/closed state. |
-| `children`  | `ReactNode`              | -       | Custom content to display instead of the selected language.      |
-| `className` | `string`                 | -       | Additional CSS class names.                                      |
-| `ref`       | `Ref<HTMLButtonElement>` | -       | Ref to the trigger button element.                               |
-
----
-
-### LanguageNavigationContent
-
-The dropdown container that holds the language options. Only renders when the navigation is open.
-
-| Prop                  | Type                  | Default | Description                                               |
-| --------------------- | --------------------- | ------- | --------------------------------------------------------- |
-| `closeOnOutsideClick` | `boolean`             | `true`  | Whether to close the content when clicking outside of it. |
-| `className`           | `string`              | -       | Additional CSS class names.                               |
-| `ref`                 | `Ref<HTMLDivElement>` | -       | Ref to the content container element.                     |
-
-**Keyboard behavior:**
-
-- Pressing `Escape` closes the dropdown and returns focus to the trigger.
-
----
-
-### LanguageNavigationItem
-
-An individual language option within the dropdown. The component uses a discriminated union to render either as a **link** (for URL-based navigation) or a **button** (for programmatic navigation), depending on which prop is provided.
-
-| Prop                | Type                                             | Default      | Description                                                                                                                            |
-| ------------------- | ------------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `lang`              | `string`                                         | **required** | The language code (e.g., `'nl'`, `'en'`, `'de'`). Used for the `lang` attribute on the language name.                                  |
-| `languageName`      | `string`                                         | **required** | The language name displayed in that language (e.g., `'Nederlands'`, `'English'`). Also used to match against the selected language.    |
-| `localLanguageName` | `string`                                         | -            | The language name in the currently selected language (e.g., `'Engels'` when Dutch is selected). Only shown for non-selected languages. |
-| `href`              | `string`                                         | -            | The URL to navigate to when selecting this language. **Renders as a link.** Cannot be used together with `onClick`.                    |
-| `onClick`           | `(event: MouseEvent<HTMLButtonElement>) => void` | -            | Click handler for programmatic navigation. **Renders as a button.** Cannot be used together with `href`.                               |
-| `closeOnSelect`     | `boolean`                                        | `true`       | Whether to close the dropdown after selecting this option.                                                                             |
-| `children`          | `ReactNode`                                      | -            | Custom content to render instead of the default language display.                                                                      |
-| `className`         | `string`                                         | -            | Additional CSS class names.                                                                                                            |
-| `ref`               | `Ref<HTMLLIElement>`                             | -            | Ref to the option element.                                                                                                             |
-
-> **Note:** You must provide either `href` or `onClick`, but not both. This ensures the correct semantic element is rendered for accessibility. The preference goes to href as language navigation as translations are generally provided through alternative URL's.
-
----
-
-## Accessibility
-
-The Language Navigation component follows accessibility best practices:
-
-- The component is wrapped in a `nav` element with localized `aria-label="Language Navigation"`
-- The trigger button has `aria-expanded` to indicate the open state
-- The trigger button has `aria-controls` pointing to the content's ID
-- Use `aria-current="page"` to indicate the current language
-- Pressing `Escape` closes the dropdown and returns focus to the trigger
-- Click outside detection closes the dropdown
-
-The component automatically uses the correct semantic element (`<a>` or `<button>`) based on whether `href` or `onClick` is provided, ensuring proper accessibility for both navigation patterns.
-
-### Keyboard Navigation
-
-While the Language Navigation is visually styled to resemble a select dropdown, its underlying structure is a `nav` element containing links or buttons. This means it does not support arrow key navigation between options like a native `<select>` element would. Users navigate through the options using `Tab` instead. Arrow key navigation could be a nice enhancement for a future release.
-
-## Examples
-
-### With navigation links (URL-based, preferred)
-
-Use `href` when language switching is handled via URL navigation (e.g., `/nl`, `/en`).
-
-```jsx
-<LanguageNavigationRoot aria-label="Taalkeuze" defaultSelectedLanguage="Nederlands">
-  <LanguageNavigationTrigger />
-  <LanguageNavigationContent>
-    <LanguageNavigationItem lang="nl" languageName="Nederlands" href="/nl" />
-    <LanguageNavigationItem lang="en" languageName="English" localLanguageName="Engels" href="/en" />
-    <LanguageNavigationItem lang="de" languageName="Deutsch" localLanguageName="Duits" href="/de" />
-  </LanguageNavigationContent>
-</LanguageNavigationRoot>
+export const Voorbeeld = () => (
+  <LanguageNavigation aria-label="Taalkeuze" defaultSelectedLanguage="Nederlands">
+    <LanguageNavigation.Trigger />
+    <LanguageNavigation.Content>
+      <LanguageNavigation.Item href="/nl/" lang="nl" languageName="Nederlands" />
+      <LanguageNavigation.Item href="/en/" lang="en" languageName="English" localLanguageName="Engels" />
+      <LanguageNavigation.Item href="/de/" lang="de" languageName="Deutsch" localLanguageName="Duits" />
+    </LanguageNavigation.Content>
+  </LanguageNavigation>
+);
 ```
 
-### With click handlers (programmatic)
+### Taalkeuze in de header
 
-Use `onClick` when language switching is handled programmatically (e.g., i18n library, state management).
+Gebruik `href` als elke taal een eigen URL heeft; dat heeft de voorkeur. Gebruik `onClick` als de taal in de applicatie wordt gewisseld, bijvoorbeeld met een i18n-bibliotheek.
 
-```jsx
+```tsx
 const { setLocale } = useI18n();
 
-<LanguageNavigationRoot aria-label="Taalkeuze" defaultSelectedLanguage="Nederlands">
-  <LanguageNavigationTrigger />
-  <LanguageNavigationContent>
-    <LanguageNavigationItem lang="nl" languageName="Nederlands" onClick={() => setLocale('nl')} />
-    <LanguageNavigationItem
+<LanguageNavigation aria-label="Taalkeuze" defaultSelectedLanguage="Nederlands">
+  <LanguageNavigation.Trigger />
+  <LanguageNavigation.Content>
+    <LanguageNavigation.Item lang="nl" languageName="Nederlands" onClick={() => setLocale('nl')} />
+    <LanguageNavigation.Item
       lang="en"
       languageName="English"
       localLanguageName="Engels"
       onClick={() => setLocale('en')}
     />
-    <LanguageNavigationItem
-      lang="de"
-      languageName="Deutsch"
-      localLanguageName="Duits"
-      onClick={() => setLocale('de')}
-    />
-  </LanguageNavigationContent>
-</LanguageNavigationRoot>;
+  </LanguageNavigation.Content>
+</LanguageNavigation>;
 ```
 
-### Controlled usage
+### Taalkeuze als links
 
-```jsx
-const [selectedLanguage, setSelectedLanguage] = useState('Nederlands');
+Met `defaultOpen` is de lijst bij het laden al zichtbaar. Met `open` en `onOpenChange` bepaal je zelf of de lijst open is.
 
-<LanguageNavigationRoot
-  aria-label="Taalkeuze"
-  selectedLanguage={selectedLanguage}
-  onLanguageChange={setSelectedLanguage}
->
-  <LanguageNavigationTrigger />
-  <LanguageNavigationContent>
-    <LanguageNavigationItem lang="nl" languageName="Nederlands" href="/nl" />
-    <LanguageNavigationItem lang="en" languageName="English" localLanguageName="Engels" href="/en" />
-  </LanguageNavigationContent>
-</LanguageNavigationRoot>;
+```tsx
+<LanguageNavigation aria-label="Taalkeuze" defaultOpen defaultSelectedLanguage="Nederlands">
+  <LanguageNavigation.Content closeOnOutsideClick={false}>
+    <LanguageNavigation.Item href="/nl/" lang="nl" languageName="Nederlands" />
+    <LanguageNavigation.Item href="/en/" lang="en" languageName="English" localLanguageName="Engels" />
+  </LanguageNavigation.Content>
+</LanguageNavigation>
 ```
 
-## Patterns
+### Taalkeuze zonder icoon
 
-Best practices for implementing language navigation.
+```tsx
+<LanguageNavigation.Trigger showIcon={false} />
+```
 
-### Placement
+### Veel talen
 
-**Desktop:** Place the language switcher in the top right or top left corner of the page. Research shows users consistently look to these locations when searching for language or country settings, as this is where utility navigation features are typically found.
+Bij veel talen houd je de gekozen taal zelf bij met `selectedLanguage` en `onLanguageChange`.
 
-**Mobile:** On mobile devices, place the language switcher either above the fold or inside the navigation menu (hamburger menu). Avoid placing it only in the footer—mobile screens are small and pages tend to be long, making the footer hard to reach and discover.
+```tsx
+const [taal, setTaal] = useState('Nederlands');
 
-### Default Language Detection
+<LanguageNavigation aria-label="Taalkeuze" selectedLanguage={taal} onLanguageChange={setTaal}>
+  <LanguageNavigation.Trigger />
+  <LanguageNavigation.Content>
+    {talen.map((t) => (
+      <LanguageNavigation.Item
+        href={t.href}
+        key={t.lang}
+        lang={t.lang}
+        languageName={t.naam}
+        localLanguageName={t.lokaleNaam}
+      />
+    ))}
+  </LanguageNavigation.Content>
+</LanguageNavigation>;
+```
 
-Automatically detect and set the user's language based on their browser's preference settings (`navigator.language` or `Accept-Language` header). This saves users an extra step and provides a seamless experience from the first visit.
+## Toegankelijkheid in de implementatie
 
-### Remembering User Preferences
+- De component staat in een `<nav>`. Geef een `aria-label` in de taal van de pagina, zoals "Taalkeuze" (WCAG 2.4.1 en 4.1.2).
+- Elke taalnaam krijgt het `lang`-attribuut van die taal, zodat schermlezers hem goed uitspreken (WCAG 3.1.2).
+- De trigger heeft `aria-expanded` en `aria-controls`. `Escape` sluit de lijst en zet de focus terug op de trigger.
+- De opties zijn links of buttons, geen `<option>`-elementen: de gebruiker gaat er met `Tab` doorheen, niet met de pijltjestoetsen.
+- Geef bij elk item `href` of `onClick`, niet allebei. Met `href` wordt het een `<a>`, met `onClick` een `<button>`.
 
-Once a user manually switches languages, remember their preference for subsequent visits. This can be done via:
+## API Referentie
 
-- **Cookies or localStorage** for anonymous users
-- **User profile settings** for authenticated users
+### LanguageNavigation
 
-### Further reading
+De container. Overige HTML-attributen worden doorgegeven.
 
-- [Logius taalswitcher gebruikersonderzoek](https://gebruikersonderzoeken.nl/docs/onderzoek-bekijken/website-gebruik/logius-taalswitcher/)
+| Prop                      | Type                         | Default | Beschrijving                                               |
+| ------------------------- | ---------------------------- | ------- | ---------------------------------------------------------- |
+| `aria-label`              | `string`                     | -       | Naam van de navigatie, in de taal van de pagina.           |
+| `defaultSelectedLanguage` | `string`                     | -       | Gekozen taal bij het laden; gelijk aan een `languageName`. |
+| `selectedLanguage`        | `string`                     | -       | Gecontroleerde gekozen taal.                               |
+| `onLanguageChange`        | `(language: string) => void` | -       | Wordt aangeroepen als de gebruiker een taal kiest.         |
+| `defaultOpen`             | `boolean`                    | `false` | Lijst is bij het laden open.                               |
+| `open`                    | `boolean`                    | -       | Gecontroleerde open-staat.                                 |
+| `onOpenChange`            | `(open: boolean) => void`    | -       | Wordt aangeroepen als de lijst opent of sluit.             |
+| `closeOnSelect`           | `boolean`                    | `true`  | Sluit de lijst na het kiezen van een taal.                 |
+
+### LanguageNavigation.Trigger
+
+Button die de lijst opent en sluit. Toont standaard de gekozen taal.
+
+| Prop       | Type        | Default | Beschrijving                                    |
+| ---------- | ----------- | ------- | ----------------------------------------------- |
+| `showIcon` | `boolean`   | `true`  | Toon een pijl die aangeeft of de lijst open is. |
+| `children` | `ReactNode` | -       | Eigen inhoud in plaats van de gekozen taal.     |
+
+### LanguageNavigation.Content
+
+De lijst met talen (`<ul>`). Wordt alleen getoond als de lijst open is.
+
+| Prop                  | Type      | Default | Beschrijving                                 |
+| --------------------- | --------- | ------- | -------------------------------------------- |
+| `closeOnOutsideClick` | `boolean` | `true`  | Sluit de lijst bij een klik buiten de lijst. |
+
+### LanguageNavigation.Item
+
+| Prop                | Type                                             | Default | Beschrijving                                              |
+| ------------------- | ------------------------------------------------ | ------- | --------------------------------------------------------- |
+| `lang`              | `string`                                         | -       | Taalcode, zoals `nl` of `en`. Verplicht.                  |
+| `languageName`      | `string`                                         | -       | Naam van de taal in die taal, zoals "English". Verplicht. |
+| `localLanguageName` | `string`                                         | -       | Naam van de taal in de gekozen taal, zoals "Engels".      |
+| `href`              | `string`                                         | -       | URL van de pagina in deze taal; rendert een link.         |
+| `onClick`           | `(event: MouseEvent<HTMLButtonElement>) => void` | -       | Rendert een button.                                       |
+| `closeOnSelect`     | `boolean`                                        | -       | Sluit de lijst na het kiezen van deze taal.               |

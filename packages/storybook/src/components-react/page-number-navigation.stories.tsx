@@ -21,6 +21,11 @@ const meta = {
     },
   },
   parameters: {
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/page-number-navigation-react/src/PageNumberNavigation.tsx',
+    website: 'https://rijkshuisstijl-community.nl/page-number-navigation/',
+    componentOrigin:
+      'Dit component is overgenomen van de Pagination van het Amsterdam Design System, met styling van de Rijkshuisstijl Community.',
     docs: {
       description: {
         component: mergeMarkdown([readme]),

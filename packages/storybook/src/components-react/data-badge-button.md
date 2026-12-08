@@ -2,33 +2,96 @@
 
 # Rijkshuisstijl Community Data Badge Button component
 
-De `DataBadgeButton` is een interactieve variant van de `DataBadge` die gebruikt wordt voor het selecteren en filteren van data.
+De `DataBadgeButton` is een klikbare variant van de DataBadge. Hij werkt als toggle button, bijvoorbeeld om een filter aan of uit te zetten.
 
-Het **doel** van de component is het mogelijk maken om data-elementen te markeren en tegelijkertijd als klikbare filter te gebruiken. In tegenstelling tot de standaard Data Badge die alleen informatief is, kan de Data Badge Button worden geselecteerd om filtering toe te passen.
+## Installatie
 
-Je kunt deze bijvoorbeeld gebruiken als je:
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-- Filteropties wilt aanbieden die visueel duidelijk zijn
-- Selecteerbare labels nodig hebt binnen een interface
-- Interactieve badges wilt implementeren voor data-filtering
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/data-badge-button-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-Je kunt deze bijvoorbeeld toepassen binnen:
+## Gebruik
 
-- Card components voor het filteren van gerelateerde content
-- Data-overzichten waar filtering per label gewenst is
+### Eenvoudig voorbeeld
 
-Meerdere Data Badge Buttons kun je binnen een Badge List component plaatsen. (Wanneer je Badge List binnen Card as Link gebruikt is het nodig om de z-index te verhogen zodat de Data Badge Buttons klikbaar worden)
+```tsx
+import { DataBadgeButton } from '@rijkshuisstijl-community/components-react';
+import { useState } from 'react';
 
-## States
+export const Voorbeeld = () => {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <DataBadgeButton pressed={pressed} onClick={() => setPressed(!pressed)}>
+      Toeslagen
+    </DataBadgeButton>
+  );
+};
+```
 
-Data Badge Button bevat verschillende states:
+### Filter aan- en uitzetten
 
-- Default: de normale, niet-geselecteerde staat waarin de Data Badge Button beschikbaar is voor interactie
-- Default Hover: de state die zichtbaar wordt wanneer gebruikers over de button hoveren
-- Pressed: de geselecteerde staat die toont dat de filter actief is
-- Pressed Hover: de state die zichtbaar wordt wanneer gebruikers over de button hoveren tijdens actieve filter
+Met `helperText` geef je schermlezergebruikers extra uitleg, gekoppeld via `aria-describedby`. Zorg dat de badge ook met het toetsenbord werkt.
 
-Deze twee states zijn nog niet geïmplementeerd:
+```tsx
+<DataBadgeButton
+  helperText="Filter op onderwerp"
+  pressed={pressed}
+  onClick={toggle}
+  onKeyDown={(event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggle();
+    }
+  }}
+>
+  Toeslagen
+</DataBadgeButton>
+```
 
-- Disabled: De inactieve staat wanneer de button tijdelijk niet beschikbaar is (TO DO)
-- Active: Wanneer de gebruiker de Data Badge Button inklikt maar nog niet losgelaten heeft en deze nog niet de pressed state krijgt. (TO DO?)
+### Filter met icoon
+
+```tsx
+<DataBadgeButton icon={<Icon icon="kruis" />} iconAlign="end" pressed onClick={toggle}>
+  Toeslagen
+</DataBadgeButton>
+```
+
+### Meerdere filters
+
+Zet meerdere filters in een groep met een naam.
+
+```tsx
+<div aria-label="Filter op onderwerp" role="group">
+  {onderwerpen.map((onderwerp) => (
+    <DataBadgeButton key={onderwerp} pressed={actief.includes(onderwerp)} onClick={() => toggle(onderwerp)}>
+      {onderwerp}
+    </DataBadgeButton>
+  ))}
+</div>
+```
+
+## Toegankelijkheid in de implementatie
+
+- De component rendert een element met `role="button"`, `tabIndex={0}` en `aria-pressed`. Het is geen `<button>`: koppel `Enter` en `Spatie` zelf aan dezelfde actie als `onClick` (WCAG 2.1.1).
+- De tekst blijft hetzelfde als de badge aan of uit staat; de staat komt uit `aria-pressed` (WCAG 4.1.2).
+- Een icoon is decoratief; de betekenis moet uit de tekst blijken.
+- Gebruik je de badges in een `CardAsLink`, verhoog dan de `z-index`, zodat ze boven de link van de card liggen.
+- Nog niet beschikbaar: een uitgeschakelde staat.
+
+## API Referentie
+
+### DataBadgeButton
+
+Overige HTML-attributen van het element worden doorgegeven.
+
+| Prop         | Type               | Default   | Beschrijving                                                |
+| ------------ | ------------------ | --------- | ----------------------------------------------------------- |
+| `pressed`    | `boolean`          | `false`   | Filter staat aan; zet `aria-pressed`.                       |
+| `helperText` | `ReactNode`        | -         | Visueel verborgen uitleg, gekoppeld via `aria-describedby`. |
+| `icon`       | `ReactNode`        | -         | Icoon bij de tekst.                                         |
+| `iconAlign`  | `'start' \| 'end'` | `'start'` | Plaats van het icoon.                                       |
+| `children`   | `ReactNode`        | -         | Tekst van de badge.                                         |

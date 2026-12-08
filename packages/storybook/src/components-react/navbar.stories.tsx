@@ -33,6 +33,8 @@ const meta = {
     // TODO: add Figma and GitHub links
     github:
       'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/navigation-bar-react/src/NavBar.tsx',
+    website: 'https://rijkshuisstijl-community.nl/navigation-bar/',
+    componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
   },
 } satisfies Meta<typeof NavBar>;
 

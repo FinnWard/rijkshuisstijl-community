@@ -244,7 +244,6 @@ const meta: Meta<typeof TextInput> = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source (including with usage and wcag documentation)
         component: mergeMarkdown([readme]),
       },
     },
@@ -255,7 +254,8 @@ const meta: Meta<typeof TextInput> = {
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht (daar heet het Textbox), met styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/TextInput.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/text-input-react/src/TextInput.tsx',
+    website: 'https://rijkshuisstijl-community.nl/text-input/',
   },
   render: (args) => {
     const {

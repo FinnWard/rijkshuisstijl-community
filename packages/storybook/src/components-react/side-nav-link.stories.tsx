@@ -42,7 +42,8 @@ const meta = {
     // TODO: add Figma and NL DesignSystem links
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/SideNavLink.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/side-nav-link-react/src/SideNavLink.tsx',
+    website: 'https://rijkshuisstijl-community.nl/side-navigation/',
   },
 } satisfies Meta<typeof SideNavLink>;
 export default meta;

@@ -1,8 +1,7 @@
 import { ActionGroup, Button } from '@rijkshuisstijl-community/components-react';
-import { mergeMarkdown, replaceMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
+import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
-import readme from '@utrecht/components/button-group/README.md?raw';
-import usageDocs from './action-group.md?raw';
+import readme from './action-group.md?raw';
 
 const meta = {
   title: 'Action Group',
@@ -18,17 +17,17 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source. Use our own documentation to correctly show its name as "Action Group" instead of "Button Group"
-        component: replaceMarkdown(mergeMarkdown([readme, usageDocs]), 'Button Group', 'Action Group'),
+        component: mergeMarkdown([readme]),
       },
     },
     nldesignsystem: 'https://www.nldesignsystem.nl/action-group/',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/ActionGroup.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/action-group-react/src/ActionGroup.tsx',
+    website: 'https://rijkshuisstijl-community.nl/action-group/',
     figma:
       'https://www.figma.com/design/Q5Imc7Xi9KnBQhcYI3Hytj/NL-Design-System---RHC-Bibliotheek?node-id=4626-10492&p=f&t=FF0eLCbwS26n6eDF-0',
     componentOrigin:
-      'Dit component is overgenomen van de Gemeente Utrecht (daar heeft het de naam ButtonGroup), met styling van de Rijkshuisstijl Community.',
+      'Dit component is overgenomen van de Gemeente Utrecht (daar heet het ButtonGroup), met styling van de Rijkshuisstijl Community.',
   },
 } as Meta<typeof ActionGroup>;
 

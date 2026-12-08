@@ -10,7 +10,6 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
@@ -18,7 +17,8 @@ const meta = {
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met HTML aanpassingen en styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Separator.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/separator-react/src/Separator.tsx',
+    website: 'https://rijkshuisstijl-community.nl/separator/',
   },
 } satisfies Meta<typeof Separator>;
 

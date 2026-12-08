@@ -1,95 +1,121 @@
-# Rijkshuisstijl Community Footer component
+<!-- @license CC0-1.0 -->
 
-Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.
+# Rijkshuisstijl Community Footer component (CSS)
 
-## Beschrijving
+De Footer in CSS is de basisstructuur voor de footer van de pagina, opgebouwd met CSS-classes op een gewoon `<footer>`-element. De Rijkshuisstijl Community heeft deze component zelf ontwikkeld. Werk je met React, gebruik dan de [Footer in React](?path=/docs/rhc-react-footer--docs).
 
-De Footer component (CSS) biedt de basisstructuur voor de pagina-footer, opgebouwd met losse CSS classes op een gewoon `<footer>` element.
+## Installatie
 
-## Anatomie
+```bash
+pnpm add @rijkshuisstijl-community/footer-css @rijkshuisstijl-community/design-tokens
+```
 
-De Footer bestaat uit de volgende onderdelen:
-
-- **Primary**: het bovenste gedeelte van de footer, meestal gebruikt voor links in kolommen (bijvoorbeeld per categorie of onderwerp).
-- **Separator**: een visuele scheidingslijn tussen het primary en secondary gedeelte.
-- **Secondary**: het onderste gedeelte van de footer, meestal gebruikt voor juridische links zoals Privacy en Cookies.
-- **Tagline**: een korte tekstregel, bijvoorbeeld "De Rijksoverheid. Voor Nederland", geplaatst boven de primary links.
-
-De compacte variant laat het primary gedeelte weg en toont alleen de tagline en secondary links.
+Importeer `@rijkshuisstijl-community/footer-css/dist/index.css` en `@rijkshuisstijl-community/design-tokens/dist/index.css`, en zet de class `rhc-theme` op een voorouder-element. Voor de kolommen heb je ook `@rijkshuisstijl-community/grid-css` en `@rijkshuisstijl-community/section-css` nodig.
 
 ## Gebruik
 
 ### Eenvoudig voorbeeld
 
-De minimale structuur, met alleen het secondary gedeelte.
+De minimale structuur, met alleen het secondary-deel.
 
-```jsx
-import '@rijkshuisstijl-community/footer-css/dist/index.css';
-import { Link } from '@rijkshuisstijl-community/components-react';
-
-const FooterNavbarLinks = () => (
-  <div className="rhc-page-footer__navigation">
-    <Link href="#">Privacy</Link>
-    <Link href="#">Cookies en anti-spam</Link>
+```html
+<footer class="rhc-page-footer rhc-page-footer--compact rhc-page-section">
+  <div class="rhc-page-footer__secondary rhc-page-section__content">
+    <div class="rhc-page-footer__navigation">
+      <a class="rhc-link" href="/privacy">Privacy</a>
+      <a class="rhc-link" href="/cookies">Cookies</a>
+    </div>
   </div>
-);
-
-<footer className="rhc-page-footer rhc-page-footer--compact rhc-page-section">
-  <div className="rhc-page-footer__secondary rhc-page-section__content">
-    <FooterNavbarLinks />
-  </div>
-</footer>;
+</footer>
 ```
 
-### Uitgebreid voorbeeld
+### Footer met juridische links
 
-Gebruik in het primary gedeelte het `rhc-grid` grid-systeem als je de inhoud in kolommen wilt verdelen, bijvoorbeeld voor links per categorie.
+Zet links zoals Privacy, Cookies en Toegankelijkheid in `rhc-page-footer__navigation` in het secondary-deel; zie het eenvoudige voorbeeld.
 
-```jsx
-import '@rijkshuisstijl-community/footer-css/dist/index.css';
-import '@rijkshuisstijl-community/section-css/dist/index.css';
-import '@rijkshuisstijl-community/grid-css/dist/index.css';
-import { Heading, Icon, Link, LinkList, LinkListLink, Separator } from '@rijkshuisstijl-community/components-react';
+### Footer met kolommen
 
-const linkList = ['Contact', 'Veelgestelde vragen', 'Over deze site', 'Werken bij'];
+Verdeel de links in het primary-deel over kolommen met het `rhc-grid`. Geef de footer een kop; die mag visueel verborgen zijn.
 
-const FooterLinks = () => (
-  <div className="rhc-grid__cell rhc-grid__cell-t-6 rhc-grid__cell-d-3">
-    <Heading appearanceLevel={5} level={2}>
-      Rijksoverheid.nl
-    </Heading>
-    <LinkList>
-      {linkList.map((entry) => (
-        <LinkListLink href="#" icon={<Icon icon="chevron-right" />} key={entry}>
-          {entry}
-        </LinkListLink>
-      ))}
-    </LinkList>
-  </div>
-);
-
-const FooterNavbarLinks = () => (
-  <div className="rhc-page-footer__navigation">
-    <Link href="#">Privacy</Link>
-    <Link href="#">Cookies en anti-spam</Link>
-  </div>
-);
-
-<footer className="rhc-page-footer rhc-page-section">
-  <div className="rhc-page-section__content">
-    <div className="rhc-page-footer__primary">
-      <div className="rhc-page-footer__tagline">De Rijksoverheid. Voor Nederland</div>
-      <h2 className="rhc-visually-hidden">Footer heading</h2>
-      <div className="rhc-grid">
-        <FooterLinks />
+```html
+<footer class="rhc-page-footer rhc-page-section">
+  <div class="rhc-page-section__content">
+    <div class="rhc-page-footer__primary">
+      <h2 class="rhc-visually-hidden">Over deze website</h2>
+      <div class="rhc-grid">
+        <div class="rhc-grid__cell rhc-grid__cell-t-6 rhc-grid__cell-d-3">
+          <h3 class="utrecht-heading-5">Service</h3>
+          <ul class="utrecht-link-list rhc-link-list">
+            <li class="utrecht-link-list__item rhc-link-list__item">
+              <a class="utrecht-link-list__link" href="/contact">Contact</a>
+            </li>
+            <li class="utrecht-link-list__item rhc-link-list__item">
+              <a class="utrecht-link-list__link" href="/vragen">Veelgestelde vragen</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div className="rhc-page-footer__separator">
-      <Separator />
+    <div class="rhc-page-footer__separator">
+      <hr class="utrecht-separator rhc-separator" />
     </div>
-    <div className="rhc-page-footer__secondary">
-      <FooterNavbarLinks />
+    <div class="rhc-page-footer__secondary">
+      <div class="rhc-page-footer__navigation">
+        <a class="rhc-link" href="/privacy">Privacy</a>
+      </div>
     </div>
   </div>
-</footer>;
+</footer>
 ```
+
+### Footer met tagline
+
+Zet de tagline, zoals "De Rijksoverheid. Voor Nederland", bovenaan het primary-deel.
+
+```html
+<div class="rhc-page-footer__primary">
+  <div class="rhc-page-footer__tagline">De Rijksoverheid. Voor Nederland</div>
+  …
+</div>
+```
+
+### Compacte footer
+
+Met `rhc-page-footer--compact` laat je het primary-deel weg en toon je alleen de tagline en de links in het secondary-deel.
+
+```html
+<footer class="rhc-page-footer rhc-page-footer--compact rhc-page-section">
+  <div class="rhc-page-footer__secondary rhc-page-section__content">
+    <div class="rhc-page-footer__tagline">De Rijksoverheid. Voor Nederland</div>
+    <div class="rhc-page-footer__navigation">…</div>
+  </div>
+</footer>
+```
+
+## Anatomie
+
+- **Primary** (`rhc-page-footer__primary`): het bovenste deel, meestal links in kolommen per onderwerp.
+- **Tagline** (`rhc-page-footer__tagline`): een korte tekstregel boven de links.
+- **Separator** (`rhc-page-footer__separator`): de lijn tussen het primary- en het secondary-deel.
+- **Secondary** (`rhc-page-footer__secondary`): het onderste deel, meestal voor juridische links.
+- **Navigatie** (`rhc-page-footer__navigation`): de rij links in het secondary-deel.
+
+## Toegankelijkheid in de implementatie
+
+- Gebruik één `<footer>` direct in de `<body>`; dat is de landmark `contentinfo` (WCAG 1.3.1 en 2.4.1).
+- Geef de kolommen koppen in een logische volgorde, onder een (eventueel visueel verborgen) `<h2>` (WCAG 1.3.1 en 2.4.6).
+- Maak van een groep links een lijst; schermlezers lezen dan het aantal voor (WCAG 1.3.1).
+- Houd de footer op alle pagina's gelijk (WCAG 3.2.3).
+- De tagline is tekst, geen kop.
+
+## API Referentie
+
+| Class                         | Element    | Beschrijving                                     |
+| ----------------------------- | ---------- | ------------------------------------------------ |
+| `rhc-page-footer`             | `<footer>` | De footer. Gebruik samen met `rhc-page-section`. |
+| `rhc-page-footer--compact`    | `<footer>` | De compacte variant.                             |
+| `rhc-page-footer__primary`    | `<div>`    | Het bovenste deel.                               |
+| `rhc-page-footer__tagline`    | `<div>`    | De tagline.                                      |
+| `rhc-page-footer__separator`  | `<div>`    | Wrapper om de scheidingslijn.                    |
+| `rhc-page-footer__secondary`  | `<div>`    | Het onderste deel.                               |
+| `rhc-page-footer__navigation` | `<div>`    | De rij links in het secondary-deel.              |

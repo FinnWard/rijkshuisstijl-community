@@ -28,7 +28,8 @@ const meta = {
     },
     figma: 'https://www.figma.com/design/2cCxjvY0jNjdhp7wkZVBnr/button?node-id=2217-10122&m=dev',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/SkipLink.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/skip-link-react/src/SkipLink.tsx',
+    website: 'https://rijkshuisstijl-community.nl/skip-link/',
     nldesignsystem: 'https://nldesignsystem.nl/skip-link/',
   },
 } satisfies Meta<typeof SkipLink>;
@@ -49,9 +50,10 @@ export const Default: Story = {
       },
     },
     // TODO: add Figma and NL DesignSystem links
-    componentOrigin: 'Dit component is overgenomen vanuit de NL-Design system candidate repo.',
+    componentOrigin:
+      'Dit component is overgenomen van een NL Design System candidate, met styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/SkipLink.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/skip-link-react/src/SkipLink.tsx',
   },
 };
 

@@ -65,7 +65,10 @@ const meta = {
       },
     },
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/DataBadgeButton.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/data-badge-button-react/src/DataBadgeButton.tsx',
+    website: 'https://rijkshuisstijl-community.nl/data-badge-button/',
+    componentOrigin:
+      'Dit component is gebaseerd op de DataBadge van de Gemeente Utrecht, met extra functionaliteit en styling van de Rijkshuisstijl Community.',
   },
 } as Meta<typeof DataBadgeButton>;
 

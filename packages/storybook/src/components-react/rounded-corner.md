@@ -1,88 +1,103 @@
 <!-- @license CC0-1.0 -->
-<!-- markdownlint-disable MD033 -->
 
-# Rijkshuisstijl Community rounded corner
+# Rijkshuisstijl Community Rounded Corner component
 
-Binnen de nieuwe rijkshuisstijl wordt op veel componenten een rond hoekje toegevoegd.
-Om het makkelijk te maken om dit hoekje toe te voegen, hebben we deze helper component gemaakt, die gebruikt kunnen worden om dit consistent toe te voegen.
-Let op: je moet de hoekjes niet zomaar overal toevoegen, om een hoekje ergens toe te voegen moet je aan een aantal eisen voldoen. Zie voor meer informatie de [styleguide van de officiële rijkshuisstijl](https://www.rijkshuisstijl.nl/publiek/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=10517).
+`RoundedCorner` is een hulpcomponent die één afgeronde hoek toevoegt aan een blok, zoals de huisstijl dat bij veel componenten gebruikt. De inhoud geef je zelf mee.
+
+Voeg de hoek niet zomaar overal toe: de [styleguide van de officiële rijkshuisstijl](https://www.rijkshuisstijl.nl/publiek/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=10517) zegt wanneer een hoek past.
+
+## Installatie
+
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
+
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/rounded-corner-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
 ## Gebruik
 
-Er zijn verschillende rounded corner utility classes voor verschillende toepassingen. Je kunt op deze pagina ook zien hoe deze toepassingen er dan in de praktijk uit zien. Daarnaast kunnen deze classes verder worden aangepast door het overschrijven van de design tokens.
+### Eenvoudig voorbeeld
 
-Deze tokens zijn gericht op de border radius en de kant van de hoek. De content vul je zelf in.
+`position` is verplicht. Zonder `size` wordt de volledige lint-breedte gebruikt.
 
-### Classes
+```tsx
+import { Paragraph, RoundedCorner } from '@rijkshuisstijl-community/components-react';
 
-<table>
-  <tr>
-    <th>Doel</th>
-    <th>Class</th>
-    <th colspan="2">Beschrijving</th>
-  </tr>
-  <tr>
-    <td>Afgeronde hoek</td>
-    <td>.rhc-rounded-corner</td>
-    <td></td>
-    <td>
-      Altijd vereist. Zet de standaard CSS variabelen op en voegt standaard wat
-      padding toe.
-    </td>
-  </tr>
-  <tr>
-    <td rowspan="4">Plaats van hoek</td>
-    <td>.rhc-rounded-corner--position-start-start</td>
-    <td>Linksboven</td>
-    <td rowspan="4">Geeft aan welke hoek afgerond moet worden.</td>
-  </tr>
-  <tr>
-    <td>.rhc-rounded-corner--position-start-end</td>
-    <td>Rechtsboven</td>
-  </tr>
-  <tr>
-    <td>.rhc-rounded-corner--position-end-start</td>
-    <td>Linksonder</td>
-  </tr>
-  <tr>
-    <td>.rhc-rounded-corner--position-end-end</td>
-    <td>Rechtsonder</td>
-  </tr>
-  <tr>
-    <td rowspan="3">Grootte van hoek</td>
-    <td>.rhc-rounded-corner--size-sm</td>
-    <td>Halve lint-breedte (--rhc-rounded-corner-sm-border-radius -> --rhc-size-half-lint -> 24px)</td>
-    <td rowspan="3">
-      Geeft aan hoe groot de hoek moet zijn. Standaard wordt `md` gebruikt als
-      er geen size gedefinieerd is.
-    </td>
-  </tr>
-  <tr>
-    <td>.rhc-rounded-corner--size-md</td>
-    <td>Volledige lint-breedte (--rhc-rounded-corner-md-border-radius -> --rhc-size-lint -> 48px)</td>
-  </tr>
-  <tr>
-    <td>.rhc-rounded-corner--size-lg</td>
-    <td>Twee lint-breedte (--rhc-rounded-corner-lg-border-radius -> --rhc-size-2-lint -> 96px)</td>
-  </tr>
-</table>
+export const Voorbeeld = () => (
+  <RoundedCorner position="start-start">
+    <Paragraph>Inhoud met een afgeronde hoek linksboven.</Paragraph>
+  </RoundedCorner>
+);
+```
 
-### Design tokens
+### Grootte en positie
 
-<table>
-  <tr>
-    <th>Token</th>
-    <th>Standaard waarde</th>
-    <th>Beschrijving</th>
-  </tr>
-  <tr>
-    <td>--rhc-rounded-corner-border-radius</td>
-    <td></td>
-    <td>Grootte van de hoek. Als deze leeg is wordt naar de rhc-rounded-corner-size-\* classes gekeken. Als die class er ook niet is wordt de volledige lint-breedte gebruikt.</td>
-  </tr>
-  <tr>
-    <td>--rhc-rounded-corner-overflow</td>
-    <td></td>
-    <td>Gedrag van de overflow. Als deze leeg is wordt hidden gebruikt om alles achter de hoek te verbergen.</td>
-  </tr>
-</table>
+`size` kiest de straal (`sm`, `md` of `lg`); `position` kiest de hoek met logische richtingen, dus ook goed voor talen die van rechts naar links lopen.
+
+```tsx
+<RoundedCorner position="end-end" size="lg">
+  …
+</RoundedCorner>
+```
+
+### Ander element
+
+Met `as` kies je het HTML-element, zodat de semantiek klopt.
+
+```tsx
+<RoundedCorner as="section" aria-labelledby="nieuws-kop" position="start-end" size="sm">
+  <Heading id="nieuws-kop" level={2}>
+    Nieuws
+  </Heading>
+</RoundedCorner>
+```
+
+### Eigen straal
+
+Met `overwriteTokens` zet je de design tokens voor één instantie. Laat `size` dan weg, anders wint de class.
+
+```tsx
+<RoundedCorner overwriteTokens={{ '--rhc-rounded-corner-border-radius': '12px' }} position="start-start">
+  …
+</RoundedCorner>
+```
+
+## CSS-classes en design tokens
+
+| Class                                       | Beschrijving                                        |
+| ------------------------------------------- | --------------------------------------------------- |
+| `.rhc-rounded-corner`                       | Altijd nodig. Zet de CSS-variabelen en wat padding. |
+| `.rhc-rounded-corner--position-start-start` | Hoek linksboven (bij links-naar-rechts).            |
+| `.rhc-rounded-corner--position-start-end`   | Hoek rechtsboven.                                   |
+| `.rhc-rounded-corner--position-end-start`   | Hoek linksonder.                                    |
+| `.rhc-rounded-corner--position-end-end`     | Hoek rechtsonder.                                   |
+| `.rhc-rounded-corner--size-sm`              | Halve lint-breedte (`--rhc-size-half-lint`, 24px).  |
+| `.rhc-rounded-corner--size-md`              | Hele lint-breedte (`--rhc-size-lint`, 48px).        |
+| `.rhc-rounded-corner--size-lg`              | Twee lint-breedtes (`--rhc-size-2-lint`, 96px).     |
+
+| Token                                | Beschrijving                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `--rhc-rounded-corner-border-radius` | Grootte van de hoek. Leeg: de size-class bepaalt het, en zonder class de hele lint-breedte. |
+| `--rhc-rounded-corner-overflow`      | Overflow-gedrag. Leeg: `hidden`, zodat alles achter de hoek verborgen is.                   |
+
+## Toegankelijkheid in de implementatie
+
+- De hoek is alleen decoratie en heeft geen betekenis voor hulpsoftware.
+- De component zet standaard `overflow: hidden`. Controleer dat er geen focusrand of inhoud wegvalt, vooral bij 200% en 400% zoom (WCAG 1.4.4, 1.4.10 en 2.4.7).
+- Kies met `as` een element dat past bij de inhoud, bijvoorbeeld `section` of `article` (WCAG 1.3.1).
+
+## API Referentie
+
+### RoundedCorner
+
+Overige attributen worden doorgegeven aan het element uit `as`.
+
+| Prop              | Type                                                       | Default | Beschrijving                                                  |
+| ----------------- | ---------------------------------------------------------- | ------- | ------------------------------------------------------------- |
+| `position`        | `'start-start' \| 'start-end' \| 'end-start' \| 'end-end'` | -       | Verplicht. Welke hoek wordt afgerond.                         |
+| `size`            | `'sm' \| 'md' \| 'lg'`                                     | -       | Grootte van de hoek: een halve, hele of dubbele lint-breedte. |
+| `as`              | `ElementType`                                              | `'div'` | Het element of de component die wordt gerenderd.              |
+| `overwriteTokens` | `{ '--rhc-rounded-corner-border-radius'?: string }`        | -       | Overschrijft design tokens via inline style.                  |
+| `className`       | `string`                                                   | -       | Extra CSS-classes.                                            |

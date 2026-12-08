@@ -6,7 +6,7 @@ import {
 } from '@rijkshuisstijl-community/components-react';
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
-import readme from '@utrecht/components/breadcrumb-nav/README.md?raw';
+import readme from './breadcrumb-nav.md?raw';
 
 const meta = {
   title: 'Breadcrumb Navigation',
@@ -15,14 +15,14 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
     figma:
       'https://www.figma.com/design/Q5Imc7Xi9KnBQhcYI3Hytj/NL-Design-System---RHC-Bibliotheek?node-id=1862-9575&p=f&t=FF0eLCbwS26n6eDF-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/BreadcrumbNav.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/breadcrumb-nav-react/src/BreadcrumbNav.tsx',
+    website: 'https://rijkshuisstijl-community.nl/breadcrumb-navigation/',
     nldesignsystem: 'https://www.nldesignsystem.nl/breadcrumb-navigation/',
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met HTML aanpassingen en styling van de Rijkshuisstijl Community.',

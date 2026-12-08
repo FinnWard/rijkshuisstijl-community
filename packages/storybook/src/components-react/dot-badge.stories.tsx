@@ -24,7 +24,8 @@ const meta = {
     nldesignsystem: 'https://www.nldesignsystem.nl/dot-badge',
     figma: 'https://www.figma.com/design/Nv5EsCW9ioWBUSi9m9JqOa/',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/DotBadge.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/dot-badge-react/src/DotBadge.tsx',
+    website: 'https://rijkshuisstijl-community.nl/dot-badge/',
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
   },
 } satisfies Meta<typeof DotBadge>;

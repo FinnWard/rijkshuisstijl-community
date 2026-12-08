@@ -1,10 +1,6 @@
 import { Checkbox } from '@rijkshuisstijl-community/components-react';
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
-import anatomy from '@utrecht/components/checkbox/docs/anatomy.en.md?raw';
-import references from '@utrecht/components/checkbox/docs/references.nl.md?raw';
-import technologypdf from '@utrecht/components/checkbox/docs/technology-pdf.nl.md?raw';
-import wcag from '@utrecht/components/checkbox/docs/wcag.nl.md?raw';
 import readme from './checkbox.md?raw';
 
 const meta = {
@@ -14,14 +10,14 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
-        component: mergeMarkdown([readme, anatomy, technologypdf, references, wcag]),
+        component: mergeMarkdown([readme]),
       },
     },
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek?node-id=944-1535&node-type=canvas&t=HiNKOQhf1hQtLZrr-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Checkbox.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/checkbox-react/src/Checkbox.tsx',
+    website: 'https://rijkshuisstijl-community.nl/checkbox/',
     nldesignsystem: 'https://www.nldesignsystem.nl/checkbox/',
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',

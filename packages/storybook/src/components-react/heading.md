@@ -1,42 +1,67 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community heading component
+# Rijkshuisstijl Community Heading component
 
-## Gebruik en toegankelijkheid van headings (koppen)
+De `Heading` rendert een kop van niveau 1 tot en met 5. Met `level` kies je het HTML-element, met `appearanceLevel` het uiterlijk.
 
-- Gebruik altijd maar één H1-heading op een pagina met digitale content.
-- Gebruik alleen een heading als er content onder staat.
-- Gebruikers van screenreaders gebruiken headings vaak om een indruk te krijgen van de structuur van een pagina.
-- Gebruik headings niet voor de opmaak maar alleen voor de tekstuele hiërarchie van de content.
-- Sla geen niveaus over bij het gebruik van headings, bijvoorbeeld geen H3 gebruiken zonder dat er een voorgaande H2 is.
-- Beperk het aantal headings op een pagina. In de meeste gevallen hebben teksten niet meer dan `<h2>`-koppen nodig en heel soms een `<h3>`. Alleen voor uitzonderlijk lange of complexe pagina's zouden `<h5>` en `<h6>` nodig zijn.
+## Installatie
 
-### De heading component beschikt over properties `level` en `appearanceLevel`
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-**level (verplicht)**  
-Dit wijzigt de HTML-tag naar het overeenkomende niveau, bijvoorbeeld: `level` met waarde `1` transformeert de HTML naar de `<h1>`-tag, `level` met waarde `2` naar `<h2>` enzovoort.
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/heading-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-**appearanceLevel (optioneel)**  
-Dit wijzigt geen onderliggend HTML-element, maar verandert wel het uiterlijk. Dit is nog steeds een `<h1>` en wordt zo ook door screenreaders gelezen, maar ziet er visueel uit als een `<h3>`.
+Er is ook een Twig-versie: `{% include '@rhc/Heading.twig' with { level: 1, appearance: 3, children: 'Huurtoeslag' } %}`.
 
 ## Gebruik
 
-Onderstaand staat omschreven hoe je dit component gebruikt in verschillende frameworks.
-
-### React
+### Eenvoudig voorbeeld
 
 ```tsx
-<Heading appearanceLevel={3} level={1}>
-  Lorem ipsum
+import { Heading } from '@rijkshuisstijl-community/components-react';
+
+export const Voorbeeld = () => <Heading level={1}>Huurtoeslag aanvragen</Heading>;
+```
+
+### Koppenstructuur
+
+Gebruik één `h1` per pagina, en sla geen niveaus over.
+
+```tsx
+<>
+  <Heading level={1}>Huurtoeslag</Heading>
+  <Heading level={2}>Wie kan huurtoeslag krijgen?</Heading>
+  <Heading level={3}>Voorwaarden voor je inkomen</Heading>
+  <Heading level={2}>Hoe vraag je huurtoeslag aan?</Heading>
+</>
+```
+
+### Kopniveau los van het uiterlijk
+
+Is het juiste niveau voor de structuur visueel te groot of te klein, pas dan alleen het uiterlijk aan. Deze kop blijft een `<h2>` voor schermlezers, maar ziet eruit als een `<h4>`.
+
+```tsx
+<Heading appearanceLevel={4} level={2}>
+  Veelgevraagd
 </Heading>
 ```
 
-### Twig
+## Toegankelijkheid in de implementatie
 
-```twig
-{% include '@rhc/Heading.twig' with {
-  level: 1,
-  appearance: 3,
-  children: 'Lorem ipsum'
-} %}
-```
+- `level` bepaalt het HTML-element en dus de structuur voor schermlezers (WCAG 1.3.1 en 2.4.6). Kies het niveau op basis van de structuur, niet op basis van het uiterlijk.
+- Gebruik een `Heading` alleen voor een kop met inhoud eronder, niet om tekst groot of vet te maken.
+
+## API Referentie
+
+### Heading
+
+Overige attributen van het kopelement worden doorgegeven.
+
+| Prop              | Type                    | Default | Beschrijving                            |
+| ----------------- | ----------------------- | ------- | --------------------------------------- |
+| `level`           | `1 \| 2 \| 3 \| 4 \| 5` | -       | Niveau van het HTML-element. Verplicht. |
+| `appearanceLevel` | `1 \| 2 \| 3 \| 4 \| 5` | `level` | Uiterlijk van de kop.                   |
+| `children`        | `ReactNode`             | -       | Tekst van de kop.                       |

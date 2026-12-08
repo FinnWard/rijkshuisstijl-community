@@ -10,7 +10,8 @@ const meta = {
   parameters: {
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/DataSummaryItem.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/data-summary-item-react/src/DataSummaryItem.tsx',
+    website: 'https://rijkshuisstijl-community.nl/data-summary/',
     docs: {
       description: {
         component: mergeMarkdown([readme]),

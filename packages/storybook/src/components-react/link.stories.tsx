@@ -1,24 +1,7 @@
 import { Icon, Link, Paragraph } from '@rijkshuisstijl-community/components-react';
-import { mergeMarkdown, replaceMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
+import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import readme from '@utrecht/components/link/README.md?raw';
-import anatomyDocs from '@utrecht/components/link/docs/anatomy.nl.md?raw';
-import contentDocs from '@utrecht/components/link/docs/content.nl.md?raw';
-import failureNoAriaCurrentDocs from '@utrecht/components/link/docs/failure-no-aria-current.nl.md?raw';
-import failureNoContextGoalDocs from '@utrecht/components/link/docs/failure-no-context-goal.nl.md?raw';
-import failureNoHrefDocs from '@utrecht/components/link/docs/failure-no-href.nl.md?raw';
-import failureNoLangDocs from '@utrecht/components/link/docs/failure-no-lang.nl.md?raw';
-import failurePerceivableFocusDocs from '@utrecht/components/link/docs/failure-perceivable-focus.nl.md?raw';
-import failureUnecessaryHomeLinkDocs from '@utrecht/components/link/docs/failure-unecessary-home-link.md?raw';
-import interactionDocs from '@utrecht/components/link/docs/interaction.nl.md?raw';
-import privacyDocs from '@utrecht/components/link/docs/privacy.md?raw';
-import referencesDocs from '@utrecht/components/link/docs/references.nl.md?raw';
-import relatedComponentsDocs from '@utrecht/components/link/docs/related-components.nl.md?raw';
-import technologyHtmlDocs from '@utrecht/components/link/docs/technology-html.nl.md?raw';
-import usageDocs from '@utrecht/components/link/docs/usage.nl.md?raw';
-import visualDesignDocs from '@utrecht/components/link/docs/visual-design.nl.md?raw';
-import wcagDocs from '@utrecht/components/link/docs/wcag.nl.md?raw';
-import iconInline from '../documentation/components/link/icon-inline.nl.md?raw';
+import readme from './link.md?raw';
 
 const meta = {
   title: 'Link',
@@ -56,36 +39,14 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: replaceMarkdown(
-          mergeMarkdown([
-            readme,
-            interactionDocs,
-            usageDocs,
-            relatedComponentsDocs,
-            visualDesignDocs,
-            contentDocs,
-            anatomyDocs,
-            technologyHtmlDocs,
-            privacyDocs,
-            failurePerceivableFocusDocs,
-            failureNoContextGoalDocs,
-            failureNoLangDocs,
-            failureNoAriaCurrentDocs,
-            failureUnecessaryHomeLinkDocs,
-            failureNoHrefDocs,
-            referencesDocs,
-            wcagDocs,
-            iconInline,
-          ]),
-          'utrecht',
-          'rhc',
-        ),
+        component: mergeMarkdown([readme]),
       },
     },
     figma:
       'https://www.figma.com/design/Q5Imc7Xi9KnBQhcYI3Hytj/-WIP--NL-Design-System---Bibliotheek?node-id=197-664&p=f&t=nB0V3gAhWfpilaKv-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Link.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/link-react/src/Link.tsx',
+    website: 'https://rijkshuisstijl-community.nl/link/',
     nldesignsystem: 'https://nldesignsystem.nl/link',
     componentOrigin:
       'Dit component is overgenomen van het NL Design System, met HTML aanpassingen en styling van de Rijkshuisstijl Community.',

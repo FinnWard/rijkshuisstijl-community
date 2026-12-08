@@ -7,6 +7,9 @@ const meta = {
   id: 'rhc-rounded-corner',
   component: RoundedCorner,
   parameters: {
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/rounded-corner-react/src/RoundedCorner.tsx',
+    componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     controls: {
       expanded: true,
     },

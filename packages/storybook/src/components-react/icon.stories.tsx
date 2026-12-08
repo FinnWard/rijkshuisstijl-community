@@ -33,7 +33,8 @@ const meta = {
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met extra functionaliteit voor het gebruiken van de iconenset van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Icon.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/icon-react/src/Icon.tsx',
+    website: 'https://rijkshuisstijl-community.nl/icon/',
   },
 } satisfies Meta<typeof Icon>;
 

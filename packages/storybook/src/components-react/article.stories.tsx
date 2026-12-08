@@ -23,13 +23,13 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
     // TODO: add Figma link
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Article.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/article-react/src/Article.tsx',
+    website: 'https://rijkshuisstijl-community.nl/article/',
     nldesignsystem: 'https://www.nldesignsystem.nl/article/',
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met alleen overgeschreven design tokens van de Rijkshuisstijl Community.',

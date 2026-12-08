@@ -1,48 +1,96 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community icon component
+# Rijkshuisstijl Community Icon component
 
-Dit component is een wrapper om een SVG element. Door dit component te gebruiken heeft deze constant dezelfde styling en grootte.
+De `Icon` is een wrapper om een SVG. Hij geeft elk icoon dezelfde grootte en kleur. Je kiest een icoon uit de [iconenset](?path=/docs/rhc-templates-default-icon-set--docs) met `icon`, of geeft een eigen SVG mee als children.
+
+## Installatie
+
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
+
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/icon-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
 ## Gebruik
 
-Onderstaand staat omschreven hoe je dit component gebruikt in verschillende frameworks.
-
-### React
-
-Dit component kan op verschillende manieren worden gebruikt. Hieronder staan de verschillende manieren beschreven, beginnend met de makkelijkste manier.
-
-- Standaard is er de optie om een icon property mee te geven met dit component, wat staat voor een van de ondersteunde icon IDs uit de [icon set](?path=/docs/rhc-templates-default-icon-set--docs) van de Rijkshuisstijl Community.
+### Eenvoudig voorbeeld
 
 ```tsx
-import { Icon } from from '@rijkshuisstijl-community/icon-react';
+import { Icon } from '@rijkshuisstijl-community/components-react';
 
-<Icon icon="home" />
+export const Voorbeeld = () => <Icon aria-hidden icon="home" />;
 ```
 
-- Als tweede optie is het mogelijk om een SVG element/React Node mee te geven, dit hoeft dus geen icoon uit een icon set te zijn.
+### Icoon bij tekst
+
+Een icoon naast tekst is decoratief: verberg het voor schermlezers.
 
 ```tsx
-import { Icon } from from '@rijkshuisstijl-community/icon-react';
+import { Icon, Link } from '@rijkshuisstijl-community/components-react';
+
+export const BijTekst = () => (
+  <Link href="/brochure.pdf">
+    <Icon aria-hidden icon="downloaden" /> Brochure (PDF, 2 MB)
+  </Link>
+);
+```
+
+### Eigen icoon
+
+Geef een SVG of React-component mee als children. Een icoon dat zelf informatie geeft, krijgt een naam.
+
+```tsx
+import { Icon } from '@rijkshuisstijl-community/components-react';
 import { IconBrandX } from '@tabler/icons-react';
 
-<Icon><IconBrandX /></Icon>
+export const EigenIcoon = () => (
+  <Icon aria-label="X (voorheen Twitter)" role="img">
+    <IconBrandX />
+  </Icon>
+);
 ```
 
-- Als je veel eigen icons hebt kan je eigen icons toevoegen aan de icon set. Als deze hetzelfde icon ID hebben als een bestaande uit de [Rijkshuisstijl community icon set](?path=/docs/rhc-templates-default-icon-set--docs), wordt deze overschreven met je eigen icon.
+### Icoon uit een andere set
+
+Met `registerIconSet` voeg je iconen toe aan de iconenset. Een icoon met hetzelfde id als een bestaand icoon vervangt dat icoon. De [vlaggen](?path=/docs/rhc-templates-flag-icon-set--docs) zijn ook als set beschikbaar.
 
 ```tsx
-import { Icon, registerIconSet } from from '@rijkshuisstijl-community/icon-react';
-import { MijnEigenIcon, NogEenIcon, EnEenDerdeIcon } from 'mijn-icon-package';
+import { flagIconSet, Icon, registerIconSet } from '@rijkshuisstijl-community/components-react';
+import { MijnEigenIcoon } from 'mijn-iconen';
 
-registerIconSet({
-  'mijn-eigen-icon': <MijnEigenIcon />,
-  'nog-een-icon': <NogEenIcon />,
-  'en-een-derde-icon': <EnEenDerdeIcon />,
-});
+registerIconSet(flagIconSet);
+registerIconSet({ 'mijn-eigen-icoon': <MijnEigenIcoon /> });
 
-<Icon icon="mijn-eigen-icon" />
-<Icon icon="nog-een-icon" />
-<Icon icon="en-een-derde-icon" />
-
+export const AndereSet = () => (
+  <>
+    <Icon aria-hidden icon="nl-flag" />
+    <Icon aria-hidden icon="mijn-eigen-icoon" />
+  </>
+);
 ```
+
+## Toegankelijkheid in de implementatie
+
+- De `Icon` en de SVG's in de iconenset hebben geen `aria-hidden`. Zet `aria-hidden` op een decoratief icoon.
+- Geeft een icoon zonder tekst informatie, geef het dan `role="img"` en een `aria-label` (WCAG 1.1.1).
+- Een icoon in een button of link zonder tekst: geef de button of link de toegankelijke naam, niet het icoon.
+
+## API Referentie
+
+### Icon
+
+Overige attributen van `<span>` worden doorgegeven.
+
+| Prop       | Type        | Default | Beschrijving                                      |
+| ---------- | ----------- | ------- | ------------------------------------------------- |
+| `icon`     | `string`    | -       | Id van een icoon uit de geregistreerde iconenset. |
+| `children` | `ReactNode` | -       | Eigen SVG of icooncomponent.                      |
+
+### registerIconSet
+
+| Prop      | Type                        | Default | Beschrijving                                   |
+| --------- | --------------------------- | ------- | ---------------------------------------------- |
+| `iconSet` | `Record<string, ReactNode>` | -       | Iconen die aan de iconenset worden toegevoegd. |

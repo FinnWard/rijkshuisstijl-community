@@ -1,45 +1,78 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community FormFieldCheckboxOption component
+# Rijkshuisstijl Community Form Field Checkbox Option component
 
-De `FormFieldCheckboxOption` component is een uitbreidingscomponent van `FormFieldCheckbox` uit de `@utrecht/component-library-react`. Deze component voegt extra functionaliteit toe, zoals foutmeldingen met een icoon en toegankelijke beschrijvingen.
+De `FormFieldCheckboxOption` is één checkbox met label, en optioneel een beschrijving en foutmelding. Gebruik hem los of binnen een [Form Field Checkbox Group](?path=/docs/rhc-form-field-checkbox-group--docs).
 
-## Functionaliteit
+## Installatie
 
-De FormFieldCheckboxOption component biedt:
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-- Een checkbox met een optionele beschrijving.
-- Weergave van foutmeldingen inclusief een foutmelding icoon.
-- Automatische generatie van toegankelijke ID's voor beschrijvingen en foutmeldingen.
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/components-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-## Terminologie
+## Gebruik
 
-- **Checkbox:** Een invoerelement waarmee een gebruiker een optie kan aan- of uitvinken.
-- **description:** Een extra tekst onder de checkbox om context te bieden.
-- **errorMessage:** Een visuele indicatie van een ongeldig invoerveld, inclusief een foutmelding-icoon.
-
-## Usage
+### Eenvoudig voorbeeld
 
 ```tsx
 import { FormFieldCheckboxOption } from '@rijkshuisstijl-community/components-react';
 
-<FormFieldCheckboxOption label="Checkbox" />;
+export const Voorbeeld = () => <FormFieldCheckboxOption label="Ik ga akkoord met de voorwaarden" name="voorwaarden" />;
 ```
 
-## Voorbeelden met verkeerde implementatie
+### Optie met beschrijving
 
-- Ontbrekende label prop
-
-```jsx
-<FormFieldCheckboxOption />
+```tsx
+<FormFieldCheckboxOption
+  description="We sturen je maximaal één e-mail per maand."
+  label="Ik wil de nieuwsbrief ontvangen"
+  name="nieuwsbrief"
+/>
 ```
 
-- Geen gebruik van `invalid` bij een foutmelding
+### Optie met foutmelding
 
-```jsx
-// Fout
-<FormFieldCheckboxOption errorMessage="Dit veld is verplicht" />
+De foutmelding wordt alleen getoond met `invalid`.
 
-// Correct
-<FormFieldCheckboxOption invalid errorMessage="Dit veld is verplicht" />
+```tsx
+<FormFieldCheckboxOption
+  errorMessage="Je moet akkoord gaan met de voorwaarden."
+  invalid
+  label="Ik ga akkoord met de voorwaarden"
+  name="voorwaarden"
+  required
+/>
 ```
+
+## Toegankelijkheid in de implementatie
+
+- Het label is gekoppeld aan de checkbox, en de beschrijving en foutmelding via `aria-describedby` (WCAG 1.3.1 en 3.3.1).
+- `invalid` zet de ongeldige stijl op het veld; met `inputInvalid` markeer je alleen de checkbox zelf als ongeldig.
+- Toetsenbord: `Tab` naar de checkbox, `Spatie` om aan en uit te zetten.
+
+## API Referentie
+
+### FormFieldCheckboxOption
+
+Accepteert de props van `FormFieldCheckbox` uit de Utrecht component library.
+
+| Prop             | Type                    | Default | Beschrijving                                 |
+| ---------------- | ----------------------- | ------- | -------------------------------------------- |
+| `label`          | `ReactNode`             | -       | Label van de checkbox. Verplicht.            |
+| `description`    | `ReactNode`             | -       | Uitleg bij de optie.                         |
+| `errorMessage`   | `ReactNode`             | -       | Foutmelding; alleen zichtbaar met `invalid`. |
+| `invalid`        | `boolean`               | `false` | Het veld is ongeldig.                        |
+| `inputInvalid`   | `boolean`               | `false` | Alleen de checkbox is ongeldig.              |
+| `checked`        | `boolean`               | -       | Gecontroleerde waarde.                       |
+| `defaultChecked` | `boolean`               | -       | Beginwaarde.                                 |
+| `indeterminate`  | `boolean`               | `false` | Gedeeltelijk geselecteerd.                   |
+| `disabled`       | `boolean`               | `false` | Uitgeschakeld.                               |
+| `required`       | `boolean`               | `false` | Verplicht.                                   |
+| `name`           | `string`                | -       | `name` van de checkbox.                      |
+| `value`          | `string`                | -       | `value` van de checkbox.                     |
+| `onChange`       | `ChangeEventHandler`    | -       | Wordt aangeroepen bij een wijziging.         |
+| `inputRef`       | `Ref<HTMLInputElement>` | -       | Ref naar het input-element.                  |

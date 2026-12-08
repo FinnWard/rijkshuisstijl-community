@@ -11,7 +11,8 @@ const meta = {
     docs: { description: { component: mergeMarkdown([readme]) } },
     componentOrigin: 'Dit component is overgenomen van de Gemeente Utrecht.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/ColumnLayout.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/column-layout-react/src/ColumnLayout.tsx',
+    website: 'https://rijkshuisstijl-community.nl/column-layout/',
   },
   args: {
     children: '',

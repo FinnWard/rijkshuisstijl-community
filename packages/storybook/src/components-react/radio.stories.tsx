@@ -1,10 +1,8 @@
 import { Radio, type RadioProps } from '@rijkshuisstijl-community/components-react';
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
-import readme from '@utrecht/components/radio-button/README.md?raw';
-import anatomyDocs from '@utrecht/components/radio-button/docs/anatomy.nl.md?raw';
-import visualDesignDocs from '@utrecht/components/radio-button/docs/visual-design.nl.md?raw';
 import clsx from 'clsx';
+import readme from './radio.md?raw';
 
 interface RadioStoryArgs extends RadioProps {
   focus?: boolean;
@@ -83,15 +81,15 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: add usage documentation
-        component: mergeMarkdown([readme, anatomyDocs, visualDesignDocs]),
+        component: mergeMarkdown([readme]),
       },
     },
     // TODO: add Figma and NL DesignSystem links
     componentOrigin:
-      'Dit component en de documentatie hieronder is overgenomen van de Gemeente Utrecht (daar heeft het de naam RadioButton), met styling van de Rijkshuisstijl Community.',
+      'Dit component is overgenomen van de Gemeente Utrecht (daar heet het RadioButton), met styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Radio.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/radio-react/src/Radio.tsx',
+    website: 'https://rijkshuisstijl-community.nl/radio-button/',
   },
 } satisfies Meta<RadioStoryArgs>;
 

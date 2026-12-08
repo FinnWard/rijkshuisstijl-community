@@ -1,60 +1,85 @@
 <!-- @license CC0-1.0 -->
 
-# Richtlijnen
+# Rijkshuisstijl Community Action Group component
 
-- Plaatsing: De action group wordt meestal horizontaal weergegeven, maar kan ook verticaal worden weergegeven als er onvoldoende ruimte is (bijvoorbeeld op mobiele apparaten of in smalle vensters).
-- Gebruik van knoppen: Wanneer een actie belangrijker is dan de andere, geef de belangrijkste actie een prominente stijl (bijvoorbeeld een primaire knop).
-- ARIA-rol: De role="group" is van toepassing op de container, om aan te geven dat de acties samen horen. Elke individuele actie heeft de role="button" voor knoppen, of role="link" voor links.
+De `ActionGroup` zet een aantal buttons of links die bij elkaar horen in een rij of kolom, met de juiste ruimte ertussen.
+
+## Installatie
+
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
+
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/action-group-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
+
+## Gebruik
+
+### Eenvoudig voorbeeld
+
+```tsx
+import { ActionGroup, Button } from '@rijkshuisstijl-community/components-react';
+
+export const Voorbeeld = () => (
+  <ActionGroup>
+    <Button purpose="primary">Volgende stap</Button>
+    <Button purpose="secondary">Opslaan en later verder</Button>
+  </ActionGroup>
+);
+```
+
+### Acties naast elkaar
+
+Dit is de standaard (`direction="row"`). Zet de primaire actie als eerste.
+
+```tsx
+<ActionGroup direction="row">
+  <Button purpose="primary">Versturen</Button>
+  <Button purpose="subtle">Annuleren</Button>
+</ActionGroup>
+```
+
+### Acties onder elkaar
+
+```tsx
+<ActionGroup direction="column">
+  <Button purpose="primary">Versturen</Button>
+  <Button purpose="secondary">Vorige stap</Button>
+</ActionGroup>
+```
+
+### Acties onder elkaar over de volle breedte
+
+Met `column-stretch` nemen de acties de volle breedte in. Gebruik dit bijvoorbeeld op kleine schermen.
+
+```tsx
+<ActionGroup direction="column-stretch">
+  <Button purpose="primary">Versturen</Button>
+  <Button purpose="secondary">Vorige stap</Button>
+</ActionGroup>
+```
 
 ## Anatomie
 
-De `ActionGroup` component bestaat uit de volgende elementen:
+| Element   | Class                                                                  |
+| --------- | ---------------------------------------------------------------------- |
+| Container | `utrecht-button-group`                                                 |
+| Richting  | `utrecht-button-group--column`, `utrecht-button-group--column-stretch` |
 
-- Container (ActionGroup): Dit is de container van de groep, die alle actie-elementen bevat en bepaalt hoe de acties gepositioneerd worden (horizontaal of verticaal).
-- Acties (Buttons): Elke actie binnen de groep is een knop (Button).
-- Appearance: Elke knop moet een duidelijke stijl hebben. Primaire acties krijgen een opvallende stijl, terwijl secundaire acties een minder prominente stijl hebben.
+## Toegankelijkheid in de implementatie
 
-## Voorbeelden met verkeerde implementatie
+- De `ActionGroup` heeft geen eigen rol: de buttons en links erin blijven gewone buttons en links. Voeg alleen `role="group"` met een `aria-label` toe als de groep een naam nodig heeft om begrijpelijk te zijn.
+- De volgorde in de code is de volgorde voor toetsenbord en schermlezer. Verander de volgorde niet alleen met CSS (WCAG 1.3.2 en 2.4.3).
+- Zet alleen interactieve elementen in de groep, zoals `Button`, `LinkButton` of `Link`, en geen losse tekst of `div`-elementen.
 
-Hier zijn enkele veelvoorkomende fouten bij het implementeren van ActionGroup en hoe deze kunnen worden vermeden:
+## API Referentie
 
-- Niet gerelateerde acties groeperen: Plaats geen acties samen die geen verband met elkaar hebben.
+### ActionGroup
 
-```jsx
-<ActionGroup direction="row">
-  <Button appearance="primary-action-button">Save</Button>
-  <Button appearance="secondary-action-button">Delete User</Button>
-</ActionGroup>
-```
+Overige HTML-attributen van het element worden doorgegeven.
 
-- Verkeerde children gebruiken
-
-```jsx
-// Verkeerd
-<ActionGroup direction="row">
-  <div>Ongeldig element</div>
-  <Button appearance="primary-action-button">Save</Button>
-</ActionGroup>
-
-// Correct
-<ActionGroup direction="row">
-  <Button appearance="primary-action-button">Save</Button>
-  <Button appearance="secondary-action-button">Cancel</Button>
-</ActionGroup>
-```
-
-- Acties zonder duidelijke appearance: Elke actie moet een duidelijke stijl hebben zodat gebruikers het belang van de actie kunnen herkennen.
-
-```jsx
-// Verkeerd
-<ActionGroup direction="row">
-  <Button>Save</Button>
-  <Button>Cancel</Button>
-</ActionGroup>
-
-// Correct
-<ActionGroup direction="row">
-  <Button appearance="primary-action-button">Save</Button>
-  <Button appearance="secondary-action-button">Cancel</Button>
-</ActionGroup>
-```
+| Prop        | Type                                    | Default | Beschrijving            |
+| ----------- | --------------------------------------- | ------- | ----------------------- |
+| `direction` | `'row' \| 'column' \| 'column-stretch'` | `'row'` | Richting van de acties. |
+| `children`  | `ReactNode`                             | -       | De buttons of links.    |

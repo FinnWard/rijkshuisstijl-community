@@ -16,7 +16,9 @@ const meta = {
       },
     },
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/ExpandableCheckboxGroup.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/src/ExpandableCheckboxGroup.tsx',
+    website: 'https://rijkshuisstijl-community.nl/expandable-checkbox-group/',
+    componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
   },
 } satisfies Meta<typeof ExpandableCheckboxGroup>;
 

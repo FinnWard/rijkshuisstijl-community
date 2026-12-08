@@ -13,7 +13,6 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structured in the Utrecht documentation source (including with usage and wcag documentation)
         component: mergeMarkdown([readme]),
       },
     },
@@ -23,7 +22,8 @@ const meta = {
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met HTML aanpassingen en styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/UnorderedList.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/unordered-list-react/src/UnorderedList.tsx',
+    website: 'https://rijkshuisstijl-community.nl/unordered-list/',
   },
 } satisfies Meta<typeof UnorderedList>;
 

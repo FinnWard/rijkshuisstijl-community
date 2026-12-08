@@ -24,7 +24,8 @@ const meta = {
     // TODO: add Figma and NL DesignSystem links
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/RadioGroup.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/radio-group-react/src/RadioGroup.tsx',
+    website: 'https://rijkshuisstijl-community.nl/radio-group/',
   },
 } satisfies Meta<typeof FormFieldRadio>;
 

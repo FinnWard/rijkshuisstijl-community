@@ -1,29 +1,50 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community pre-heading component
+# Rijkshuisstijl Community Pre-heading component
 
-## Gebruik en toegankelijkheid van pre-headings
+De `PreHeading` toont een korte tekst boven een kop, zoals "Stap 1 van 8". In de HTML staat de kop eerst en de pre-heading erna; met CSS staat de pre-heading visueel boven de kop.
 
-- Gebruik altijd maar één heading in combinatie met een pre-heading.
-- Gebruik alleen een pre-heading als er content onder staat.
-- Gebruikers van screenreaders gebruiken headings en pre-headings vaak om een indruk te krijgen van de structuur van een pagina.
-- Gebruik pre-headings niet voor de opmaak maar alleen voor de tekstuele hiërarchie van de content.
-- Beperk het aantal pre-headings op een pagina.
+## Installatie
 
-### De pre-heading component beschikt over property `heading`
-
-**heading (verplicht)**
-Dit verwijst naar het Heading component. Dit component is nodig om vervolgens de pre-heading visueel boven te tonen. In de HTML zal deze nog steeds onder de heading getoond zijn.
-
-**children (verplicht)**
-Dit verwijst naar het text component dat als child kan worden meegegeven aan de PreHeading. Dit is de text die visueel getoond gaat worden boven de heading.
-
-## Usage
-
-```tsx
-import { PreHeading } from '@rijkshuisstijl-community/components-react';
-
-<PreHeading heading={<Heading level={1}>Introductie</Heading>}>Stap 1 van 8</PreHeading>;
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
 ```
 
----
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/pre-heading-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
+
+## Gebruik
+
+### Eenvoudig voorbeeld
+
+```tsx
+import { Heading, PreHeading } from '@rijkshuisstijl-community/components-react';
+
+export const Voorbeeld = () => (
+  <PreHeading heading={<Heading level={1}>Persoonsgegevens</Heading>}>Stap 1 van 8</PreHeading>
+);
+```
+
+### Pre-heading boven een kop
+
+```tsx
+<PreHeading heading={<Heading level={2}>Nieuwe regels voor huurtoeslag</Heading>}>Nieuwsbericht</PreHeading>
+```
+
+## Toegankelijkheid in de implementatie
+
+- Omdat de kop in de HTML eerst staat, leest een schermlezer eerst de kop en dan de pre-heading. Zo blijft de kop goed te vinden bij navigeren op koppen (WCAG 1.3.1 en 1.3.2).
+- Zet de informatie uit de pre-heading niet alleen daar als die nodig is om de kop te begrijpen.
+- Gebruik per kop maximaal één pre-heading.
+
+## API Referentie
+
+### PreHeading
+
+Overige attributen worden doorgegeven aan de container (`rhc-heading-container`).
+
+| Prop       | Type                         | Default | Beschrijving                               |
+| ---------- | ---------------------------- | ------- | ------------------------------------------ |
+| `heading`  | `ReactElement<HeadingProps>` | -       | De kop; geef een `Heading` mee. Verplicht. |
+| `children` | `ReactNode`                  | -       | Tekst van de pre-heading.                  |

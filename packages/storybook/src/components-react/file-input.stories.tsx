@@ -23,7 +23,8 @@ const meta = {
     // TODO: add Figma and NL DesignSystem links
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/FileInput.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/file-input-react/src/FileInput.tsx',
+    website: 'https://rijkshuisstijl-community.nl/file-input/',
   },
 } satisfies Meta<typeof FileInput>;
 

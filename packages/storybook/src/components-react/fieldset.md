@@ -2,80 +2,107 @@
 
 # Rijkshuisstijl Community Fieldset component
 
-## States
+De `Fieldset` groepeert formuliervelden die bij elkaar horen in een `<fieldset>` met een `<legend>`.
 
-### `disabled`
+## Installatie
 
-Een veldengroep waar alle velden `disabled` zijn.
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-### `invalid`
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/fieldset-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-Een veldengroep die niet valide is. Gebruik deze voor veldengroepen de als geheel gevalideerd worden, bijvoorbeeld een _radio group_ of een _checkbox group_. Gebruik `invalid` niet voor veldengroepen waar één los onderdeel invalide is, bijvoorbeeld: als één van de vragen nog niet beantwoord is.
+## Gebruik
 
-## HTML
+### Eenvoudig voorbeeld
 
-In HTML kun je de `<fieldset>` en `<legend>` elementen gebruiken, die worden automatisch gekoppeld aan radio buttons en checkboxes.
+```tsx
+import { Fieldset, FormFieldTextInput } from '@rijkshuisstijl-community/components-react';
 
-Voor een radio button group gebruik je `<fieldset role="radiogroup">`, dat maakt het extra duidelijk voor screen reader gebruikers. `<fieldset>` heeft als default `role="group"` en daarom hoef je nooit `<fieldset role="group">` te gebruiken.
+export const Voorbeeld = () => (
+  <Fieldset legend="Je adres">
+    <FormFieldTextInput autoComplete="postal-code" label="Postcode" name="postcode" />
+    <FormFieldTextInput label="Huisnummer" name="huisnummer" />
+  </Fieldset>
+);
+```
 
-De bijzondere browser default stylesheet voor `<fieldset>` en `<legend>` maken het erg moeilijk om CSS te gebruiken voor deze elementen, maar voor toegankelijkheid is het echter zeker de moeite waarde deze elementen toch te gebruiken. Gebruik de reset CSS voor fieldset en legend om geen default styles te gebruiken.
+### Groep met legend
 
-Gebruik een extra `<div>` om je `<fieldset>` zodat het mogelijk wordt een `background-color` of `border` in te stellen, door de browser default stylesheet is dat voor `<fieldset>` niet goed mogelijk.
+De legend kan ook een kop bevatten. Zet `section` voor een fieldset die een hele sectie van een formulier vormt.
 
-### HTML attributen
+```tsx
+import { Fieldset, FieldsetLegend, Heading } from '@rijkshuisstijl-community/components-react';
 
-Deze attributen moet je kunnen gebruiken in de fieldset component van een framework:
+export const MetKop = () => (
+  <Fieldset section>
+    <FieldsetLegend>
+      <Heading level={2}>Je adres</Heading>
+    </FieldsetLegend>
+    …
+  </Fieldset>
+);
+```
 
-- `class`
-- [`disabled`](https://html.spec.whatwg.org/multipage/form-elements.html#dom-fieldset-disabled)
-- `hidden`: om een _conditional fieldset_ te maken moet je het `hidden` attribuut kunnen gebruiken
-- `role`: het moet mogelijk zijn `role="radiogroup"` in te stellen
-- `aria-describedby`: gebruik bij voorkeur `<legend>`
-- `aria-invalid`
+### Uitgeschakelde groep
 
-Deze attributen willen mensen soms ook gebruiken:
+`disabled` geeft de legend de uitgeschakelde stijl. Zet `disabled` ook op de velden zelf.
 
-- `aria-label`: gebruik bij voorkeur `<legend>`
-- `aria-labelledby`: gebruik bij voorkeur `<legend>`
-- `aria-disabled`: gebruik bij voorkeur `disabled`, behalve als je _client-side form validation_ gebruikt om `aria-disabled` te maken.
-- [`form`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#dom-fae-form)
-- [`name`](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#dom-fe-name)
-
-## CSS
-
-De tokens voor `background-color` en `border` werken niet goed als alleen een `<fieldset>` wordt gebruikt. Voor goed resultaat is een extra `div` nodig. De HTML component heeft daarom geen goede ondersteuning voor `background-color` en `border`.
-
-## Voorbeelden met verkeerde implementatie
-
-- Verkeerd gebruik van niet ondersteunde elementen
-
-```jsx
-// Verkeerd
-<Fieldset>
-  <span>Ongeldig element</span>
-</Fieldset>
-
-// Correct
-<Fieldset legend="Persoonlijke gegevens">
-  <input type="text" placeholder="Naam" />
+```tsx
+<Fieldset disabled legend="Gegevens partner">
+  <FormFieldTextInput disabled label="Naam partner" name="partner" />
 </Fieldset>
 ```
 
-- Vergeten van een `legend`
+### Ongeldige groep
 
-```jsx
-// Verkeerd
-<Fieldset>
-  <input type="checkbox" />
-</Fieldset>
+Zet `invalid` als de groep als geheel niet goed is ingevuld, en toon een foutmelding in de groep.
 
-// Correct
-<Fieldset legend="Voorwaarden">
-  <input type="checkbox" />
-</Fieldset>
+```tsx
+import {
+  Fieldset,
+  FormFieldErrorMessage,
+  FormFieldRadio,
+  RadioGroup,
+} from '@rijkshuisstijl-community/components-react';
+
+export const Ongeldig = () => (
+  <Fieldset aria-describedby="woonsituatie-fout" invalid legend="Wat is je woonsituatie?" role="radiogroup">
+    <FormFieldErrorMessage id="woonsituatie-fout">Kies je woonsituatie.</FormFieldErrorMessage>
+    <RadioGroup>
+      <FormFieldRadio label="Huurwoning" name="woonsituatie" value="huur" />
+      <FormFieldRadio label="Koopwoning" name="woonsituatie" value="koop" />
+    </RadioGroup>
+  </Fieldset>
+);
 ```
 
-## Relevante WCAG regels
+## Toegankelijkheid in de implementatie
 
-- [WCAG eis 1.3.5](https://www.w3.org/TR/WCAG21/#identify-input-purpose)
-  - voor een _radio group_ en _checkbox group_ is fieldset een goede manier het doel van de groep aan te geven
+- Een `<fieldset>` heeft standaard `role="group"`; zet dat niet zelf. Voor een groep radio buttons kun je `role="radiogroup"` gebruiken.
+- Geef elke fieldset een legend, met `legend` of `FieldsetLegend` (WCAG 1.3.1 en 3.3.2).
+- Koppel een foutmelding voor de hele groep met `aria-describedby` (WCAG 3.3.1).
+- Let op: `disabled` en `invalid` worden nu niet doorgegeven aan het `<fieldset>`-element, maar veranderen alleen de stijl van de legend. Zet `disabled` daarom ook op de velden, en markeer ongeldige velden zelf.
+- Door de standaardstijl van browsers werken `background-color` en `border` slecht op een `<fieldset>`. Zet er een extra `div` omheen als je die nodig hebt.
+
+## API Referentie
+
+### Fieldset
+
+Overige HTML-attributen van het element worden doorgegeven.
+
+| Prop       | Type        | Default | Beschrijving                                       |
+| ---------- | ----------- | ------- | -------------------------------------------------- |
+| `legend`   | `ReactNode` | -       | Tekst van de legend.                               |
+| `legendId` | `string`    | -       | `id` van de legend, om ernaar te verwijzen.        |
+| `section`  | `boolean`   | `false` | Fieldset die een sectie van het formulier vormt.   |
+| `disabled` | `boolean`   | `false` | Uitgeschakelde stijl van de legend.                |
+| `invalid`  | `boolean`   | `false` | Ongeldige stijl van de legend.                     |
+| `name`     | `string`    | -       | `name` van de fieldset.                            |
+| `form`     | `string`    | -       | `id` van het formulier waar de fieldset bij hoort. |
+
+### FieldsetLegend
+
+Legend als losse component, voor eigen inhoud zoals een kop.

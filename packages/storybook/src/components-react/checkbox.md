@@ -2,62 +2,86 @@
 
 # Rijkshuisstijl Community Checkbox component
 
-Checkboxes worden meestal gebruikt om gebruikers de mogelijkheid te geven een reeks keuzes te maken (nul, één of meer). Ze kunnen ook worden gebruikt om gebruikers te laten aangeven dat ze akkoord gaan met specifieke voorwaarden."
+De `Checkbox` rendert alleen het `<input type="checkbox">`. Voor een checkbox met label gebruik je [Form Field Checkbox Option](?path=/docs/rhc-form-field-checkbox-option--docs); gebruik de losse `Checkbox` alleen als je het label zelf koppelt.
 
-## Hoe te gebruiken
+## Installatie
 
-Checkboxes worden gebruikt voor meerdere keuzes, niet voor wederzijds exclusieve keuzes. Elk selectievakje functioneert onafhankelijk van de andere vakjes in de lijst, waardoor het aanvinken van een extra vakje geen invloed heeft op andere selecties.
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
+
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/checkbox-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
+
+## Gebruik
+
+### Eenvoudig voorbeeld
 
 ```tsx
 import { Checkbox } from '@rijkshuisstijl-community/components-react';
 
-<Checkbox>Checkbox</Checkbox>;
+export const Voorbeeld = () => (
+  <>
+    <Checkbox id="voorwaarden" name="voorwaarden" />
+    <label className="utrecht-form-label utrecht-form-label--checkbox" htmlFor="voorwaarden">
+      Ik ga akkoord met de voorwaarden
+    </label>
+  </>
+);
 ```
 
-## Containers
+### Losse checkbox
 
-Checkboxes kunnen worden gebruikt in forms op pagina's of in modals.
+```tsx
+import { FormFieldCheckboxOption } from '@rijkshuisstijl-community/components-react';
 
-## Best practices
+export const LosseCheckbox = () => (
+  <FormFieldCheckboxOption label="Ik ga akkoord met de voorwaarden" name="voorwaarden" required />
+);
+```
 
-### Do's
+### Meerdere checkboxen
 
-Checkboxes moeten:
+```tsx
+import { FormFieldCheckboxGroup, FormFieldCheckboxOption } from '@rijkshuisstijl-community/components-react';
 
-- Onafhankelijk van elkaar werken: het selecteren van een checkbox mag de selectie van een andere checkbox in de lijst niet veranderen.
-- Positief geformuleerd zijn: bijvoorbeeld "Meldingen inschakelen" in plaats van "Meldingen uitschakelen".
-- Altijd een label hebben wanneer je ze gebruikt om een instelling aan of uit te zetten.
-- Label-tags gebruiken als klikbare elementen.
-- In een logische volgorde worden geplaatst, bijvoorbeeld alfabetisch, numeriek, op tijdsbasis, of volgens een ander duidelijk systeem.
-- Een link bevatten naar meer informatie of een subtitel hebben voor extra uitleg. Vertrouw niet op tooltips om een checkbox uit te leggen.
-- Indien te lang, over de tweede regel doorlopen. Dit heeft de voorkeur boven afkorten.
-- Indien te lang, links worden uitgelijnd.
-- Indien te lang, laat de tekst onder de checkbox doorlopen zodat de controle en het label bovenaan zijn uitgelijnd.
+export const MeerdereCheckboxen = () => (
+  <FormFieldCheckboxGroup label="Welke toeslagen ontvang je?">
+    <FormFieldCheckboxOption label="Huurtoeslag" name="toeslag" value="huur" />
+    <FormFieldCheckboxOption label="Zorgtoeslag" name="toeslag" value="zorg" />
+  </FormFieldCheckboxGroup>
+);
+```
 
-### Don'ts
+### Gedeeltelijk geselecteerd
 
-Checkboxes mogen niet:
+`indeterminate` zet de eigenschap `indeterminate` van het input-element. Gebruik dit voor een checkbox die een deel van de onderliggende opties selecteert.
 
-- Niet worden afgebroken door een taak over te slaan als het label te lang is en over 2 regels doorloopt.
+```tsx
+<Checkbox aria-controls="opties" checked={false} indeterminate onChange={selecteerAlles} />
+```
 
-## Content guidelines
+## Toegankelijkheid in de implementatie
 
-### Checkboxlabels moeten
+- Koppel altijd een label: via `FormFieldCheckboxOption`, of met `id` en een `<label htmlFor>` (WCAG 1.3.1, 3.3.2 en 4.1.2).
+- Gebruik `invalid` samen met een foutmelding in tekst; `invalid` zet `aria-invalid` (WCAG 3.3.1).
+- `required` zet het HTML-attribuut; met `inputRequired` zet je alleen `aria-required`, zonder de browservalidatie.
+- Toetsenbord: met `Tab` naar de checkbox, met `Spatie` aan- en uitzetten.
 
-- Beginnen met een hoofdletter.
-- Niet eindigen met een leesteken als het een enkele zin, woord of fragment is.
-- In het geval dat de checkbox vraagt om akkoord te gaan met de voorwaarden, de eerste persoon gebruiken (bijvoorbeeld: "Ik ga akkoord met de voorwaarden").
+## API Referentie
 
-## Keyboard support
+### Checkbox
 
-Gebruik de tab-toets om de focus naar elke checkbox te verplaatsen (of shift + tab om achteruit te navigeren).
-Activeer of deactiveer checkboxes met de spatiebalk.
+Overige attributen van `<input>`, behalve `type`, worden doorgegeven.
 
-## Alternatives and related components
-
-- Gebruik radio buttons om een lijst met opties weer te geven waarbij gebruikers slechts één keuze kunnen maken.
-
-### Referenties
-
-- [NNGroup: Checkboxes vs. Radio Buttons](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/)
-- [UX Planet: Checkbox and Toggle in Forms](https://uxplanet.org/checkbox-and-toggle-in-forms-f0de6086ac41)
+| Prop             | Type      | Default | Beschrijving                                         |
+| ---------------- | --------- | ------- | ---------------------------------------------------- |
+| `checked`        | `boolean` | -       | Gecontroleerde waarde.                               |
+| `defaultChecked` | `boolean` | -       | Beginwaarde.                                         |
+| `indeterminate`  | `boolean` | `false` | Gedeeltelijk geselecteerd.                           |
+| `invalid`        | `boolean` | `false` | Ongeldige waarde; zet `aria-invalid`.                |
+| `required`       | `boolean` | `false` | Verplicht veld.                                      |
+| `inputRequired`  | `boolean` | `false` | Zet alleen `aria-required`.                          |
+| `disabled`       | `boolean` | `false` | Uitgeschakeld.                                       |
+| `appearance`     | `string`  | -       | Alternatieve weergave van de Utrecht-basiscomponent. |

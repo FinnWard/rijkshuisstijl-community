@@ -28,7 +28,8 @@ const meta = {
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/OrderedList.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/ordered-list-react/src/OrderedList.tsx',
+    website: 'https://rijkshuisstijl-community.nl/ordered-list/',
   },
 } satisfies Meta<typeof OrderedListItem>;
 

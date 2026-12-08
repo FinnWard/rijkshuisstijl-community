@@ -1,9 +1,6 @@
 import { Image } from '@rijkshuisstijl-community/components-react';
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import referenceDocs from '@utrecht/components/img/docs/references.nl.md?raw';
-import htmlDocs from '@utrecht/components/img/docs/technology-html.nl.md?raw';
-import wcagDocs from '@utrecht/components/img/docs/wcag.nl.md?raw';
 import readme from './image.md?raw';
 
 const meta = {
@@ -51,16 +48,17 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: mergeMarkdown([readme, htmlDocs, referenceDocs, wcagDocs]),
+        component: mergeMarkdown([readme]),
       },
     },
     nldesignsystem: 'https://nldesignsystem.nl/image',
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek?node-id=1303-6078&p=f&t=qOUC6V0a7o4DPaSw-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Image.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/image-react/src/Image.tsx',
+    website: 'https://rijkshuisstijl-community.nl/image/',
     componentOrigin:
-      'Dit component is overgenomen van de Gemeente Utrecht, maar de photo property altijd geset, daardoor is hij altijd max-height en max-width 100%.',
+      'Dit component is overgenomen van de Gemeente Utrecht. De `photo`-property staat altijd aan, zodat de afbeelding nooit breder of hoger wordt dan 100%.',
   },
 } as Meta<typeof Image>;
 

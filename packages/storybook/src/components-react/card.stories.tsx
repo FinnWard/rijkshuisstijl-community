@@ -68,10 +68,12 @@ const meta = {
         component: mergeMarkdown([readme]),
       },
     },
-    github: 'https://github.com/nl-design-system/rijkshuisstijl-community/issues/561',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/card-react/src/Card.tsx',
+    website: 'https://rijkshuisstijl-community.nl/card/',
     figma:
       'https://www.figma.com/design/Nv5EsCW9ioWBUSi9m9JqOa/Local---Rijkshuisstijl---Bibliotheek?node-id=472-1420&p=f&t=fuaKEQHb4FZ444xP-0',
-    nldesignsystem: 'https://nldesignsystem.nl/card-as-link',
+    nldesignsystem: 'https://nldesignsystem.nl/card/',
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
   },
 } as Meta<typeof Card>;

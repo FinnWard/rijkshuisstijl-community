@@ -29,11 +29,13 @@ const meta = {
   },
   parameters: {
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Drawer.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/drawer-react/src/Drawer.tsx',
+    website: 'https://rijkshuisstijl-community.nl/drawer/',
     nldesignsystem: 'https://www.nldesignsystem.nl/drawer',
     figma:
       'https://www.figma.com/design/3cORTNo1mrlNBUtU5a8YXK/NL-Design-System---Bibliotheek--Community-?node-id=6021-5140',
-    componentOrigin: 'Dit component is overgenomen van Utrech Drawer',
+    componentOrigin:
+      'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',
     docs: {
       description: {
         component: readme,

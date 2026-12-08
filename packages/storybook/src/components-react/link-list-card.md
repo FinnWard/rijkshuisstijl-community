@@ -1,47 +1,63 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community link list card component
+# Rijkshuisstijl Community Link List Card component
 
-De **LinkListCard** component biedt een manier om een **card** weer te geven met een heading en een collectie van links. Dit component accepteert twee verschillende props: `headingLevel`, `heading`
+De `LinkListCard` is een card met een kop en een [Link List](?path=/docs/rhc-link-list--docs).
 
-- **`headingLevel`** (`number`)
-  Dit bepaalt het niveau van de heading, vergelijkbaar met HTML heading-tags
+## Installatie
 
-- **`heading`** (`string`)
-  De tekst die weergegeven wordt binnen de heading.
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-## Anatomie
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/link-list-card-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-LinkListCard-component bestaat uit de volgende subcomponenten:
+## Gebruik
 
-- `Heading` Voor de weergave van de heading op basis van het doorgegeven niveau.
-- `LinkList` Een container die de links groepeert.
-- `LinkListLink` Voor elke individuele link, inclusief een standaardicoon (of je eigen linkcomponenten).
-
-Gebruik deze component om op een nette manier een kaart weer te geven met een overzicht van links en een heading.
-
-## Usage
+### Eenvoudig voorbeeld
 
 ```tsx
-import { LinkListCard } from '@rijkshuisstijl-community/components-react';
+import { LinkListCard, LinkListLink } from '@rijkshuisstijl-community/components-react';
 
-<LinkListCard headingLevel={3} heading="Heading Text">
-  {children}
-</LinkListCard>;
+export const Voorbeeld = () => (
+  <LinkListCard heading="Veelgezocht" headingLevel={2}>
+    <LinkListLink href="/huurtoeslag/">Huurtoeslag aanvragen</LinkListLink>
+    <LinkListLink href="/zorgtoeslag/">Zorgtoeslag aanvragen</LinkListLink>
+    <LinkListLink href="/wijzigen/">Wijziging doorgeven</LinkListLink>
+  </LinkListCard>
+);
 ```
 
-## Voorbeelden met verkeerde implementatie
+### Kaart met kop en links
 
-- Geen heading meegegeven
+Geef de links een icoon met `icon`.
 
-```jsx
-<LinkListCard headingLevel={3}>
-  <LinkListLink href="#">Link zonder heading</LinkListLink>
-</LinkListCard>
+```tsx
+import { Icon, LinkListCard, LinkListLink } from '@rijkshuisstijl-community/components-react';
+
+export const MetIconen = () => (
+  <LinkListCard heading="Direct regelen" headingLevel={2}>
+    <LinkListLink href="/huurtoeslag/" icon={<Icon aria-hidden icon="chevron-right" />}>
+      Huurtoeslag aanvragen
+    </LinkListLink>
+  </LinkListCard>
+);
 ```
 
-- Geen children meegegeven
+## Toegankelijkheid in de implementatie
 
-```jsx
-<LinkListCard headingLevel={3} heading="Lege lijst" />
-```
+- Kies `headingLevel` passend bij de koppenstructuur van de pagina (WCAG 1.3.1).
+- De links staan in een lijst; schermlezers lezen het aantal links voor.
+
+## API Referentie
+
+### LinkListCard
+
+| Prop           | Type                    | Default | Beschrijving                   |
+| -------------- | ----------------------- | ------- | ------------------------------ |
+| `heading`      | `ReactNode`             | -       | Kop van de card. Verplicht.    |
+| `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5` | -       | Niveau van de kop. Verplicht.  |
+| `children`     | `ReactNode`             | -       | De `LinkListLink`-componenten. |
+| `className`    | `string`                | -       | Extra class.                   |

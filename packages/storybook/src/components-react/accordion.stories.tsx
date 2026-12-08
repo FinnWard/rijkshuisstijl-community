@@ -1,9 +1,8 @@
 import { AccordionProvider, AccordionProviderProps } from '@rijkshuisstijl-community/components-react';
 import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
-import readme from '@utrecht/components/accordion/README.md?raw';
 import { UtrechtIconChevronDown } from '@utrecht/web-component-library-react';
-import usageDocs from './accordion-usage.md?raw';
+import readme from './accordion.md?raw';
 
 const meta = {
   component: AccordionProvider,
@@ -34,12 +33,12 @@ const meta = {
     tokensPrefix: 'utrecht-accordion',
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
-        component: mergeMarkdown([readme, usageDocs]),
+        component: mergeMarkdown([readme]),
       },
     },
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/Accordion.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/accordion-react/src/Accordion.tsx',
+    website: 'https://rijkshuisstijl-community.nl/accordion/',
     figma:
       'https://www.figma.com/design/Q5Imc7Xi9KnBQhcYI3Hytj/NL-Design-System---RHC-Bibliotheek?node-id=1261-4784&p=f&t=yhNWfojmtKDDjh16-0',
     nldesignsystem: 'https://www.nldesignsystem.nl/accordion/',

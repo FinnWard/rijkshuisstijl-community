@@ -107,7 +107,9 @@ const meta = {
   parameters: {
     //!VOEG HIER FIGMA LINK TOE
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-react/footer-react',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/footer-react/src/Footer.tsx',
+    website: 'https://rijkshuisstijl-community.nl/page-footer/',
+    componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     layout: 'fullscreen',
     docs: {
       description: {

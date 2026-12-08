@@ -20,7 +20,6 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source
         component: mergeMarkdown([readme]),
       },
     },
@@ -28,7 +27,10 @@ const meta = {
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek?node-id=1233-4274&t=AHS0qWRed9fEffkN-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/NumberBadge.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/number-badge-react/src/NumberBadge.tsx',
+    website: 'https://rijkshuisstijl-community.nl/number-badge/',
+    componentOrigin:
+      'Dit component is overgenomen van de NL Design System Number Badge candidate, met styling van de Rijkshuisstijl Community.',
   },
 } satisfies Meta<typeof NumberBadge>;
 export default meta;

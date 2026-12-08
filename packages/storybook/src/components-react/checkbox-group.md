@@ -1,49 +1,69 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community CheckboxGroup component
+# Rijkshuisstijl Community Checkbox Group component
 
-`CheckboxGroup` biedt de mogelijkheid om één of meerdere opties te selecteren uit een lijst. Het doel van de component is om een gestructureerde en toegankelijke manier te bieden om meerdere keuzemogelijkheden te groeperen.
+De `CheckboxGroup` is een container die een aantal `FormFieldCheckboxOption`-componenten onder elkaar zet. Gebruik hem binnen een [Form Field Checkbox Group](?path=/docs/rhc-form-field-checkbox-group--docs) of [Fieldset](?path=/docs/rhc-fieldset--docs), zodat de groep een vraag als naam heeft.
 
-`CheckboxGroup` bevat één of meerdere `FormFieldCheckboxOption` componenten.
+## Installatie
 
-## Terminologie
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-- **Checkbox:** Een invoerelement waarmee de gebruiker een optie kan selecteren of deselecteren.
-- **Checkbox Group:** Een gegroepeerde set van checkboxes met een gedeelde label.
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/checkbox-group-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-## Usage
+## Gebruik
+
+### Eenvoudig voorbeeld
 
 ```tsx
 import { CheckboxGroup, FormFieldCheckboxOption } from '@rijkshuisstijl-community/components-react';
 
-<CheckboxGroup>
-  <FormFieldCheckboxOption label="Checkbox 1" />,
-  <FormFieldCheckboxOption label="Checkbox 2" />,
-</CheckboxGroup>;
+export const Voorbeeld = () => (
+  <CheckboxGroup>
+    <FormFieldCheckboxOption label="E-mail" name="contact" value="email" />
+    <FormFieldCheckboxOption label="Telefoon" name="contact" value="telefoon" />
+  </CheckboxGroup>
+);
 ```
 
-## Voorbeelden met een verkeerde implementatie
+### Groep checkboxen
 
-Directe children zijn geen `FormFieldCheckboxOption`:
+Geef de groep een vraag met een `Fieldset` en `FieldsetLegend`.
 
-```jsx
-<CheckboxGroup>
-  <div>Ongeldig element</div>
-  <FormFieldCheckboxOption label="Checkbox 1" />,
-</CheckboxGroup>
+```tsx
+import {
+  CheckboxGroup,
+  Fieldset,
+  FieldsetLegend,
+  FormFieldCheckboxOption,
+} from '@rijkshuisstijl-community/components-react';
+
+export const GroepMetVraag = () => (
+  <Fieldset>
+    <FieldsetLegend>Hoe wil je bericht krijgen?</FieldsetLegend>
+    <CheckboxGroup>
+      <FormFieldCheckboxOption label="E-mail" name="contact" value="email" />
+      <FormFieldCheckboxOption label="Telefoon" name="contact" value="telefoon" />
+      <FormFieldCheckboxOption label="Post" name="contact" value="post" />
+    </CheckboxGroup>
+  </Fieldset>
+);
 ```
 
-Ontbrekende label property wanneer `FormFieldCheckbox` wordt gebruikt:
+## Toegankelijkheid in de implementatie
 
-```jsx
-<CheckboxGroup>
-  <FormFieldCheckboxOption />,
-</CheckboxGroup>
-```
+- De `CheckboxGroup` heeft geen eigen rol of naam. Zet hem in een `fieldset` met een `legend`, zodat schermlezers de vraag bij elke checkbox voorlezen (WCAG 1.3.1 en 3.3.2).
+- Gebruik als directe children alleen `FormFieldCheckboxOption`, met een `label`.
 
-Geen `CheckboxGroup` gebruiken:
+## API Referentie
 
-```jsx
-  <FormFieldCheckboxOption label="Checkbox 1" />,
-<FormFieldCheckboxOption label="Checkbox 2" />,
-```
+### CheckboxGroup
+
+Overige HTML-attributen van het element worden doorgegeven.
+
+| Prop       | Type        | Default | Beschrijving                              |
+| ---------- | ----------- | ------- | ----------------------------------------- |
+| `children` | `ReactNode` | -       | De `FormFieldCheckboxOption`-componenten. |

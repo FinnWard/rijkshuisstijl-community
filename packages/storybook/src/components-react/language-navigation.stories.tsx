@@ -16,7 +16,8 @@ const meta = {
     },
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/LanguageNavigation.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/language-navigation-react/src/LanguageNavigation.tsx',
+    website: 'https://rijkshuisstijl-community.nl/language-navigation/',
   },
 } satisfies Meta<typeof LanguageNavigation>;
 

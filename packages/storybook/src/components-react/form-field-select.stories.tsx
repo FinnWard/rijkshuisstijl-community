@@ -108,7 +108,8 @@ const meta = {
     // TODO: add Figma and NL DesignSystem links
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/FormFieldSelect.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/src/FormFieldSelect.tsx',
+    website: 'https://rijkshuisstijl-community.nl/form-field-select/',
   },
 } satisfies Meta<typeof FormFieldSelect>;
 

@@ -8,17 +8,16 @@ const meta = {
   id: 'rhc-link-list',
   component: LinkList,
   parameters: {
-    // TODO: add documentation from Utrecht, but not until readme is correctly structurized in the Utrecht documentation source
     docs: {
       description: {
-        // TODO: disconnect "Usage" from the current readme, import the readme from Utrecht afterwards and combine with our own Usage
         component: mergeMarkdown([readme]),
       },
     },
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek?node-id=15853-939&p=f&t=vEy2lEagbZuewco0-0',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/LinkList.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/link-list-react/src/LinkList.tsx',
+    website: 'https://rijkshuisstijl-community.nl/link-list/',
     nldesignsystem: 'https://nldesignsystem.nl/link-list',
     componentOrigin:
       'Dit component is overgenomen van de Gemeente Utrecht, met styling van de Rijkshuisstijl Community.',

@@ -10,7 +10,8 @@ const meta = {
   parameters: {
     componentOrigin: 'Dit component is volledig ontwikkeld door de Rijkshuisstijl Community.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/DataSummary.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/data-summary-react/src/DataSummary.tsx',
+    website: 'https://rijkshuisstijl-community.nl/data-summary/',
     figma:
       'https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NL-Design-System----Bibliotheek---Rijkshuisstijl?node-id=1292-5261&t=RAE0WsEKAYTnA7gU-0',
     nldesignsystem: 'https://www.nldesignsystem.nl/data-summary/',

@@ -1,14 +1,63 @@
 <!-- @license CC0-1.0 -->
 
-# Rijkshuisstijl Community blockquote component
+# Rijkshuisstijl Community Blockquote component
 
-Quotes worden gebruikt om uitspraken te accentueren. De quote bestaat uit een uitspraak en een bronvermelding.
+De `Blockquote` rendert een `<blockquote>` voor een citaat, met een optionele bronvermelding.
 
-## Terminologie
+## Installatie
 
-- **blockquote**: van het [HTML element `<blockquote>`](https://html.spec.whatwg.org/multipage/grouping-content.html#the-blockquote-element). MDN noemt het ["Block Quotation element"](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/blockquote), misschien zou dat nog wel beter zijn dan "Blockquote".
-- **attribution**: verwijzing naar de bron van het citaat. Experimentele naam.
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
+```
 
-## Relevante WCAG eisen
+Heb je alleen deze component nodig, installeer dan `@rijkshuisstijl-community/blockquote-react`.
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element, anders heeft de component geen styling.
+Zie de [README van de React componenten](?path=/docs/react-components-readme--docs) voor de volledige installatie.
 
-- [WCAG eis 3.1.2](https://www.w3.org/TR/WCAG21/#language-of-parts): wanneer het citaat in een andere taal is geschreven dan de pagina, dan moet het `lang` attribuut gebruikt worden om de taal duidelijk te maken.
+## Gebruik
+
+### Eenvoudig voorbeeld
+
+```tsx
+import { Blockquote, Paragraph } from '@rijkshuisstijl-community/components-react';
+
+export const Voorbeeld = () => (
+  <Blockquote>
+    <Paragraph>Iedereen moet de website van de overheid kunnen gebruiken.</Paragraph>
+  </Blockquote>
+);
+```
+
+### Citaat
+
+```tsx
+<Blockquote>
+  <Paragraph>Iedereen moet de website van de overheid kunnen gebruiken.</Paragraph>
+</Blockquote>
+```
+
+### Citaat met bronvermelding
+
+Zet de bron in `attribution`. Is het citaat in een andere taal dan de pagina, geef dan het `lang`-attribuut mee.
+
+```tsx
+<Blockquote attribution="Minister van Binnenlandse Zaken" lang="nl">
+  <Paragraph>Iedereen moet de website van de overheid kunnen gebruiken.</Paragraph>
+</Blockquote>
+```
+
+## Toegankelijkheid in de implementatie
+
+- Gebruik `Blockquote` alleen voor echte citaten, niet om tekst te laten inspringen of op te laten vallen (WCAG 1.3.1).
+- Geef `lang` mee als het citaat in een andere taal is dan de pagina (WCAG 3.1.2).
+
+## API Referentie
+
+### Blockquote
+
+Overige attributen van `<blockquote>`, zoals `cite`, worden doorgegeven.
+
+| Prop          | Type        | Default | Beschrijving                     |
+| ------------- | ----------- | ------- | -------------------------------- |
+| `attribution` | `ReactNode` | -       | Bronvermelding onder het citaat. |
+| `children`    | `ReactNode` | -       | Het citaat.                      |

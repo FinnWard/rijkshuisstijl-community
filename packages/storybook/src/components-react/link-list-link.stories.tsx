@@ -1,5 +1,7 @@
 import { Icon, LinkList, LinkListLink } from '@rijkshuisstijl-community/components-react';
+import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { Meta, StoryObj } from '@storybook/react-vite';
+import readme from './link-list-link.md?raw';
 
 const meta = {
   title: 'Link List/Link List Link',
@@ -19,12 +21,17 @@ const meta = {
     },
   },
   parameters: {
-    // TODO: add documentation from Utrecht, but not until readme is correctly structurized in the Utrecht documentation source
+    docs: {
+      description: {
+        component: mergeMarkdown([readme]),
+      },
+    },
     // TODO: add Figma and NL DesignSystem links
     componentOrigin:
-      'Dit component is overgenomen van de Gemeente Utrecht, de design tokens kunnen indien nodig nog overschreven worden.',
+      'Dit component is overgenomen van de Gemeente Utrecht. De design tokens kunnen waar nodig door de Rijkshuisstijl Community worden overschreven.',
     github:
-      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/src/LinkList.tsx',
+      'https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/link-list-react/src/LinkList.tsx',
+    website: 'https://rijkshuisstijl-community.nl/link-list/',
   },
   render: (args) => (
     <LinkList>
