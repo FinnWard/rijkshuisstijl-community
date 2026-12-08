@@ -2,7 +2,7 @@
 
 # Rijkshuisstijl Community Navigation List Item component
 
-Het `NavigationListItem` is één item in een [Navigation List](?path=/docs/navigation-list--docs): een `<li>` met een link, een icoon, een titel en een beschrijving.
+Het `NavigationListItem` is één item in een [Navigation List](?path=/docs/react-components-navigation-list--docs): een `<li>` met een link, een icoon, een titel en een beschrijving.
 
 ## Installatie
 
@@ -35,7 +35,7 @@ export const Voorbeeld = () => (
 
 ## Toegankelijkheid in de implementatie
 
-- Zie de toegankelijkheid bij [Navigation List](?path=/docs/navigation-list--docs).
+- Zie de toegankelijkheid bij [Navigation List](?path=/docs/react-components-navigation-list--docs).
 
 ## API Referentie
 
