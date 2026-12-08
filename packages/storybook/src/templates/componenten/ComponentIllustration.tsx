@@ -2,11 +2,14 @@ import {
   AccordionProvider,
   ActionGroup,
   Alert,
+  Article,
   Blockquote,
   BreadcrumbNav,
   BreadcrumbNavLink,
   BreadcrumbNavSeparator,
   Button,
+  Card,
+  CardAsLink,
   Checkbox,
   CheckboxGroup,
   CodeInputGroup,
@@ -16,9 +19,12 @@ import {
   DataSummaryItem,
   DotBadge,
   Drawer,
+  ExpandableCheckboxGroup,
+  Fieldset,
   Figure,
   FigureCaption,
   FileInput,
+  Footer,
   FormField,
   FormFieldCheckboxGroup,
   FormFieldCheckboxOption,
@@ -28,13 +34,23 @@ import {
   FormFieldTextarea,
   FormFieldTextInput,
   Heading,
+  Hero,
   Icon,
   Image,
   LanguageNavigation,
   Link,
   LinkList,
+  LinkListCard,
   LinkListLink,
   Logo,
+  MessageList,
+  MessageListItem,
+  NavBar,
+  NavBarItem,
+  NavBarLink,
+  NavBarStart,
+  NavigationList,
+  NavigationListItem,
   NumberBadge,
   OrderedList,
   OrderedListItem,
@@ -74,10 +90,8 @@ const alertStory = {
     type: 'info',
     children: (
       <>
-        <Heading level={3}>Heading</Heading>
-        <Paragraph key="paragraph">
-          Lorem ipsum dolor sit amet, consectetur ad * isicing elit, sed do eiusmod *
-        </Paragraph>
+        <Heading level={3}>Gelukt</Heading>
+        <Paragraph key="paragraph">Je aanvraag is ontvangen. Je krijgt binnen 2 weken bericht.</Paragraph>
       </>
     ),
   },
@@ -755,6 +769,210 @@ const unorderedListStory = {
   },
 };
 
+const articleStory = {
+  component: Article,
+  args: {
+    children: [
+      <Heading key="heading" level={2}>
+        Nieuwe regels voor huurtoeslag
+      </Heading>,
+      <Paragraph key="lead" purpose="lead">
+        Vanaf 1 januari veranderen de regels voor de huurtoeslag.
+      </Paragraph>,
+      <Paragraph key="paragraph">
+        Lees wat er verandert en wat dit voor jou betekent. Controleer ook of je gegevens nog kloppen.
+      </Paragraph>,
+    ],
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
+const cardStory = {
+  component: Card,
+  args: {
+    heading: 'Huurtoeslag',
+    headingLevel: 3,
+    description: 'Een bijdrage in de huurkosten als je inkomen niet zo hoog is.',
+    metadata: 'Toeslagen',
+  },
+  parameters: {
+    layout: 'center',
+  },
+};
+
+const cardAsLinkStory = {
+  component: CardAsLink,
+  args: {
+    heading: 'Nieuwe regels voor huurtoeslag',
+    description: 'Vanaf 1 januari veranderen de regels voor de huurtoeslag.',
+    href: '#',
+    imageSrc: '/placeholder.jpg',
+    imagePresentation: true,
+    title: 'Nieuwe regels voor huurtoeslag',
+  },
+  parameters: {
+    layout: 'center',
+  },
+};
+
+const expandableCheckboxGroupStory = {
+  component: ExpandableCheckboxGroup,
+  args: {
+    legend: 'Onderwerp',
+    maxVisible: 3,
+    options: [
+      { value: 'toeslagen', label: 'Toeslagen' },
+      { value: 'belastingen', label: 'Belastingen' },
+      { value: 'werk', label: 'Werk' },
+      { value: 'wonen', label: 'Wonen' },
+      { value: 'zorg', label: 'Zorg' },
+    ],
+    selectedOptions: [],
+    onOptionChange: () => {},
+  },
+  parameters: {
+    layout: 'center',
+  },
+};
+
+const fieldsetStory = {
+  component: Fieldset,
+  args: {
+    legend: 'Je adres',
+    children: [
+      <FormFieldTextInput key="postcode" label="Postcode" name="postcode" />,
+      <FormFieldTextInput key="huisnummer" label="Huisnummer" name="huisnummer" />,
+    ],
+  },
+  parameters: {
+    layout: 'center',
+  },
+};
+
+const heroStory = {
+  component: Hero,
+  args: {
+    heading: 'Werken bij de Rijksoverheid',
+    subHeading: 'Bekijk de vacatures',
+    imageSrc: '/placeholder.jpg',
+    imagePresentation: true,
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
+const linkListCardStory = {
+  component: LinkListCard,
+  args: {
+    heading: 'Veelgezocht',
+    headingLevel: 3,
+    children: [
+      <LinkListLink href="#" key="link-1">
+        Huurtoeslag aanvragen
+      </LinkListLink>,
+      <LinkListLink href="#" key="link-2">
+        Zorgtoeslag aanvragen
+      </LinkListLink>,
+      <LinkListLink href="#" key="link-3">
+        Wijziging doorgeven
+      </LinkListLink>,
+    ],
+  },
+  parameters: {
+    layout: 'center',
+  },
+};
+
+const messageListStory = {
+  component: MessageList,
+  args: {
+    style: { inlineSize: '480px' },
+    children: [
+      <MessageListItem
+        description="Uw pensioenoverzicht"
+        href="#"
+        key="message-1"
+        label="Pensioenfonds"
+        metaData="01-05-2024"
+        withBadge={{ label: 'Nieuw' }}
+      />,
+      <MessageListItem description="Herinnering APK" href="#" key="message-2" label="RDW" metaData="04-04-2024" />,
+    ],
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
+const navigationBarStory = {
+  component: NavBar,
+  args: {
+    children: (
+      <NavBarStart>
+        <NavBarItem>
+          <NavBarLink current href="#">
+            Home
+          </NavBarLink>
+        </NavBarItem>
+        <NavBarItem>
+          <NavBarLink href="#">Onderwerpen</NavBarLink>
+        </NavBarItem>
+        <NavBarItem>
+          <NavBarLink href="#">Contact</NavBarLink>
+        </NavBarItem>
+      </NavBarStart>
+    ),
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
+const navigationListStory = {
+  component: NavigationList,
+  args: {
+    style: { inlineSize: '480px' },
+    children: [
+      <NavigationListItem
+        description="Uw gegevens, familie en identiteitsbewijs"
+        href="#"
+        icon="user"
+        key="item-1"
+        label="Identiteit"
+      />,
+      <NavigationListItem
+        description="Uw inkomen, toeslagen, bijdragen en belastingen"
+        href="#"
+        icon="currency-euro"
+        key="item-2"
+        label="Financiën"
+      />,
+    ],
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
+const pageFooterStory = {
+  component: Footer,
+  args: {
+    secondary: (
+      <div className="rhc-page-footer__navigation">
+        <Link href="#">Privacy</Link>
+        <Link href="#">Cookies</Link>
+        <Link href="#">Toegankelijkheid</Link>
+      </div>
+    ),
+  },
+  parameters: {
+    layout: 'block',
+  },
+};
+
 interface ExampleOptions {
   layout?: string;
 }
@@ -801,11 +1019,12 @@ export const mapping: { [index: string]: ExampleComponent } = {
   ['Alert']: simpleStoryRenderer(alertStory),
   ['Accordion']: simpleStoryRenderer(accordionStory),
   ['Action Group']: simpleStoryRenderer(actionGroupStory),
+  ['Article']: simpleStoryRenderer(articleStory),
   ['Button']: simpleStoryRenderer(buttonStory),
   ['Blockquote']: simpleStoryRenderer(blockquoteStory),
   ['Breadcrumb Navigation']: simpleStoryRenderer(breadcrumbNavigationStory),
-  // ['Card']: storyRenderer(cardMeta, cardStory),
-  // ['Card as Link']: storyRenderer(cardAsLinkMeta, cardAsLinkStory),
+  ['Card']: simpleStoryRenderer(cardStory),
+  ['Card as Link']: simpleStoryRenderer(cardAsLinkStory),
   ['Checkbox']: simpleStoryRenderer(checkboxStory),
   ['Checkbox Group']: simpleStoryRenderer(checkboxGroupStory),
   ['Code Input Group']: simpleStoryRenderer(codeInputGroupStory),
@@ -814,6 +1033,8 @@ export const mapping: { [index: string]: ExampleComponent } = {
   ['Data Summary']: simpleStoryRenderer(dataSummaryStory),
   ['Dot Badge']: simpleStoryRenderer(dotBadgeStory),
   ['Drawer']: simpleStoryRenderer(drawerStory),
+  ['Expandable Checkbox Group']: simpleStoryRenderer(expandableCheckboxGroupStory),
+  ['Fieldset']: simpleStoryRenderer(fieldsetStory),
   ['File Input']: simpleStoryRenderer(fileInputStory),
   ['Form Field']: simpleStoryRenderer(formFieldStory),
   ['Form Field Checkbox Group']: simpleStoryRenderer(formFieldCheckboxGroupStory),
@@ -823,13 +1044,19 @@ export const mapping: { [index: string]: ExampleComponent } = {
   ['Form Field Text Input']: simpleStoryRenderer(formFieldTextInputStory),
   ['Figure']: simpleStoryRenderer(figureStory),
   ['Heading']: simpleStoryRenderer(headingStory),
+  ['Hero']: simpleStoryRenderer(heroStory),
   ['Icon']: simpleStoryRenderer(iconStory),
   ['Image']: simpleStoryRenderer(imageStory),
   ['Language Navigation']: simpleStoryRenderer(languageNavigationStory),
   ['Logo']: simpleStoryRenderer(logoStory),
   ['Link']: simpleStoryRenderer(linkStory),
   ['Link List']: simpleStoryRenderer(linkListStory),
+  ['Link List Card']: simpleStoryRenderer(linkListCardStory),
+  ['Message List']: simpleStoryRenderer(messageListStory),
+  ['Navigation Bar']: simpleStoryRenderer(navigationBarStory),
+  ['Navigation List']: simpleStoryRenderer(navigationListStory),
   ['Number Badge']: simpleStoryRenderer(numberBadgeStory),
+  ['Page Footer']: simpleStoryRenderer(pageFooterStory),
   ['Paragraph']: simpleStoryRenderer(paragraphStory),
   ['Pre-heading']: simpleStoryRenderer(preHeadingStory),
   ['Page Number Navigation']: simpleStoryRenderer(pageNumberNavigationStory),
@@ -845,5 +1072,4 @@ export const mapping: { [index: string]: ExampleComponent } = {
   ['Toggletip']: simpleStoryRenderer(toggletipStory),
   ['Ordered List']: simpleStoryRenderer(orderedListStory),
   ['Unordered List']: simpleStoryRenderer(unorderedListStory),
-  // ['Data Summary']: storyRenderer(dataSummaryMeta, dataSummaryStories),
 };
