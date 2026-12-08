@@ -5,7 +5,9 @@
 **Het toepassen van design-elementen uit dit project is strikt verboden voor organisaties die geen deel uitmaken van de
 centrale overheid van Nederland.**
 
-Deze package is onderdeel van het [Rijkshuisstijl Community](../../README.md) project.
+Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) project.
+
+Documentatie per component staat in de Angular-Storybook (`pnpm --filter @rijkshuisstijl-community/storybook-angular storybook`, op `localhost:6008`). De richtlijnen voor het gebruik staan op [rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/).
 
 ## Aan de slag met Angular-componenten
 
@@ -47,7 +49,7 @@ export class App {
 
 ### Thema toepassen
 
-Voor de themas maken we gebruik van de volgende 2 packages: [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
+Voor de thema's gebruiken we twee packages: [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
 
 Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het
 pakket, en omring het deel van je applicatie waar je het thema wilt toepassen met het Rijkshuisstijl-thema met de `rhc-theme` class.
@@ -90,7 +92,7 @@ Om de storybook lokaal te runnen, gebruik je:
 pnpm --filter @rijkshuisstijl-community/storybook-angular storybook
 ```
 
-om de storybook te verversen, moet je eerst de storybook server interrumperen en dan het volgende commando draaien:
+Om de Storybook te verversen, stop je eerst de Storybook-server en draai je dan:
 
 ```bash
 pnpm --filter @rijkshuisstijl-community/components-angular build

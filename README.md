@@ -2,7 +2,7 @@
 
 # Rijkshuisstijl Community Componenten
 
-**Direct aan de slag met [CSS](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-css/library-css/README.md) | [React](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md) | [Web Components](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/web-components/README.md) | [Twig](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-twig/README.md)**
+**Direct aan de slag met [CSS](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-css/library-css/README.md) | [React](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md) | [Angular](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-angular/README.md) | [Web Components](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/web-components/README.md) | [Twig](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-twig/README.md)**
 
 ---
 
@@ -13,6 +13,15 @@ Dit project maakt deel uit van een samenwerkingsverband om [NL Design System](ht
 te gebruiken voor projecten die moeten voldoen aan de Rijkshuisstijl. Organisaties van de centrale overheid van
 Nederland (bijvoorbeeld: [Belastingdienst](https://www.belastingdienst.nl/), [DUO](https://www.duo.nl), [Logius](http://logius.nl), [SVB](https://www.svb.nl/))
 en degenen die door hen zijn ingehuurd voor het ontwikkelen van websites en apps, kunnen via dit project samenwerken.
+
+## Documentatie
+
+De documentatie staat op twee plekken, elk voor een eigen doelgroep:
+
+- **[rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/)**: richtlijnen per component, voor iedereen. Wanneer gebruik je de component, wanneer niet, welke patronen zijn er en welke WCAG-succescriteria gelden bij het gebruik.
+- **[Storybook](https://rijkshuisstijl-community.vercel.app/)**: documentatie voor developers. Installatie, codevoorbeelden per gebruikspatroon, anatomie, toegankelijkheid in de code en de API. De Angular-componenten hebben een [eigen Storybook](https://rijkshuisstijl-community-storybook-angular.vercel.app/).
+
+Wil je documentatie schrijven of aanpassen? Lees dan [CONTRIBUTING.md](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/CONTRIBUTING.md).
 
 ## Voordat je begint
 
@@ -32,21 +41,24 @@ nvm use
 Als je de juiste versie nog niet hebt, wordt gevraagd om deze te installeren door middel van `nvm install`. Als de
 juiste versie al is geïnstalleerd, of nadat hij is geïnstalleerd, wordt hij ingesteld als de huidige versie.
 
-### SCSS/SASS
+### CSS
 
-De componenten gebruiken scss, zorg dat jouw project scss-bestanden kan verwerken.
+De packages bevatten gebouwde CSS in de map `dist`. Je hebt dus geen Sass nodig om de componenten te gebruiken. De React-componenten laden hun eigen CSS; bij de andere packages importeer je de CSS zelf.
 
 ## Aan de slag
 
 De componenten van de Rijkshuisstijl Community zijn te gebruiken met en zonder framework. Bekijk de README van elke package voor informatie over implementatie.
 
-| Package                                                                                                                                      | Purpose                                                                                                                                                                                                                                                                                       |
-| :------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [components-css](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-css/library-css/README.md)       | Hier kunnen CSS-componenten toegevoegd worden die nog niet bestaan in de NL Design System-community.                                                                                                                                                                                          |
-| [components-react](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md) | Optioneel voor het toevoegen van een React-wrapper aan een CSS-component als die nog niet bestaat.                                                                                                                                                                                            |
-| [web-components](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/web-components/README.md)                   | Optioneel voor het toevoegen van een Web Component wrapper aan een CSS-component als die nog niet bestaat.                                                                                                                                                                                    |
-| [components-twig](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-twig/README.md)                 | Optioneel voor het toevoegen van een Twig-wrapper aan een CSS-component als die nog niet bestaat.                                                                                                                                                                                             |
-| [font](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md)                                       | Dit npm pakketje met fonts kun je gebruiken als alternatief op de officiële Rijkshuisstijl fonts, voor situaties waar je geen toestemming hebt om de officiële fonts te gebruiken. Daarnaast staat hier ook uitgelegd hoe je de officiële fonts kan gebruiken indien je wel toestemming hebt. |
+| Package                                                                                                                                      | Doel                                                                                                                                                                                                                   |
+| :------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [components-css](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-css/library-css/README.md)       | CSS voor alle componenten, voor HTML zonder framework. Elke component is ook een los package.                                                                                                                          |
+| [components-react](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md) | React-componenten. De CSS zit erin. Elke component is ook een los package.                                                                                                                                             |
+| [components-angular](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-angular/README.md)           | Angular-componenten. Gebruik daarbij `components-css` voor de styling.                                                                                                                                                 |
+| [web-components](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/web-components/README.md)                   | Web Components voor elk framework.                                                                                                                                                                                     |
+| [components-twig](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-twig/README.md)                 | Twig-templates voor PHP-projecten.                                                                                                                                                                                     |
+| [design-tokens](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/proprietary/design-tokens/README.md)                  | De design tokens en thema's van de huisstijl, als CSS-variabelen. Nodig voor alle componenten.                                                                                                                         |
+| [assets](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/proprietary/assets/README.md)                                | Iconen en andere beeldelementen.                                                                                                                                                                                       |
+| [font](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md)                                       | Een open source alternatief voor de officiële Rijkshuisstijl-fonts, voor situaties waarin je geen toestemming hebt om die te gebruiken. Ook staat hier hoe je de officiële fonts gebruikt als je wel toestemming hebt. |
 
 ## Licentie
 
@@ -64,7 +76,7 @@ ontwikkelen van websites en apps voor de Rijksoverheid.
 
 [De lettertypen voor de Rijkshuisstijl](https://www.rijkshuisstijl.nl/basiselementen/basiselementen-online/webfonts)
 zijn [speciaal ontworpen voor de Rijksoverheid](https://www.rijkshuisstijl.nl/basiselementen/documenten/verzamelingen-afbeeldingen/2014/06/01/achtergrondartikel-rijkshuisstijl-webfonts)
-en zijn niet open source. Gebruik tot toestemming, systeemlettertypen zoals Arial, Verdana of Times New Roman of het [@rijkshuisstijl-community/font](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md).
+en zijn niet open source. Gebruik zolang je geen toestemming hebt systeemlettertypen zoals Arial, Verdana of Times New Roman of het [@rijkshuisstijl-community/font](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md).
 
 #### Open source varianten
 
@@ -77,7 +89,7 @@ Bekijk de [packages/font/README.md](https://github.com/nl-design-system/rijkshui
 
 **_Logo_**
 
-Omdat buiten officiële Rijksoverheids-media het logo van de Rijksoverheid niet mag worden gebruik, wordt binnen dit project standaard het icoon met id `nederland-map` gebruiken, met een witte achtergrond.
+Omdat buiten officiële Rijksoverheids-media het logo van de Rijksoverheid niet mag worden gebruikt, gebruikt dit project standaard het icoon met id `nederland-map`, met een witte achtergrond.
 
 **_Icons_**
 
@@ -92,7 +104,7 @@ door [contact op te nemen met het Ministerie van Algemene Zaken](https://www.rij
 
 We beloven op een manier te handelen die bijdraagt aan een open, gastvrije, diverse, inclusieve en gezonde gemeenschap.
 Lees
-onze [gedragscode](https://github.com/nl-design-system/rijkshuisstijl-community/blob/feature/filter-by-tags/CODE_OF_CONDUCT.md)
+onze [gedragscode](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/CODE_OF_CONDUCT.nl.md)
 als je dat nog niet hebt gedaan.
 
 ## Ontwikkeling
@@ -100,7 +112,7 @@ als je dat nog niet hebt gedaan.
 Dit project is gebaseerd op de NL Design System-template en kan worden gebruikt door Rijksoverheidsorganisaties die het
 NL Design System willen gebruiken en willen samenwerken aan extra componenten, een gedeeld thema en storybook-sjablonen.
 
-### NodeJS and pnpm
+### NodeJS en pnpm
 
 We gebruiken NodeJS om onze JavaScript-pakketten te beheren. Controleer in je terminal met `node -v` of je NodeJS hebt
 geïnstalleerd. Installeer NodeJS anders via [nodejs.org](https://nodejs.org/en).
@@ -112,20 +124,21 @@ te typen. Installeer het met `npm install -g pnpm` als dat niet zo is.
 
 Alle commando’s worden uitgevoerd vanuit de root van het project, in een terminal:
 
-| Command                    | Action                                                                                      |
+| Commando                   | Wat het doet                                                                                |
 | :------------------------- | :------------------------------------------------------------------------------------------ |
-| `pnpm install`             | Installeert dependencies.                                                                   |
-| `pnpm run storybook`       | Start de lokale ontwikkelserver op `localhost:6006`.                                        |
-| `pnpm run storybook:react` | Start alleen de React Storybook op `localhost:6006`. Draai eerst eenmalig `pnpm run build`. |
-| `pnpm run build`           | Bouw je productie-site naar `./dist/`.                                                      |
-| `pnpm run lint`            | Voert de lint-scripts uit om de code aan de projectstandaarden te voldoen.                  |
-| `pnpm run lint-fix`        | Voert lint-scripts uit en herstelt automatisch fouten mits die gevonden zijn.               |
+| `pnpm install`             | Installeert de dependencies.                                                                |
+| `pnpm run storybook`       | Start de Storybooks: React op `localhost:6006` en Angular op `localhost:6008`.              |
+| `pnpm run storybook:react` | Start alleen de React-Storybook op `localhost:6006`. Draai eerst eenmalig `pnpm run build`. |
+| `pnpm run start:website`   | Start de website rijkshuisstijl-community.nl lokaal.                                        |
+| `pnpm run build`           | Bouwt alle packages, de Storybooks en de website naar hun eigen `dist`-map.                 |
+| `pnpm run lint`            | Controleert of de code voldoet aan de projectstandaarden.                                   |
+| `pnpm run lint-fix`        | Herstelt lint-fouten automatisch waar dat kan.                                              |
 
-Vanuit`packages/components-react/library-react` krijg je een gedetailleerder overzicht van tests:
+Vanuit `packages/components-react/library-react` krijg je een gedetailleerder overzicht van de tests:
 
-| Command         | Action                      |
-| :-------------- | :-------------------------- |
-| `pnpm run test` | Voert alle test suites uit. |
+| Commando        | Wat het doet               |
+| :-------------- | :------------------------- |
+| `pnpm run test` | Voert alle testsuites uit. |
 
 ### Proprietary
 

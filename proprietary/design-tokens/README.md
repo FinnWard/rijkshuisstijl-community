@@ -11,9 +11,9 @@ en degenen die door hen zijn ingehuurd voor het ontwikkelen van websites en apps
 
 ## Tokens gebruiken in eigen project
 
-Hieronder vind je instructies hoe je de standaard Rijkshuisstijl-community tokens in je project kan toepassen.
+Zo gebruik je de tokens van de Rijkshuisstijl Community in je project.
 
-1. Installeer je het [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens).
+1. Installeer het [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens).
 
    ```bash
    npm install @rijkshuisstijl-community/design-tokens
@@ -22,31 +22,32 @@ Hieronder vind je instructies hoe je de standaard Rijkshuisstijl-community token
    npm install @rijkshuisstijl-community/components-css
    ```
 
-   Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het pakket, en omring het deel van je applicatie waar je het thema wilt toepassen. Het Rijkshuisstijl-thema is bijvoorbeeld: `rhc-theme`.
+   Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist`-map van het pakket, en zet de class van het thema op het deel van je applicatie waar je het wilt toepassen. Voor het standaardthema is dat `rhc-theme`.
 
-2. Pas het thema toe in je project, hieronder een voorbeeld in HTML
+2. Pas het thema toe in je project. Een voorbeeld in HTML:
 
    ```html
-   <!-- Als je het default Rijkshuisstijl community thema wilt gebruiken, gebruik .rhc-theme -->
+   <!-- Het standaardthema; gebruik de class rhc-theme -->
    <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/design-tokens/dist/index.css" />
-   <!-- Of als je een eigen thema wilt importeren, gebruik het thema naam als class name -->
-   <link rel="stylesheet" href="@rijkshuisstijl-community/design-tokens/dist/<thema naam>/index.css" />
-   <!-- Mogelijk wil je ook de CSS classes importeren als je Rijkshuijsstijl-community componenten gebruikt -->
+   <!-- Of een ander thema; gebruik de naam van het thema als class, bijvoorbeeld groen -->
+   <!-- <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/design-tokens/dist/groen/index.css" /> -->
+   <!-- De CSS van de componenten -->
    <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/components-css/dist/index.css" />
 
    <body class="rhc-theme">
-       <button class="rhc-button">Click Here!</button>
-     </div>
+     <button class="nl-button rhc-button" type="button">Klik hier</button>
    </body>
    ```
 
+   De thema's zijn `groen`, `hemelblauw`, `lintblauw`, `oranje`, `paars` en `robijnrood`, elk ook als `-information-dense`-variant.
+
 ## Nieuw thema toevoegen
 
-Er zijn al verschillende bedrijfsthema's in de @rijkshuisstijl-community/design-tokens package waarvoor (gedeeltelijke) support is vanuit de Rijkshuisstijl-community. Hieronder volgt een uitleg hoe nog meer thema's kunnen worden toegevoegd.
+Er zijn al verschillende thema's in het package `@rijkshuisstijl-community/design-tokens` waarvoor de Rijkshuisstijl Community (gedeeltelijk) ondersteuning biedt. Zo voeg je een nieuw thema toe.
 
-## Nieuwe thema tokens
+### Nieuwe thematokens
 
-1. Voeg de nieuwe tokens toe aan het [design tokens bestand](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/proprietary/design-tokens/figma/figma.tokens.json). Mogelijk is het voor designers handiger om dit direct in Figma te doen. Zie hieronder in hoe je een thema direct in JSON toe kan voegen:
+1. Voeg de nieuwe tokens toe aan het [design tokens bestand](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/proprietary/design-tokens/figma/figma.tokens.json). Mogelijk is het voor designers handiger om dit direct in Figma te doen. Zo voeg je een thema direct in JSON toe:
 
    ```json
    {
@@ -140,7 +141,7 @@ Er zijn al verschillende bedrijfsthema's in de @rijkshuisstijl-community/design-
    }
    ```
 
-2. Voeg het nieuwe thema toe in de [storybook preview.tsx](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/storybook/config/preview.tsx)
+2. Voeg het nieuwe thema toe in de [Storybook preview.tsx](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/storybook/.storybook/preview.tsx)
 
    ```tsx
    // ...
@@ -165,7 +166,7 @@ Er zijn al verschillende bedrijfsthema's in de @rijkshuisstijl-community/design-
    export default preview;
    ```
 
-## Nieuwe token set toevoegen
+### Nieuwe tokenset toevoegen
 
 Als je tokensets toevoegt vanuit de code in `figma.tokens.json`, zitten daar regels aan vast.
 Voor elke nieuwe tokenset, zoals bijvoorbeeld `components/pagination/ams`:

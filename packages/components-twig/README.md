@@ -9,17 +9,23 @@ Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/
 
 ## Aan de slag met Twig-componenten
 
-Om de Twig-componenten van de Rijkshuisstijl-community te gebruiken, installeer je het [components-twig npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-twig).
+Om de Twig-componenten van de Rijkshuisstijl Community te gebruiken, installeer je het [components-twig npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-twig).
 
 ```bash
 npm install @rijkshuisstijl-community/components-twig
 ```
 
-Om deze componenten te gebruiken, kun je ze importeren in jouw omgeving met behulp van de `@rhc` namespace.
+De templates staan in `node_modules/@rijkshuisstijl-community/components-twig/dist/`. Registreer die map in je Twig-omgeving onder de namespace `@rhc`, bijvoorbeeld met `$loader->addPath($pad, 'rhc')` of de Components-module van Drupal. Daarna kun je een template includen:
 
 ```twig
-{% "@rhc/OrderedListItem.twig %}
+{% include '@rhc/Heading.twig' with {
+  level: 2,
+  children: 'Paspoort aanvragen',
+  attributes: create_attribute(),
+} %}
 ```
+
+De templates gebruiken een Drupal-`Attribute`-object in de variabele `attributes`. Buiten Drupal maak je zelf een object met een `addClass()`-methode, of pas je de templates aan.
 
 ### Thema toepassen
 
@@ -30,7 +36,7 @@ npm install @rijkshuisstijl-community/design-tokens @rijkshuisstijl-community/co
 ```
 
 Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het
-pakket, en omring het deel van je applicatie waar je het thema wilt toepassen met de Rijkshuisstijl-thema: `rhc-theme`.
+pakket, en zet de class `rhc-theme` op het deel van je applicatie waar je het thema wilt toepassen.
 
 ```scss
 @import '@rijkshuisstijl-community/design-tokens/dist/index.css'; // design tokens importeren
@@ -39,8 +45,8 @@ pakket, en omring het deel van je applicatie waar je het thema wilt toepassen me
 
 #### Thema wijzigen
 
-Om een ander thema toe te passen moet je het importeren van `import '@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css';` en de class aanpassen naar het desbetreffende thema.
-Zie het volgende voorbeeld om het thema "groen" toe te passen:
+Importeer voor een ander thema `@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css` en zet de class van dat thema (bijvoorbeeld `groen`) in plaats van `rhc-theme`.
+Zie het volgende voorbeeld voor het thema "groen":
 
 ```scss
 @import '@rijkshuisstijl-community/design-tokens/dist/groen/index.css'; // design tokens importeren

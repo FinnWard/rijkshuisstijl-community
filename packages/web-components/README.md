@@ -9,23 +9,22 @@ Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/
 
 ## Aan de slag met Web Components
 
-Om de componenten van de Rijkshuisstijl-community te gebruiken, installeer je het [web-components npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/web-components).
+Om de componenten van de Rijkshuisstijl Community te gebruiken, installeer je het [web-components npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/web-components).
 
 De componenten hebben geen eigen styling. Om de Rijkshuisstijl aan je project toe te voegen, installeer je het [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
 
 > [!NOTE]  
-> Let erop dat je beide de `@rijkshuisstijl-community/design-tokens/dist/index.css` importeert **en** de component een child is van een element waar de `rhc-theme` op is toegepast. Anders zie je de component zonder styling.
+> Let erop dat je `@rijkshuisstijl-community/design-tokens/dist/index.css` importeert **en** dat de component in een element staat met de class `rhc-theme`. Anders zie je de component zonder styling.
 
 ```bash
 npm install @rijkshuisstijl-community/web-components @rijkshuisstijl-community/components-css @rijkshuisstijl-community/design-tokens
 ```
 
-Dit installeert de componenten, de design tokens en de styling. Om deze te gebruiken, importeer je ze in jouw app,
-Vervolgens kun je de componenten in je HTML gebruiken:
+Dit installeert de componenten, de design tokens en de styling. Importeer de componenten in je app (met een bundler, zoals Vite) en registreer ze met `customElements.define`. Daarna kun je ze in je HTML gebruiken:
 
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
   <head>
     <title>RHC web-components</title>
     <!-- componenten importeren -->
@@ -36,7 +35,7 @@ Vervolgens kun je de componenten in je HTML gebruiken:
       customElements.define('rhc-button', ButtonWebComponent);
     </script>
     <!-- design tokens importeren -->
-    <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/design-tokens/dist/groen/index.css" />
+    <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/design-tokens/dist/index.css" />
     <!-- css importeren -->
     <link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/components-css/dist/index.css" />
   </head>
@@ -51,19 +50,19 @@ Vervolgens kun je de componenten in je HTML gebruiken:
 
 ### Thema toepassen
 
-Voor de themas maken we gebruik van de volgende 2 packages: [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
+Voor de thema's gebruiken we twee packages: [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
 
 Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het
-pakket, en omring het deel van je applicatie waar je het thema wilt toepassen met het Rijkshuisstijl-thema met de `rhc-theme` class.
+pakket, en zet de class `rhc-theme` op het deel van je applicatie waar je het thema wilt toepassen.
 
 #### Thema wijzigen
 
-Om een ander thema toe te passen moet je het importeren van `import '@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css';` en de class aanpassen naar het desbetreffende thema.
-Zie het volgende voorbeeld om het thema "groen" toe te passen:
+Importeer voor een ander thema `@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css` en zet de class van dat thema (bijvoorbeeld `groen`) in plaats van `rhc-theme`.
+Zie het volgende voorbeeld voor het thema "groen":
 
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
   <head>
     <title>RHC web-components</title>
     <!-- componenten importeren -->

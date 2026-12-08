@@ -12,13 +12,13 @@ Gebruik `changeset add` of `pnpm changeset add`.
 Beschrijving
 ```
 
-Tussen de twee sets `---` zou moeten staan in welke packages je allemaal veranderingen hebt doorgevoerd. Zet elk package tussen dubbele aanhalingstekens op een nieuwe regel.
+Zet tussen de twee regels `---` alle packages die je hebt veranderd. Zet elk package op een eigen regel, tussen enkele aanhalingstekens.
 
 Gebruik:
 
-- `"@rijkshuisstijl-community/<package-name>": major` voor breaking changes
-- `"@rijkshuisstijl-community/<package-name>": minor` voor nieuwe features
-- `"@rijkshuisstijl-community/<package-name>": patch` voor bug fixes
+- `'@rijkshuisstijl-community/<package-name>': major` voor breaking changes
+- `'@rijkshuisstijl-community/<package-name>': minor` voor nieuwe features
+- `'@rijkshuisstijl-community/<package-name>': patch` voor bug fixes
 
 Beschrijf na de tweede set `---` welke veranderingen je hebt doorgevoerd.
 

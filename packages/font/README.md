@@ -40,16 +40,13 @@ Gebruik in SCSS de volgende code:
 In plain HTML heb je twee opties. Als je een CDN gebruikt, dan kun je de CSS zo importeren:
 
 ```html
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@nl-design-system-candidate/code-block-css@1/dist/code-block.css"
-/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rijkshuisstijl-community/font/dist/index.css" />
 ```
 
 Gebruik je geen CDN, dan kun je de CSS uit node_modules/ importeren:
 
 ```html
-<link rel="stylesheet" href="node_modules/@nl-design-system-candidate/code-block-css/dist/code-block.css" />
+<link rel="stylesheet" href="node_modules/@rijkshuisstijl-community/font/dist/index.css" />
 ```
 
 ## Op zoek naar de officiële lettertypes?
@@ -58,9 +55,9 @@ De officiële lettertypes kun je downloaden via [rijkshuisstijl.nl](https://www.
 
 ### Fonts downloaden via de network tab van developer tools
 
-Dat is niet de bedoeling. De officiële manier is om aan de font files te komen is via rijkshuisstijl.nl, via de eerdergenoemde link.
+Dat is niet de bedoeling. De officiële manier om aan de fontbestanden te komen is via rijkshuisstijl.nl, via de eerdergenoemde link.
 
-### Fonts opslaan GitHub
+### Fonts opslaan op GitHub
 
 Dat is niet de bedoeling. Als je de officiële fonts opslaat in een publieke GitHub repository, dan kun je e-mails verwachten met een vriendelijk doch dwingend verzoek om ze er weer te verwijderen.
 
@@ -74,92 +71,54 @@ De font files beschikbaar maken binnen jouw applicatie. In Javascript frameworks
 
 #### Stap 2
 
-De custom fonts in de CSS registreren met de `@font-face` rule, bijvoorbeeld door dit toe te voegen aan `index.css`:
+Registreer de fonts in de CSS met `@font-face`, bijvoorbeeld in `index.css`. Gebruik per gewicht en stijl het bijbehorende bestand; de bestandsnamen hieronder zijn voorbeelden. Gebruik je een variabel font, dan is één `@font-face` per stijl genoeg, met een bereik in `font-weight`.
 
 ```css
 @font-face {
-  font-family: 'RijksSans';
-  src: url('/RijksSans.woff2') format('woff2');
+  font-family: 'RijksSansVF';
+  src: url('/fonts/RijksSansVF.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RijksSansVF';
+  src: url('/fonts/RijksSansVF-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RijksoverheidSerifWeb';
+  src: url('/fonts/RijksoverheidSerifWeb-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'RijksSans';
-  src: url('/RijksSans.woff2') format('woff2');
+  font-family: 'RijksoverheidSerifWeb';
+  src: url('/fonts/RijksoverheidSerifWeb-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSans';
-  src: url('/RijksSans.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSans';
-  src: url('/RijksSans.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSansHead';
-  src: url('/RijksSansHead.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSansHead';
-  src: url('/RijksSansHead.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSansHead';
-  src: url('/RijksSansHead.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RijksSansHead';
-  src: url('/RijksSansHead.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
   font-display: swap;
 }
 ```
 
 #### Stap 3
 
-Tenslotte moet je de juiste font-family koppelen aan de CSS variabelen die componenten ook gebruiken. Dit kan je doen door een eigen [thema](https://nldesignsystem.nl/handboek/developer/thema-maken) te maken met behulp van custom tokens die met behulp van een build-stap de variabelen overschrijven. Of door de CSS variabelen handmatig in te stellen. Hier nog een voorbeeld van custom tokens:
+De design tokens noemen de officiële fonts al als eerste keuze:
 
-```json
-{
-  "rhc": {
-    "font-family": {
-      "primary": {
-        "value": "Sans",
-        "type": "fontFamilies"
-      },
-      "secondary": {
-        "value": "RijksoverheidSerifWeb",
-        "type": "fontFamilies"
-      }
-    }
-  }
-  ...
+- `--rhc-text-font-family-sans`: `'RijksSansVF', 'Fira Sans', 'Arial', 'Verdana', sans-serif`
+- `--rhc-text-font-family-serif`: `'RijksoverheidSerifWeb', 'Times New Roman', serif`
+
+Gebruik je in `@font-face` precies deze namen, dan gebruiken de componenten de officiële fonts zonder verdere stappen. Gebruik je andere namen, overschrijf dan de tokens in een eigen [thema](https://nldesignsystem.nl/handboek/developer/thema-maken), of zet de CSS-variabelen zelf:
+
+```css
+.rhc-theme {
+  --rhc-text-font-family-sans: 'MijnRijksSans', 'Fira Sans', sans-serif;
+  --rhc-text-font-family-serif: 'MijnRijksSerif', serif;
 }
 ```

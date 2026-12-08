@@ -1,36 +1,67 @@
-# Rijkshuisstijl (RHS) React + Vite Example App
+<!-- @license CC0-1.0 -->
 
-This is a minimal reference implementation designed for developers who want to start using **Rijkshuisstijl Community components** in a React environment.
+# Voorbeeldapp: React + Vite
 
-The primary goal of this application is to serve as a "blueprint," showing how to correctly integrate, style, and test RHS components within a modern frontend stack.
+Een kleine voorbeeldapplicatie die laat zien hoe je de Rijkshuisstijl Community-componenten gebruikt in een React-project met [Vite](https://vite.dev/). Gebruik de app als blauwdruk: hij laat zien hoe je de componenten importeert en stijlt, en hoe je ze test.
 
-## Purpose
+De CI test de app ook. Breekt een wijziging in de componenten de opmaak of werking van deze app, dan faalt de pipeline en wordt de wijziging niet gepubliceerd.
 
--Provide new users with a working example of RHS components integrated with React and Vite.
+## Techniek
 
-## Tech Stack
+- React met Vite
+- pnpm als package manager
+- Playwright voor end-to-end-tests
 
-- Framework: React
-- Build Tool: Vite
-- Package Manager: pnpm
-- Testing: Playwright (End-to-End Testing)
+## Zo werkt de integratie
 
-## Getting Started
+1. **Thema.** In `index.html` krijgt `<body>` de class `rhc-theme`. Daarmee gelden de design tokens van de Rijkshuisstijl.
+2. **CSS.** `src/App.css` laadt de design tokens en de component-CSS in een cascade layer. Zo gaan je eigen stijlen altijd voor:
 
-Since this application lives within the `apps/examples` directory of our monorepo, follow these steps:
+   ```css
+   @import '@rijkshuisstijl-community/design-tokens/dist/index.css' layer(rhc-design-system);
+   @import '@rijkshuisstijl-community/components-css/dist/index.css' layer(rhc-design-system);
+   ```
 
-## Install Dependencies
+3. **Componenten.** De app importeert de React-componenten via de `/no-side-effects`-ingang, omdat de CSS al in stap 2 geladen is:
 
-(Run from the monorepo root)
+   ```tsx
+   import { Heading, Paragraph } from '@rijkshuisstijl-community/components-react/no-side-effects';
+   ```
+
+   Laad je de CSS niet zelf? Importeer dan uit `@rijkshuisstijl-community/components-react`. Die ingang neemt de CSS van elke component automatisch mee.
+
+## Starten
+
+Installeer en bouw de monorepo eerst vanuit de hoofdmap. De app gebruikt de packages uit de workspace.
+
+```bash
 pnpm install
+```
 
-## Run Dev Server
+```bash
+pnpm run build
+```
 
-- Navigate to this directory
-  cd apps/examples/react-vite
-  pnpm dev
+Start daarna de ontwikkelserver:
 
-## CI/CD Integration
+```bash
+pnpm --filter @rijkshuisstijl-community/examples-react-vite dev
+```
 
-Error Prevention:
-If a change in the core components breaks the layout or functionality in this app, the CI pipeline will fail. This prevents broken versions from being released to our consumers.
+Open [http://localhost:5173](http://localhost:5173).
+
+## Testen
+
+De Playwright-tests staan in `tests/`. Playwright start de ontwikkelserver zelf.
+
+```bash
+pnpm --filter @rijkshuisstijl-community/examples-react-vite test:e2e
+```
+
+Voer je de tests voor het eerst uit? Installeer dan eerst de browser:
+
+```bash
+pnpm --filter @rijkshuisstijl-community/examples-react-vite exec playwright install chromium
+```
+
+Dit voorbeeld is onderdeel van het [Rijkshuisstijl Community](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) project.

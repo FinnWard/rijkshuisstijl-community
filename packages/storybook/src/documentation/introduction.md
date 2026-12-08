@@ -1,34 +1,51 @@
 <!-- @license CC0-1.0 -->
 
-# NL Design System introductie
+# Rijkshuisstijl Community
 
-De Digitale Overheid stelt dat overheidsdienstverlening toegankelijk en begrijpelijk moet zijn voor iedereen. Hiervoor zijn consistent ontworpen diensten en websites nodig.
-Daarom gaan we tussen overheidsorganisaties principes, interactiepatronen en code delen via een gezamenlijk design system. Dit NL Design System draagt niet alleen bij aan gebruiksvriendelijkere diensten van een betere kwaliteit en toegankelijkheid. Het helpt ook dubbel werk te voorkomen.
+De Rijkshuisstijl Community is een samenwerkingsverband dat [NL Design System](https://nldesignsystem.nl/)-componenten geschikt maakt voor projecten die aan de [Rijkshuisstijl](https://www.rijkshuisstijl.nl/) moeten voldoen. De componenten zijn open source en beschikbaar als CSS, React, Angular, web components en Twig.
 
-> ⚠️ **LET OP**
->
-> Het NL Design System bevindt zich momenteel nog in de pilotfase.
-> Hierdoor is het nu nog niet volwassen genoeg om volledig gebruikt te worden.
-> Houdt hier dus rekening mee voor je aan de slag gaat.
-> We zouden het op prijs stellen als je wilt bijdragen om het NLDS tot een succes te maken.
-> Dit kan in onze GitHub of met een mailtje aan: [info@nldesignsystem.nl](mailto:info@nldesignsystem.nl)
+## Waar vind je wat?
 
-## Wat is een Design System
+| Je zoekt…                                                                                 | Kijk op                                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Wanneer je een component gebruikt, gebruikspatronen, tekst en de WCAG-criteria die gelden | [rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/)                                                            |
+| Installatie, codevoorbeelden, anatomie en API voor React, CSS, web components en Twig     | Deze Storybook                                                                                                                 |
+| Codevoorbeelden en API voor Angular                                                       | [Storybook Angular](https://rijkshuisstijl-community-storybook-angular.vercel.app/)                                            |
+| Ontwerpen in Figma                                                                        | [NLDS – Rijkshuisstijl – Bibliotheek](https://www.figma.com/design/txFX5MGRf4O904dtIFcGTF/NLDS---Rijkshuisstijl---Bibliotheek) |
+| Broncode, issues en bijdragen                                                             | [GitHub](https://github.com/nl-design-system/rijkshuisstijl-community)                                                         |
 
-Een Design System, oftewel een ontwerpsysteem, is een verzameling afspraken tussen ontwerpers en ontwikkelaars voor het maken van digitale producten, zoals websites en apps. Het doel van deze afspraken is om de producten consistent en de gebruikerservaring zo prettig mogelijk te maken. Een Design System ‘leeft’: dankzij nieuwe inzichten en feedback van gebruikers worden de afspraken continu verbeterd.
+Bovenaan elke componentpagina in deze Storybook staan links naar de richtlijnen op de website, de pagina op nldesignsystem.nl, Figma en de broncode.
 
-## Hoe werkt een Design System
+## Snel aan de slag met React
 
-De afspraken in het Design System worden gemaakt aan de hand van bewezen oplossingen. Ze vormen een solide basis voor de ontwerpers en ontwikkelaars: doordat zij het wiel niet steeds opnieuw hoeven uit te vinden, kunnen ze snel en effectief nieuwe digitale producten bouwen. Als je als organisatie met een Design System werkt, bouw je voort op elkaars ervaringen en houd je meer tijd over voor unieke, eenmalige uitdagingen. Wel is er een betrokken, actieve community nodig om het Design System actueel en praktisch toepasbaar te houden.
+```bash
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens @rijkshuisstijl-community/font
+```
 
-## Waarom een NL Design System
+```tsx
+import '@rijkshuisstijl-community/design-tokens/dist/index.css';
+import '@rijkshuisstijl-community/font/dist/index.css';
+import { Button, Heading, Paragraph } from '@rijkshuisstijl-community/components-react';
 
-In een Design System staan principes, handvatten, elementen, patronen en richtlijnen beschreven. Allemaal basisonderdelen waarover je goed afspraken kunt maken. Juist overheidsorganisaties hebben baat bij één duidelijke set herbruikbare basisonderdelen. Vooral voor levensgebeurtenissen, waarbij vaak contact nodig is met meerdere instanties en organisaties.
+export const App = () => (
+  <div className="rhc-theme">
+    <Heading level={1}>Aanvraag indienen</Heading>
+    <Paragraph>Vul het formulier in en verstuur uw aanvraag.</Paragraph>
+    <Button purpose="primary">Verder</Button>
+  </div>
+);
+```
 
-Dankzij het NL Design System kan de hele overheid in Nederland samenwerken aan een begrijpelijke, gebruiksvriendelijke én toegankelijke online dienstverlening. Een dienstverlening die logisch en samenhangend is, maar niet per se uniform, want binnen de afspraken blijft er ruimte voor de eigen identiteit van overheidsorganisaties.
+De class `rhc-theme` zet het standaardthema aan. De themakeuze in de werkbalk van deze Storybook laat de andere kleurthema's zien, zoals `lintblauw` en `robijnrood`. Elk thema heeft ook een `-information-dense`-variant met compactere afmetingen.
 
-## Voor (en door) iedereen
+Gebruik je geen React? Lees dan de [README van het project](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) voor CSS, Angular, web components en Twig.
 
-Het is belangrijk dat iedereen de online dienstverlening van de overheid kan gebruiken, ongeacht wie je bent en wat je situatie is. Dit heet inclusie: iedereen moet kunnen meedoen. Daarom testen we de afspraken in het Design System met een heel diverse gebruikersgroep, waaronder mensen met beperkingen. Zo nemen de kwaliteit, bruikbaarheid en toegankelijkheid toe en kunnen we iedereen in Nederland met onze digitale producten steeds beter van dienst zijn.
+## Over NL Design System
 
-De POC is te vinden op:
+Het NL Design System is een gezamenlijk design system van Nederlandse overheidsorganisaties. Zij delen principes, interactiepatronen en code, zodat de online dienstverlening van de overheid begrijpelijk, gebruiksvriendelijk en toegankelijk wordt, zonder dubbel werk. Binnen de afspraken blijft ruimte voor de eigen identiteit van een organisatie. De Rijkshuisstijl Community gebruikt die afspraken en voegt de huisstijl van de Rijksoverheid toe.
+
+Meer weten? Kijk op [nldesignsystem.nl](https://nldesignsystem.nl/) of neem contact op via [info@nldesignsystem.nl](mailto:info@nldesignsystem.nl).
+
+## Bijdragen
+
+Bijdragen zijn welkom. Lees [CONTRIBUTING.md](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/CONTRIBUTING.md) voor de werkwijze en de sjablonen voor componentdocumentatie.
