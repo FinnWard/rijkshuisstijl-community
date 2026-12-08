@@ -17,7 +17,7 @@ export type ComponentData = {
   figmaURL?: string;
   figmaEmbedURL?: string;
   slug: string;
-  storybookURL: string;
+  storybookURL?: string;
   nldesignsystemURL?: string;
   designTokenDocs?: DesignTokenDocs;
 };
@@ -56,15 +56,21 @@ const descriptions: Record<ComponentData['slug'], string> = {
   accordion: 'Secties met de mogelijkheid om gerelateerde content te tonen en weer te verbergen.',
   ['action-group']: 'Groepeert één of meer gerelateerde acties en verzorgt de lay-out van de content.',
   alert: 'Belangrijk bericht dat informeert over de huidige activiteit van de gebruiker.',
+  article:
+    'Zelfstandig stuk inhoud, zoals een nieuwsbericht of blog, dat ook los van de rest van de pagina begrijpelijk is.',
   blockquote: 'Toont een citaat dat afwijkt van de hoofdtekst.',
   ['breadcrumb-navigation']:
     'Toont de locatie van de pagina binnen de hiërarchie van een website en biedt de mogelijkheid om tussen niveaus te navigeren.',
   button: 'Biedt de mogelijkheid om een actie uit te voeren.',
+  card: 'Blok dat een afbeelding, kop en korte tekst over één onderwerp bij elkaar groepeert.',
   checkbox:
     'Invoerveld voor het kiezen van een optie uit een groep van opties, of om te kiezen tussen "wel" of "niet".',
   ['checkbox-group']: 'Biedt de mogelijkheid om geen, één of meerdere opties te selecteren uit een lijst.',
   ['card-as-link']: 'Korte sectie die als geheel een link is naar een gerelateerde pagina.',
   ['dot-badge']: 'Stip bij een Link of Button die zonder zichtbaar label de aandacht trekt bij een statuswijziging.',
+  'code-input-group':
+    'Reeks invoervelden voor het invullen van een korte code, zoals een verificatiecode, met één teken per veld.',
+  'column-layout': 'Verdeelt content automatisch over meerdere kolommen van gelijke breedte.',
   code: 'Computercode die onderdeel is van lopende tekst.',
   'code-block': 'Blok met één of meerdere regels computercode.',
   'color-sample': 'Toont een voorbeeld van een kleur.',
@@ -72,6 +78,7 @@ const descriptions: Record<ComponentData['slug'], string> = {
     'Toont een chronologische lijst van contactmomenten, met de mogelijkheid om aanvullende details per contactmoment te bekijken.',
   'customizable-text-input': 'Uitbreiding voor iconen, knoppen of tekst aan het begin of einde van een invoerveld.',
   'data-badge': 'Label met extra informatie, zoals een categorie of een eigenschap.',
+  'data-badge-button': 'Label met een waarde, zoals een gekozen filter, dat de gebruiker met één klik kan verwijderen.',
   'data-summary': 'Lijst met eigenschappen en bijbehorende data over een onderwerp.',
   'date-input': 'Invoerveld om een datum in te vullen met de mogelijkheden die de browser biedt.',
   'date-input-group':
@@ -80,6 +87,8 @@ const descriptions: Record<ComponentData['slug'], string> = {
   'description-list': 'Toont een lijst aan termen en hun beschrijving, bijvoorbeeld een woordenlijst.',
   dialog:
     'Toont een venster over de pagina om de aandacht op een enkele taak of bericht te vestigen. Interactie met onderliggende pagina blijft mogelijk.',
+  'expandable-checkbox-group':
+    'Groep checkboxen waarvan een deel van de opties pas zichtbaar wordt als de gebruiker de lijst uitklapt.',
   drawer:
     'Een paneel aan de zijkant van een scherm, die geopend kan worden voor gerelateerde informatie, formulieren of acties.',
   fieldset: 'Groep van gerelateerde formuliervelden.',
@@ -87,11 +96,17 @@ const descriptions: Record<ComponentData['slug'], string> = {
   file: 'Toont meta-informatie over een bestand en biedt één of meer acties, zoals bekijken, downloaden of verwijderen.',
   'file-input': 'Knop om één of meerdere bestanden te kiezen en te uploaden.',
   'form-field': 'Een invoerveld en bijbehorende onderdelen die helpen bij het invullen.',
+  'form-field-checkbox-group':
+    'Formulierveld met een vraag, uitleg en een groep checkboxen om meerdere antwoorden te kiezen.',
   'form-field-description':
     'Extra tekst bij een invoerveld die helpt bij het invullen van een formulier door een beschrijving, instructies of suggesties.',
   'form-field-error-message': 'Foutmelding bij een invoerveld die informeert wat de fout is en wat de oplossing is.',
   'form-field-label':
     'Tekst bij een invoerveld die vraagt om bepaalde informatie, of een korte omschrijving van een optie om te kiezen.',
+  'form-field-radio-group': 'Formulierveld met een vraag, uitleg en een groep radio buttons om één antwoord te kiezen.',
+  'form-field-select': 'Formulierveld met een vraag, uitleg en een uitklaplijst om één optie te kiezen.',
+  'form-field-text-input': 'Formulierveld met een vraag, uitleg en een invoerveld voor één regel tekst.',
+  'form-field-textarea': 'Formulierveld met een vraag, uitleg en een invoerveld voor meerdere regels tekst.',
   'form-field-suffix': 'Toont een tekstlabel dat aangeeft dat de in te vullen informatie wel of niet verplicht is.',
   'form-field-status':
     'Statusmelding bij een onderdeel van een formulier die feedback geeft over wat er goed of fout gaat, eventueel met een actie.',
@@ -100,19 +115,25 @@ const descriptions: Record<ComponentData['slug'], string> = {
   grid: 'Verdeelt content in rijen en kolommen voor een consistente en overzichtelijke layout.',
   heading: 'Koptekst die in de koppenstructuur ingesteld kan worden op het juiste niveau.',
   'heading-group': 'Combinatie van een koptekst en ondersteunende tekst.',
+  hero: 'Opvallend blok bovenaan een pagina met een grote afbeelding en een korte boodschap.',
   icon: 'Grafisch symbool dat visueel informatie geeft over een actie, onderwerp of status.',
   image: 'Toont een afbeelding',
   'input-group': 'Formulierveld waarmee je een waarde kunt bewerken in een groep van meerdere invoervelden.',
   'language-navigation': 'Eén of meerdere links om de website te openen in een andere taal.',
   link: 'Een verwijzing om een externe bron of bestand te openen of te navigeren binnen dezelfde pagina of website.',
   'link-list': 'Een lijst met gerelateerde links naar andere pagina’s of websites.',
+  'link-list-card': 'Kaart met een kop en een lijst met gerelateerde links.',
   'login-link': 'Biedt de mogelijkheid om naar de beschikbare inlogmiddelen te navigeren.',
   logo: 'Afbeelding met het beeldmerk of woordmerk van een organisatie.',
   mark: 'Markeert tekst, zodat je ernaar kan verwijzen vanuit een andere context of omdat de tekst relevant is voor de huidige activiteit.',
+  'message-list': 'Lijst met berichten, zoals in een berichtenbox, met per bericht een onderwerp, datum en status.',
+  modal:
+    'Venster over de pagina dat de aandacht op één taak of bericht vestigt; de rest van de pagina is niet te gebruiken zolang het open is.',
   'modal-dialog':
     'Toont een venster over de pagina om de aandacht op een enkele taak of bericht te vestigen. Interactie met onderliggende pagina wordt geblokkeerd.',
   'navigation-bar':
     'Toont een hiërarchische horizontale navigatie aan de bovenkant van een pagina en biedt de mogelijkheid om tussen pagina’s te navigeren.',
+  'navigation-list': 'Lijst met grote, klikbare navigatie-items met een icoon, titel en korte beschrijving.',
   note: 'Visueel ondersteunend element dat de aandacht vestigt op aanvullende of belangrijke informatie.',
   'notification-banner': 'Toont een informerend bericht dat niet direct is gerelateerd aan de inhoud van een pagina.',
   'number-badge': 'Toont een klein label dat de aandacht trekt en informeert over een aantal.',
@@ -128,6 +149,7 @@ const descriptions: Record<ComponentData['slug'], string> = {
     "Navigatie naar andere pagina's wanneer een grote hoeveelheid informatie is verdeeld over genummerde pagina's.",
   paragraph: 'Toont een alinea aan tekst.',
   'password-input': 'Afgeschermd invoerveld om een geheime tekst in te vullen, zoals een wachtwoord.',
+  'pre-heading': 'Korte tekst boven een kop die context geeft, zoals een categorie of de naam van een stap.',
   'progress-bar': 'Toont de voortgang van een proces in een balk.',
   'progress-circle': 'Toont de voortgang van een bepaald proces in de vorm van een cirkel.',
   'progress-list': 'Toont de voortgang van een reeks stappen en biedt indien nodig extra details over een stap.',
@@ -164,6 +186,36 @@ const descriptions: Record<ComponentData['slug'], string> = {
   'unordered-list': 'Opsomming waar de volgorde van items in de lijst niet van belang is.',
   video: 'Video met bedieningselementen voor afspelen, pauzeren, tekstalternatieven, en meer.',
   'youtube-video': 'YouTube-video met de bedieningselementen die YouTube zelf biedt.',
+};
+
+/**
+ * Story-ids in Storybook die afwijken van `rhc-<slug>`. Storybook zet ids altijd om naar kleine letters.
+ * `null` betekent dat er (nog) geen Storybook-pagina is.
+ */
+const storybookIds: Record<ComponentData['slug'], string | null> = {
+  'breadcrumb-navigation': 'rhc-breadcrumb-nav',
+  'code-input-group': 'rhc-codeinput-group',
+  'column-layout': 'rhc-columnlayout',
+  'data-summary': 'rhc-datasummary',
+  'file-input': 'rhc-fileinput',
+  'link-list-card': 'rijkshuisstijl-link-list-card',
+  modal: null,
+  'navigation-bar': 'rhc-nav-bar',
+  'navigation-list': 'navigation-list',
+  'number-badge': 'rhc-counter-badge',
+  'page-footer': 'rhc-react-footer',
+  'page-number-navigation': 'page-number-navigation',
+  'radio-button': 'rhc-radio',
+  select: 'rhc-form-field-select',
+  'side-navigation': 'rhc-sidenav',
+  'skip-link': 'rijkshuisstijl-skip-link',
+  tabs: null,
+  'text-area': 'rhc-textarea',
+};
+
+const getStorybookURL = (slug: string): string | undefined => {
+  const id = slug in storybookIds ? storybookIds[slug] : `rhc-${slug}`;
+  return id ? `https://rijkshuisstijl-community.vercel.app/?path=/docs/${id}--docs` : undefined;
 };
 
 const designTokenDocs: { [index: string]: DesignTokenDocs } = {
@@ -324,7 +376,7 @@ const components: ComponentData[] = componentsInput.items
     storybookLabel: `Bekijk de ${comp?.content?.title ?? ''} component in Storybook`,
     description: descriptions[slugify(comp?.content?.title ?? '')] ?? '',
     href: `https://rijkshuisstijl-community.nl/${slugify(comp?.content?.title ?? '')}`,
-    storybookURL: `https://rijkshuisstijl-community.vercel.app/?path=/docs/rhc-${slugify(comp?.content?.title ?? '')}--docs`,
+    storybookURL: getStorybookURL(slugify(comp?.content?.title ?? '')),
     figmaURL: comp['figma URL'],
     figmaEmbedURL: (comp['figma URL'] && getFigmaEmbedUrl(comp['figma URL'])) || undefined,
     slug: slugify(comp.content?.title || ''),

@@ -45,7 +45,11 @@ about: Implementeer een component, bevat een globale Definition of Done
 
 - [ ] Tenminste 1 default story.
 - [ ] States en properties stories.
-- [ ] Documentatie is toegepast, check template.
+- [ ] Developerdocumentatie volgt het sjabloon in [CONTRIBUTING.md](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/CONTRIBUTING.md#componentdocumentatie).
+
+### Website
+
+- [ ] Algemene documentatie (wanneer wel/niet gebruiken, gebruikspatronen, WCAG) staat in `apps/rijkshuisstijl-community.nl/src/content/componenten/<slug>.md`.
 
 ### Tests
 

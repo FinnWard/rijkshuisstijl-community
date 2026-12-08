@@ -9,6 +9,8 @@ import {
   SideNavItem,
   SideNavLink,
   SideNavList,
+  UnorderedList,
+  UnorderedListItem,
 } from '@rijkshuisstijl-community/components-react';
 import { BadgeList, DataBadge } from '@utrecht/component-library-react';
 import {
@@ -22,6 +24,8 @@ import components, { ComponentData } from '@rijkshuisstijl-community/storybook/s
 import { TokenGroupTable } from '@rijkshuisstijl-community/storybook/src/templates/design-tokens/TokenGroupTable';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { IllustrationView } from './IllustrationView';
+import { ComponentGuidelines } from './ComponentGuidelines';
+import { readGuidelines, type Guidelines } from './readGuidelines';
 import './page.css';
 
 const allComponents = components.map((obj) => {
@@ -42,14 +46,17 @@ export default async function Page({ params }: PageProps<'/[slug]'>) {
     return;
   }
 
-  return <ComponentPage component={component} />;
+  const guidelines = await readGuidelines(slug);
+
+  return <ComponentPage component={component} guidelines={guidelines} />;
 }
 
 interface ComponentPageProps {
   component: ComponentData;
+  guidelines?: Guidelines;
 }
 
-const ComponentPage = ({ component }: ComponentPageProps) => {
+const ComponentPage = ({ component, guidelines }: ComponentPageProps) => {
   const {
     slug: currentSlug,
     heading,
@@ -114,6 +121,32 @@ const ComponentPage = ({ component }: ComponentPageProps) => {
               )}
 
               <IllustrationView heading={heading} slug={currentSlug} />
+
+              {guidelines && guidelines.sections.length > 0 && (
+                <nav aria-labelledby="op-deze-pagina" className="rhc-component-toc">
+                  <Heading className="page-body-main-heading" id="op-deze-pagina" level={3}>
+                    Op deze pagina
+                  </Heading>
+                  <UnorderedList>
+                    {guidelines.sections.map(({ id, label }) => (
+                      <UnorderedListItem key={id}>
+                        <Link href={`#${id}`}>{label}</Link>
+                      </UnorderedListItem>
+                    ))}
+                    <UnorderedListItem>
+                      <Link href="#supported-techniques">Ondersteunde technieken</Link>
+                    </UnorderedListItem>
+                    {designTokenDocs?.path && (
+                      <UnorderedListItem>
+                        <Link href="#design-tokens">Design tokens</Link>
+                      </UnorderedListItem>
+                    )}
+                  </UnorderedList>
+                </nav>
+              )}
+
+              {guidelines && <ComponentGuidelines markdown={guidelines.markdown} />}
+
               <Heading className="page-body-main-heading" level={3} id="supported-techniques">
                 Ondersteunde technieken
               </Heading>

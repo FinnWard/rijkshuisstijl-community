@@ -65,3 +65,18 @@
     inline-size: 100%;
   }
 }
+
+.rhc-component-guidelines {
+  .rhc-component-guidelines__subheading {
+    padding-block: var(--basis-space-block-md);
+  }
+
+  .rhc-table {
+    margin-block: var(--basis-space-block-md);
+  }
+
+  .utrecht-unordered-list,
+  .utrecht-ordered-list {
+    margin-block-end: var(--basis-space-block-md);
+  }
+}
