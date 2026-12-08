@@ -7,12 +7,16 @@ centrale overheid van Nederland.**
 
 Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) project.
 
-> [!NOTE]
-> De componenten zijn ook beschikbaar in individuele packages als er alleen maar een deel nodig zijn
+Elke component is ook los beschikbaar, bijvoorbeeld `@rijkshuisstijl-community/button-css`.
+
+## Documentatie
+
+- **[rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/)**: richtlijnen per component. Wanneer gebruik je de component, wanneer niet, welke patronen zijn er en welke WCAG-eisen horen erbij.
+- **[Storybook](https://rijkshuisstijl-community.vercel.app/)**: documentatie voor ontwikkelaars, met onder "CSS Components" de HTML en classes van elke component.
 
 ## Aan de slag met CSS-componenten
 
-Om de CSS-componenten van de Rijkshuisstijl-community te gebruiken, installeer je het [components-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
+Om de CSS-componenten van de Rijkshuisstijl Community te gebruiken, installeer je het [components-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
 
 ```bash
 npm install @rijkshuisstijl-community/components-css
@@ -29,17 +33,23 @@ npm install @rijkshuisstijl-community/design-tokens
 ```
 
 Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het
-pakket, en omring het deel van je applicatie waar je het thema wilt toepassen met de Rijkshuisstijl-thema: `rhc-theme`.
+pakket, en zet de class `rhc-theme` op het deel van je applicatie waar je het thema wilt toepassen.
 
 ```scss
 @import '@rijkshuisstijl-community/design-tokens/dist/index.css'; // design tokens importeren
 @import '@rijkshuisstijl-community/components-css/dist/index.css'; // css importeren
 ```
 
+```html
+<body class="rhc-theme">
+  <p class="nl-paragraph rhc-paragraph">De componenten krijgen nu de styling van de huisstijl.</p>
+</body>
+```
+
 #### Thema wijzigen
 
-Om een ander thema toe te passen moet je het importeren van `import '@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css';` en de class aanpassen naar het desbetreffende thema.
-Zie het volgende voorbeeld om het thema "groen" toe te passen:
+Importeer voor een ander thema `@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css` en zet de class van dat thema (bijvoorbeeld `groen`) in plaats van `rhc-theme`. De thema's zijn `groen`, `hemelblauw`, `lintblauw`, `oranje`, `paars` en `robijnrood`, elk ook als `-information-dense`-variant.
+Zie het volgende voorbeeld voor het thema "groen":
 
 ```scss
 @import '@rijkshuisstijl-community/design-tokens/dist/groen/index.css'; // design tokens importeren

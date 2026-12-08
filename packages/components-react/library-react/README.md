@@ -5,78 +5,69 @@
 **Het toepassen van design-elementen uit dit project is strikt verboden voor organisaties die geen deel uitmaken van de
 centrale overheid van Nederland.**
 
-Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) project.
+Deze package is onderdeel van het [Rijkshuisstijl Community](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/README.md) project. Het bevat alle React-componenten. Elke component is ook los beschikbaar, bijvoorbeeld `@rijkshuisstijl-community/button-react`.
 
-> [!NOTE]
-> De componenten zijn ook beschikbaar in individuele packages als er alleen maar een deel nodig zijn
+## Documentatie
 
-## Aan de slag met React-componenten
+- **[rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/)**: richtlijnen per component. Wanneer gebruik je de component, wanneer niet, welke patronen zijn er en welke WCAG-eisen horen erbij.
+- **[Storybook](https://rijkshuisstijl-community.vercel.app/)**: documentatie voor ontwikkelaars. Installatie, codevoorbeelden per gebruikspatroon, toegankelijkheid in de code en de API.
 
-Om de React-componenten van de Rijkshuisstijl Community te gebruiken, installeer je het [components-react npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-react).
-
-De React-componenten hebben geen eigen styling. Om de Rijkshuisstijl aan je project toe te voegen, installeer je het [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
-
-> [!NOTE]  
-> Let erop dat je beide de `@rijkshuisstijl-community/design-tokens/dist/index.css` importeert **en** de component een child is van een element waar de `rhc-theme` op is toegepast. Anders zie je de component zonder styling.
+## Installatie
 
 ```bash
-npm install @rijkshuisstijl-community/components-react @rijkshuisstijl-community/components-css @rijkshuisstijl-community/design-tokens
+pnpm add @rijkshuisstijl-community/components-react @rijkshuisstijl-community/design-tokens
 ```
 
-Dit installeert de React-componenten, de design tokens en de styling. Om deze te gebruiken, importeer je ze in jouw app.
+De CSS van de componenten zit in het package: als je een component importeert, wordt de CSS ervan mee geladen. Je hoeft zelf alleen de design tokens te importeren en de class `rhc-theme` op een voorouder-element te zetten. Anders zie je de componenten zonder styling.
 
 ```tsx
-import '@rijkshuisstijl-community/design-tokens/dist/index.css'; // design tokens importeren
-import '@rijkshuisstijl-community/components-css/dist/index.css'; // css importeren
-import { Button } from '@rijkshuisstijl-community/components-react'; // React-component importeren
+import '@rijkshuisstijl-community/design-tokens/dist/index.css';
+import { Button } from '@rijkshuisstijl-community/components-react';
 
-function App() {
-  return (
-    <div className="rhc-theme">
-      {/* geef alle thema tokens mee aan child components voor styling */}
-      <Button appearance="primary-action-button">Click Here!</Button>
-    </div>
-  );
-}
-
-export default App;
+export const App = () => (
+  <div className="rhc-theme">
+    <Button purpose="primary" type="button">
+      Klik hier
+    </Button>
+  </div>
+);
 ```
 
-> [!WARNING]  
-> Sommige componenten gebruiken client-side functionaliteiten zoals de [useRef](https://react.dev/reference/react/useRef) hook, die alleen werken in Client
-> Componenten. Voeg `"use client"` toe bovenaan het bestand om dit op te lossen. lees [hier](https://react.dev/reference/rsc/server-components) meer over server en client components in React.
+> [!WARNING]
+> Sommige componenten gebruiken client-side functionaliteit, zoals de [useRef](https://react.dev/reference/react/useRef)-hook. Die werkt alleen in client components. Zet in dat geval `"use client"` bovenaan het bestand. Lees meer over [server en client components](https://react.dev/reference/rsc/server-components).
 
-### Thema toepassen
+### CSS zelf laden
 
-Voor de themas maken we gebruik van de volgende 2 packages: [design-tokens npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/design-tokens) en [component-css npm package](https://www.npmjs.com/package/@rijkshuisstijl-community/components-css).
+Wil je de CSS zelf laden, bijvoorbeeld in een eigen [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), importeer de componenten dan uit `@rijkshuisstijl-community/components-react/no-side-effects`. Die variant importeert geen CSS. Laad de CSS dan zelf met `@rijkshuisstijl-community/components-css`:
 
-Dit pakket bevat de CSS-variabelen van het design systeem. Importeer het `index.css`-bestand uit de `dist` map van het
-pakket, en omring het deel van je applicatie waar je het thema wilt toepassen met het Rijkshuisstijl-thema met de `rhc-theme` class.
-
-#### Thema wijzigen
-
-Om een ander thema toe te passen moet je het importeren van `import '@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css';` en de class aanpassen naar het desbetreffende thema.
-Zie het volgende voorbeeld om het thema "groen" toe te passen:
+```css
+@import '@rijkshuisstijl-community/design-tokens/dist/index.css' layer(rhc-design-system);
+@import '@rijkshuisstijl-community/components-css/dist/index.css' layer(rhc-design-system);
+```
 
 ```tsx
-import '@rijkshuisstijl-community/design-tokens/dist/groen/index.css'; // design tokens importeren
-import '@rijkshuisstijl-community/components-css/dist/index.css'; // css importeren
-import { Button } from '@rijkshuisstijl-community/components-react'; // React-component importeren
-
-function App() {
-  return (
-    <div className="groen">
-      {/* geef alle thema tokens mee aan child components voor styling */}
-      <Button appearance="primary-action-button">Click Here!</Button>
-    </div>
-  );
-}
-
-export default App;
+import { Button } from '@rijkshuisstijl-community/components-react/no-side-effects';
 ```
 
-Bekijk de [packages/font/README.md](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md) voor de meerdere manieren om de lettertypen te installeren voor jouw project.
+### Thema wijzigen
+
+Importeer voor een ander thema `@rijkshuisstijl-community/design-tokens/dist/{thema}/index.css` en zet de class van dat thema op het voorouder-element. De thema's zijn `groen`, `hemelblauw`, `lintblauw`, `oranje`, `paars` en `robijnrood`, elk ook als `-information-dense`-variant. Bijvoorbeeld voor het thema "groen":
+
+```tsx
+import '@rijkshuisstijl-community/design-tokens/dist/groen/index.css';
+import { Button } from '@rijkshuisstijl-community/components-react';
+
+export const App = () => (
+  <div className="groen">
+    <Button purpose="primary" type="button">
+      Klik hier
+    </Button>
+  </div>
+);
+```
+
+Bekijk de [README van het font-package](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/font/README.md) voor de manieren om de lettertypen te installeren.
 
 ## Testing
 
-We bundelen de CSS direct mee met de componenten zodat je dit niet apart hoeft in te laden. Let wel op met unit tests die in de Node omgeving draaien: die ondersteunen niet altijd standaard `.css` files. Voor vitest moet je bijvoorbeeld `pool: 'vmThreads',` aanzetten in de config als je de volgende error tegenkomt: `TypeError: Unknown file extension ".css"`
+Unit tests in Node ondersteunen niet altijd `.css`-bestanden. Krijg je in Vitest de fout `TypeError: Unknown file extension ".css"`, zet dan `pool: 'vmThreads'` in de configuratie. Of importeer de componenten uit `@rijkshuisstijl-community/components-react/no-side-effects`.

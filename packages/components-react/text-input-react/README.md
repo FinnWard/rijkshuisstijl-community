@@ -1,22 +1,36 @@
 <!-- @license CC0-1.0 -->
 
-# Omschrijving
+# Rijkshuisstijl Community Text Input (React)
 
-Dit is de Text Input React component van het Rijkshuisstijl Community Design System. Zie ook de volgende links:
-
-- README.md voor alle React-componenten
-  [https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md]
+De `TextInput` is een `<input>` voor één regel tekst, met de styling van de huisstijl.
 
 ## Installatie
 
 ```bash
-pnpm add @rijkshuisstijl-community/text-input-react
+pnpm add @rijkshuisstijl-community/text-input-react @rijkshuisstijl-community/design-tokens
 ```
+
+Importeer `@rijkshuisstijl-community/design-tokens/dist/index.css` en zet de class `rhc-theme` op een voorouder-element. De CSS van de component zit al in het package. Alle React-componenten samen installeer je met `@rijkshuisstijl-community/components-react`.
 
 ## Gebruik
 
-Op de storybook voor Text Input React component staan voorbeelden voor het gebruik van dit component[https://rijkshuisstijl-community.vercel.app/?path=/docs/rhc-text-input--docs]
+```tsx
+import { TextInput } from '@rijkshuisstijl-community/text-input-react';
+
+export const Voorbeeld = () => (
+  <>
+    <label htmlFor="achternaam">Achternaam</label>
+    <TextInput id="achternaam" name="achternaam" />
+  </>
+);
+```
+
+## Documentatie
+
+- [Ontwikkelaarsdocumentatie in Storybook](https://rijkshuisstijl-community.vercel.app/?path=/docs/rhc-text-input--docs)
+- [Richtlijnen op rijkshuisstijl-community.nl](https://rijkshuisstijl-community.nl/text-input/)
+- [README van alle React-componenten](https://github.com/nl-design-system/rijkshuisstijl-community/blob/main/packages/components-react/library-react/README.md)
 
 ## Testing
 
-We bundelen de CSS direct mee met de componenten zodat je dit niet apart hoeft in te laden. Let wel op met unit tests die in de Node omgeving draaien: die ondersteunen niet altijd standaard `.css` files. Voor vitest moet je bijvoorbeeld `pool: 'vmThreads',` aanzetten in de config als je de volgende error tegenkomt: `TypeError: Unknown file extension ".css"`
+De CSS van de component zit in het package en wordt mee geïmporteerd. Unit tests in Node ondersteunen niet altijd `.css`-bestanden. Krijg je in Vitest de fout `TypeError: Unknown file extension ".css"`, zet dan `pool: 'vmThreads'` in de configuratie. Of importeer `@rijkshuisstijl-community/text-input-react/no-side-effects`: die variant importeert geen CSS.
