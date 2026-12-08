@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import readme from './action-group.md';
 import { ActionGroupComponent, ButtonComponent } from '../../../components-angular/src/public-api';
-import usageDocs from '../../../storybook/src/components-react/action-group.md';
-import { mergeMarkdown, replaceMarkdown } from '../../../storybook-tooling/src/markdownUtils';
 
 const meta: Meta<ActionGroupComponent> = {
   title: 'Action Group',
@@ -21,9 +19,10 @@ const meta: Meta<ActionGroupComponent> = {
   parameters: {
     docs: {
       description: {
-        component: replaceMarkdown(mergeMarkdown([readme, usageDocs]), 'Button Group', 'Action Group'),
+        component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/action-group/',
     nldesignsystem: 'https://www.nldesignsystem.nl/action-group/',
     github:
       'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/action-group',

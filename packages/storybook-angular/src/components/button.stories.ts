@@ -33,6 +33,9 @@ const meta: Meta<ButtonComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/button/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/button',
   },
   render: ({ disabled, appearance }) => ({
     template: `

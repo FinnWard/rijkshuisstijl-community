@@ -49,6 +49,9 @@ const meta: Meta<StoryType> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/text-input/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/text-input',
   },
   render: ({ disabled, required, readonly, invalid, type }) => ({
     template: `

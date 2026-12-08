@@ -22,6 +22,9 @@ const meta: Meta<ParagraphComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/paragraph/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/paragraph',
   },
   render: ({ appearance }) => ({
     template: `<rhc-paragraph [appearance]="'${appearance}'" >

@@ -16,6 +16,9 @@ const meta: Meta<DataSummaryStoryComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/data-summary/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/data-summary',
   },
   decorators: [
     moduleMetadata({

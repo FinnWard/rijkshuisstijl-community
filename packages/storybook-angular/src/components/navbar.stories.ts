@@ -42,6 +42,9 @@ const meta: Meta<NavbarComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/navigation-bar/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/navbar',
   },
   render: ({ showEndItems }) => ({
     template: `

@@ -1,5 +1,34 @@
-import { Controls, Description, Primary, Stories } from '@storybook/addon-docs/blocks';
+import { Controls, Description, Primary, Stories, useOf } from '@storybook/addon-docs/blocks';
 
+export const parameterLabels = {
+  website: 'Richtlijnen op rijkshuisstijl-community.nl',
+  nldesignsystem: 'NL Design System',
+  figma: 'Figma',
+  github: 'GitHub',
+};
+
+export const Links = () => {
+  const parameters = useOf('story')?.story?.parameters ?? {};
+  const keys = Object.keys(parameterLabels).filter((key) => parameters[key]);
+  return (
+    <p>
+      {keys.map((key, index) => (
+        <span key={key}>
+          {index > 0 && ' | '}
+          <a href={parameters[key]}>{parameterLabels[key]}</a>
+        </span>
+      ))}
+    </p>
+  );
+};
+
+export const Origin = () => {
+  const origin = useOf('story')?.story?.parameters?.componentOrigin;
+  return origin ? <p>{origin}</p> : null;
+};
+
+<Links />
+<Origin />
 <Description />
 <Primary />
 <Controls />

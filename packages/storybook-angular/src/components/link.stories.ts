@@ -36,6 +36,9 @@ const meta: Meta<LinkComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/link/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/link',
   },
   render: ({ href, target }) => ({
     template: `<rhc-paragraph><rhc-link [href]="'${href}'" [target]="${target}">

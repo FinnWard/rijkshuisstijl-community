@@ -40,6 +40,9 @@ const meta: Meta<StoryType> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/link-list/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/link-list-link',
   },
   render: ({ href, label }) => ({
     template: `

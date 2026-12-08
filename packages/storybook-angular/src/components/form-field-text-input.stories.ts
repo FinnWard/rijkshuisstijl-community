@@ -13,6 +13,9 @@ const meta: Meta<FormFieldTextInputComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/form-field-text-input/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/form-field-text-input',
   },
   argTypes: {
     inputId: {

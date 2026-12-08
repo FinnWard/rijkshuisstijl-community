@@ -25,6 +25,9 @@ const meta: Meta<ColumnLayoutComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/column-layout/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/column-layout',
   },
   render: ({ rule }) => ({
     template: `

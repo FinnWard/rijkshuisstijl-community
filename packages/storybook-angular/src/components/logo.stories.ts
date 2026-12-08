@@ -34,6 +34,9 @@ const meta: Meta<LogoComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/logo/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/logo',
   },
   render: ({ organisation, subtitle }) => {
     const optionalAttribute = subtitle ? ` subtitle="'${subtitle}'"` : '';

@@ -27,6 +27,9 @@ const meta: Meta<HeadingComponent> = {
         component: readme,
       },
     },
+    website: 'https://rijkshuisstijl-community.nl/heading/',
+    github:
+      'https://github.com/nl-design-system/rijkshuisstijl-community/tree/main/packages/components-angular/src/heading',
   },
   render: ({ level, appearanceLevel }) => {
     const optionalAttribute = appearanceLevel ? ` [appearanceLevel]=${appearanceLevel}` : '';
