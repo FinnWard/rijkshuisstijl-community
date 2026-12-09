@@ -5,6 +5,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.ref }}
@@ -12,37 +13,16 @@ concurrency:
 
 permissions: {}
 
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+# Every job below restores its own turbo cache (see .github/actions/turbo-setup). When all of a job's turbo tasks are
+# cache hits, the job skips `pnpm install` and only restores the cached outputs and logs, so it finishes in seconds.
+# Jobs do not depend on each other: each one builds (or restores from cache) exactly the packages it needs.
+
 jobs:
-  install:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Check for known security issues with npm packages
-        run: |
-          echo "Auditing npm dependencies before installing them. For more information, see: https://nldesignsystem.nl/pnpm-audit"
-          pnpm audit --audit-level critical
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
   check-changeset:
     runs-on: ubuntu-latest
-    needs: install
     if: github.event_name == 'pull_request' && github.actor != 'nl-design-system-ci'
     permissions:
       contents: read
@@ -62,17 +42,18 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+      # Runs the pinned @changesets/cli without installing all workspace dependencies.
       - name: Check for missing changeset
-        run: pnpm changeset status --since=origin/main
+        run: |
+          version="$(node --print 'require("./package.json").devDependencies["@changesets/cli"]')"
+          pnpm dlx "@changesets/cli@${version}" status --since=origin/main
 
   lint:
     runs-on: ubuntu-latest
-    needs: install
     permissions:
       contents: read
+    env:
+      TURBO_TASKS: lint lint:js lint:css lint:md lint:package-json lint:package-lock
 
     steps:
       - name: Checkout branch
@@ -80,153 +61,70 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up turbo
+        id: turbo
+        uses: ./.github/actions/turbo-setup
         with:
-          node-version-file: .nvmrc
+          cache-name: lint
+          tasks: ${{ env.TURBO_TASKS }}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+      # Same tasks as `pnpm run lint`
       - name: "Continuous Integration: lint"
-        run: pnpm run --if-present lint
+        run: .github/scripts/turbo.sh run $TURBO_TASKS --continue --summarize
+
+      - name: Save turbo cache
+        if: ${{ !cancelled() && steps.turbo.outputs.all-cached != 'true' }}
+        uses: ./.github/actions/turbo-save
+        with:
+          cache-name: lint
 
   build:
     runs-on: ubuntu-latest
-    needs: install
     permissions:
       contents: read
+    env:
+      BASE_URL: "/utrecht/"
+      TURBO_TASKS: build typecheck test lint-build
 
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: "Continuous Integration: build"
-        env:
-          BASE_URL: "/utrecht/"
-        run: pnpm run --if-present build
-
-      # Due to dependency on type definitions, typechecking must be done after build
-      - name: "Continuous Integration: typecheck"
-        run: pnpm run --if-present typecheck
-
-      # Some linters operate on build output, so they must run after build
-      - name: "Continuous Integration: lint-build"
-        run: pnpm run --if-present lint-build
-
-      - name: "Retain build artifact: Storybook"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: storybook
-          path: packages/storybook/dist/
-          retention-days: 1
-
-      - name: "Retain build artifact: Design Tokens"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: design-tokens
-          path: proprietary/design-tokens/dist/
-
-      - name: "Retain build artifact: CSS component packages"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: css
-          path: packages/components-css/*/dist/
-
-      - name: "Retain build artifact: React component packages"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: react
-          path: packages/components-react/*/dist/
-
-      - name: "Retain build artifact: Storybook Angular"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: storybook-angular
-          path: packages/storybook-angular/dist/
-
-      - name: "Retain build artifact: web component package"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: web-component
-          path: packages/web-components/dist/
-
-      - name: "Retain build artifact: twig component package"
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: twig
-          path: packages/components-twig/dist/
-
-  test:
-    runs-on: ubuntu-latest
-    needs: build
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
+          # Chromatic needs the git history to find its baselines
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up turbo
+        id: turbo
+        uses: ./.github/actions/turbo-setup
         with:
-          node-version-file: .nvmrc
+          cache-name: build
+          tasks: ${{ env.TURBO_TASKS }}
 
-      - name: "Restore build artifact: Storybook"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      # Same tasks as `pnpm run build`, `pnpm run typecheck`, `pnpm run test` and `pnpm run lint-build`.
+      # turbo orders them: typechecking and tests wait for the builds of the packages they depend on,
+      # and lint-build waits for the build it checks.
+      - name: "Continuous Integration: build, typecheck, test, lint-build"
+        run: .github/scripts/turbo.sh run $TURBO_TASKS --continue --summarize
+
+      - name: Save turbo cache
+        if: ${{ !cancelled() && steps.turbo.outputs.all-cached != 'true' }}
+        uses: ./.github/actions/turbo-save
         with:
-          name: storybook
-          path: packages/storybook/dist/
+          cache-name: build
 
-      - name: "Restore build artifact: Storybook Angular"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: storybook-angular
-          path: packages/storybook-angular/dist/
-
-      - name: "Restore build artifact: CSS"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: css
-          path: packages/components-css/
-
-      - name: "Restore build artifact: React"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: react
-          path: packages/components-react/
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: "Continuous Integration: test"
-        run: pnpm run --if-present test
+      - name: Check for Chromatic project tokens
+        id: chromatic
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          ANGULAR_CHROMATIC_PROJECT_TOKEN: ${{ secrets.ANGULAR_CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          echo "react=$([[ -n "$CHROMATIC_PROJECT_TOKEN" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "angular=$([[ -n "$ANGULAR_CHROMATIC_PROJECT_TOKEN" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Publish to Chromatic
         uses: chromaui/action@f305ef908327aee3b80b0e6b3bbb60a742eaa049 # v18.13.6
-        if: ${{ github.actor != 'dependabot[bot]' }}
+        if: ${{ github.actor != 'dependabot[bot]' && steps.chromatic.outputs.react == 'true' }}
         with:
           autoAcceptChanges: main
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
@@ -235,138 +133,107 @@ jobs:
 
       - name: Publish to Chromatic
         uses: chromaui/action@f305ef908327aee3b80b0e6b3bbb60a742eaa049 # v18.13.6
-        if: ${{ github.actor != 'dependabot[bot]' }}
+        if: ${{ github.actor != 'dependabot[bot]' && steps.chromatic.outputs.angular == 'true' }}
         with:
           autoAcceptChanges: main
           projectToken: ${{ secrets.ANGULAR_CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: packages/storybook-angular/dist/
           exitOnceUploaded: true
 
+      - name: "Retain build artifact: Storybook"
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook
+          path: packages/storybook/dist/
+          retention-days: 1
+
   test-example-applications:
     timeout-minutes: 30
     runs-on: ubuntu-latest
-    needs: build
     permissions:
       contents: read
+    env:
+      TURBO_TASKS: test:e2e
 
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up turbo
+        id: turbo
+        uses: ./.github/actions/turbo-setup
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: "Restore build artifact: Design Tokens"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: design-tokens
-          path: proprietary/design-tokens/dist/
-
-      - name: "Restore build artifact: CSS"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: css
-          path: packages/components-css/
-
-      - name: "Restore build artifact: React"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: react
-          path: packages/components-react/
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          cache-name: e2e
+          tasks: ${{ env.TURBO_TASKS }}
 
       - name: Install Playwright Browsers
+        if: ${{ steps.turbo.outputs.all-cached != 'true' }}
         run: pnpm --filter "@rijkshuisstijl-community/examples-*" exec playwright install chromium --with-deps
 
+      # Same tasks as `pnpm run test:e2e`
       - name: Run Playwright tests
-        run: pnpm test:e2e
+        run: .github/scripts/turbo.sh run $TURBO_TASKS --continue --summarize
+
+      - name: Save turbo cache
+        if: ${{ !cancelled() && steps.turbo.outputs.all-cached != 'true' }}
+        uses: ./.github/actions/turbo-save
+        with:
+          cache-name: e2e
 
       - name: Upload report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: playwright-report/
+          path: apps/examples/*/playwright-report/
           retention-days: 7
 
   test-a11y:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    needs: build
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      TURBO_TASKS: test-storybook:ci
+      SHARD: "--shard=${{ matrix.shard }}/4"
 
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      - name: Install pnpm package manager
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up turbo
+        id: turbo
+        uses: ./.github/actions/turbo-setup
         with:
-          node-version-file: .nvmrc
+          cache-name: a11y-${{ matrix.shard }}
+          tasks: ${{ env.TURBO_TASKS }} -- ${{ env.SHARD }}
 
-      - name: "Restore build artifact: Design Tokens"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: design-tokens
-          path: proprietary/design-tokens/dist/
+      - name: Install Playwright Browsers
+        if: ${{ steps.turbo.outputs.all-cached != 'true' }}
+        run: pnpm --filter @rijkshuisstijl-community/storybook run playwright:install
 
-      - name: "Restore build artifact: CSS"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: css
-          path: packages/components-css/
-
-      - name: "Restore build artifact: React"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: react
-          path: packages/components-react/
-
-      - name: "Restore build artifact: Storybook"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: storybook
-          path: packages/storybook/dist/
-
-      - name: "Restore build artifact: web component"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: web-component
-          path: packages/web-components/dist/
-
-      - name: "Restore build artifact: twig component"
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: twig
-          path: packages/components-twig/dist/
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+      # Same task as `pnpm run test-storybook:ci`, split over 4 shards
       - name: "Accessibility tests Storybook"
-        run: pnpm test-storybook:ci
+        run: .github/scripts/turbo.sh run $TURBO_TASKS --summarize -- "$SHARD"
+
+      - name: Save turbo cache
+        if: ${{ !cancelled() && steps.turbo.outputs.all-cached != 'true' }}
+        uses: ./.github/actions/turbo-save
+        with:
+          cache-name: a11y-${{ matrix.shard }}
 
   publish-website:
     runs-on: ubuntu-latest
-    needs: [lint, test, test-a11y, test-example-applications]
+    needs: [lint, build, test-a11y, test-example-applications]
     if: ${{ github.ref == 'refs/heads/main' }}
     permissions:
       pages: write
@@ -386,7 +253,7 @@ jobs:
 
   publish-npm:
     runs-on: ubuntu-latest
-    needs: [lint, test, test-a11y, test-example-applications]
+    needs: [lint, build, test-a11y, test-example-applications]
     if: ${{ github.ref == 'refs/heads/main' }}
     environment: publish
 

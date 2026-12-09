@@ -26,7 +26,8 @@
     "prod-static": "http-server --port 6006 dist/",
     "test-storybook": "vitest --project=storybook",
     "playwright:install": "playwright install --with-deps chromium --only-shell",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test-storybook:ci": "vitest run --project=storybook"
   },
   "devDependencies": {
     "@babel/core": "7.29.13",

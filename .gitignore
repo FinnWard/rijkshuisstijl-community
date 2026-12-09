@@ -29,6 +29,7 @@ tmp/
 
 # Cache
 .cache/
+.turbo/
 *.tsbuildinfo
 
 # Ignore log files

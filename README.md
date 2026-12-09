@@ -121,6 +121,18 @@ Alle commando’s worden uitgevoerd vanuit de root van het project, in een termi
 | `pnpm run lint`            | Voert de lint-scripts uit om de code aan de projectstandaarden te voldoen.                  |
 | `pnpm run lint-fix`        | Voert lint-scripts uit en herstelt automatisch fouten mits die gevonden zijn.               |
 
+### Turborepo-cache
+
+`build`, `typecheck`, `test`, `test:e2e`, `lint` en `lint-build` draaien via [Turborepo](https://turborepo.com). Turbo
+onthoudt het resultaat van elke taak per pakket in `.turbo/cache/`. Draai je een commando opnieuw zonder dat er iets is
+veranderd, dan komt het resultaat (inclusief de bestanden in `dist/`) uit de cache en is het binnen een paar seconden
+klaar. Na een wijziging in één component worden alleen dat pakket en de pakketten die ervan afhangen opnieuw gebouwd en
+getest. De CI gebruikt dezelfde taken en cache.
+
+- Sla de cache over met `--force`, bijvoorbeeld `pnpm run build --force`.
+- Gooi de cache weg met `pnpm run clean`.
+- Draai een taak voor één pakket met `--filter`, bijvoorbeeld `pnpm turbo run test --filter=@rijkshuisstijl-community/button-react`.
+
 Vanuit`packages/components-react/library-react` krijg je een gedetailleerder overzicht van tests:
 
 | Command         | Action                      |

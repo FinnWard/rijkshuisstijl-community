@@ -1,0 +1,22 @@
+name: Save turbo cache
+description: >
+  Prune the local turbo cache to the entries this job's turbo runs used, then save it for the next run. Use together
+  with ./.github/actions/turbo-setup and the same cache-name.
+
+inputs:
+  cache-name:
+    description: Name of the turbo cache for this job; must match the one given to turbo-setup.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Prune turbo cache
+      shell: bash
+      run: .github/scripts/turbo-prune-cache.sh
+
+    - name: Save turbo cache
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .turbo/cache
+        key: turbo-v1-${{ inputs.cache-name }}-${{ github.sha }}-${{ github.run_attempt }}

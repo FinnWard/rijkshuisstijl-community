@@ -17,9 +17,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "prepare": "playwright install",
     "lint": "eslint .",
     "preview": "vite preview",
+    "pretest:e2e": "playwright install chromium",
     "test:e2e": "playwright test"
   },
   "dependencies": {

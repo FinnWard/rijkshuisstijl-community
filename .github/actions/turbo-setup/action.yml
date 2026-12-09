@@ -1,0 +1,60 @@
+name: Set up turbo
+description: >
+  Set up pnpm and Node.js, restore this job's turbo cache, audit dependencies, and install them only when at least one of the
+  given turbo tasks is not cached yet.
+
+inputs:
+  cache-name:
+    description: Name of the turbo cache for this job, e.g. "build" or "a11y-1".
+    required: true
+  tasks:
+    description: >
+      The turbo tasks this job will run, optionally followed by `-- <pass-through args>`, exactly as they will be
+      passed to `turbo run`.
+    required: true
+
+outputs:
+  all-cached:
+    description: "'true' when every task is a cache hit, so dependencies were not installed."
+    value: ${{ steps.check.outputs.all-cached }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install pnpm package manager
+      uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+    - name: Set up Node.js version
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .nvmrc
+
+    - name: Restore turbo cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .turbo/cache
+        key: turbo-v1-${{ inputs.cache-name }}-${{ github.sha }}-${{ github.run_attempt }}
+        restore-keys: |
+          turbo-v1-${{ inputs.cache-name }}-${{ github.sha }}-
+          turbo-v1-${{ inputs.cache-name }}-
+
+    - name: Check turbo cache
+      id: check
+      shell: bash
+      env:
+        TASKS: ${{ inputs.tasks }}
+      run: |
+        read -r -a tasks <<< "$TASKS"
+        .github/scripts/turbo-check-cache.sh "${tasks[@]}"
+
+    # Runs even when nothing will be installed, so a newly published critical advisory still fails CI.
+    - name: Check for known security issues with npm packages
+      shell: bash
+      run: |
+        echo "Auditing npm dependencies before installing them. For more information, see: https://nldesignsystem.nl/pnpm-audit"
+        pnpm audit --audit-level critical
+
+    - name: Install dependencies
+      if: steps.check.outputs.all-cached != 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile
