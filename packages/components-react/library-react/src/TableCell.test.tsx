@@ -49,3 +49,21 @@ describe('TableCell', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('TableCell class names', () => {
+  it('renders the rhc class name on TableCell', () => {
+    const { container } = render(
+      <table>
+        <tbody>
+          <tr>
+            <TableCell className="custom" />
+          </tr>
+        </tbody>
+      </table>,
+    );
+    const element = container.querySelector('td');
+    expect(element).toHaveClass('rhc-table__cell');
+    expect(element).toHaveClass('utrecht-table__cell');
+    expect(element).toHaveClass('custom');
+  });
+});

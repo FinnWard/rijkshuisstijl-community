@@ -15,3 +15,13 @@ describe('PageContent', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('PageContent class names', () => {
+  it('renders the rhc class name on PageContent', () => {
+    const { container } = render(<PageContent className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-page-content');
+    expect(element).toHaveClass('utrecht-page-content');
+    expect(element).toHaveClass('custom');
+  });
+});

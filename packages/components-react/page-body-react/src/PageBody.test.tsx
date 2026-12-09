@@ -15,3 +15,13 @@ describe('PageBody', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('PageBody class names', () => {
+  it('renders the rhc class name on PageBody', () => {
+    const { container } = render(<PageBody className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-page-body');
+    expect(element).toHaveClass('utrecht-page-body');
+    expect(element).toHaveClass('custom');
+  });
+});

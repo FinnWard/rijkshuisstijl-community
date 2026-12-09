@@ -58,7 +58,7 @@ const meta = {
     headingLevel: 0,
   },
   parameters: {
-    tokensPrefix: 'utrecht-accordion',
+    tokensPrefix: 'rhc-accordion',
     docs: {
       description: {
         // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source

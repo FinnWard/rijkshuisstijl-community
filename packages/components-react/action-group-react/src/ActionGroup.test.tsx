@@ -123,3 +123,13 @@ describe('Action group', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('ActionGroup class names', () => {
+  it('renders the rhc class name on ActionGroup', () => {
+    const { container } = render(<ActionGroup className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-action-group');
+    expect(element).toHaveClass('utrecht-action-group');
+    expect(element).toHaveClass('custom');
+  });
+});

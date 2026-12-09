@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Fieldset } from '.';
+import { Fieldset, FieldsetLegend } from '.';
 
 describe('Fieldset', () => {
   it('renders a visible element', () => {
@@ -54,3 +54,26 @@ describe('Fieldset', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Fieldset class names', () => {
+  it('renders the rhc class names', () => {
+    const { container } = render(<Fieldset disabled invalid section className="custom" legend="Legend" />);
+    const fieldset = container.querySelector(':only-child');
+    expect(fieldset).toHaveClass('rhc-fieldset');
+    expect(fieldset).toHaveClass('rhc-fieldset--section');
+    expect(fieldset).toHaveClass('utrecht-form-fieldset--section');
+    expect(fieldset).toHaveClass('custom');
+
+    const legend = screen.getByText('Legend');
+    expect(legend).toHaveClass('rhc-fieldset__legend--disabled');
+    expect(legend).toHaveClass('rhc-fieldset__legend--invalid');
+  });
+
+  it('renders the rhc class name on FieldsetLegend', () => {
+    render(<FieldsetLegend className="custom">Legend</FieldsetLegend>);
+    const legend = screen.getByText('Legend');
+    expect(legend).toHaveClass('rhc-fieldset__legend');
+    expect(legend).toHaveClass('utrecht-form-fieldset__legend');
+    expect(legend).toHaveClass('custom');
+  });
+});

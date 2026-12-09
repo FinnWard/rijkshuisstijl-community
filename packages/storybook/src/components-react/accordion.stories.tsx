@@ -23,15 +23,15 @@ const meta = {
     icon: {
       description: 'Icon at the start',
       control: { type: 'select' },
-      options: ['', 'utrecht-icon-chevron-down'],
+      options: ['', 'chevron-down'],
       mapping: {
         '': undefined,
-        'utrecht-icon-chevron-down': <UtrechtIconChevronDown />,
+        'chevron-down': <UtrechtIconChevronDown />,
       },
     },
   },
   parameters: {
-    tokensPrefix: 'utrecht-accordion',
+    tokensPrefix: 'rhc-accordion',
     docs: {
       description: {
         // TODO: restructure this, but not until readme is correctly structurized in the Utrecht documentation source

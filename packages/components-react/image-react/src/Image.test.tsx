@@ -47,3 +47,13 @@ describe('Image', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Image class names', () => {
+  it('renders the rhc class name on Image', () => {
+    const { container } = render(<Image presentation alt="" className="custom" />);
+    const element = container.querySelector('img');
+    expect(element).toHaveClass('rhc-image');
+    expect(element).toHaveClass('utrecht-img');
+    expect(element).toHaveClass('custom');
+  });
+});

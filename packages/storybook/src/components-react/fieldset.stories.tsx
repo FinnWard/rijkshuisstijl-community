@@ -71,7 +71,7 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Styling via the `.utrecht-form-fieldset__legend--disabled` class names.',
+        story: 'Styling via the `.rhc-fieldset__legend--disabled` class name.',
       },
     },
   },
@@ -93,7 +93,7 @@ export const PartiallyDisabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Styling via the `.utrecht-form-fieldset__legend--disabled` class names.',
+        story: 'Styling via the `.rhc-fieldset__legend--disabled` class name.',
       },
     },
   },
@@ -114,7 +114,7 @@ export const Invalid: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Styling via the `.utrecht-form-fieldset__legend--invalid` class names.',
+        story: 'Styling via the `.rhc-fieldset__legend--invalid` class name.',
       },
     },
   },
@@ -135,7 +135,7 @@ export const PartiallyInvalid: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Styling via the `.utrecht-form-fieldset__legend--invalid` class names.',
+        story: 'Styling via the `.rhc-fieldset__legend--invalid` class name.',
       },
     },
   },

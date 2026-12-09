@@ -1,4 +1,4 @@
-import { mergeMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
+import { mergeMarkdown, replaceMarkdown } from '@rijkshuisstijl-community/storybook-tooling/markdownUtils';
 import { IconWebComponent, LinkWebComponent } from '@rijkshuisstijl-community/web-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import readme from '@utrecht/components/link/README.md?raw';
@@ -82,25 +82,29 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: mergeMarkdown([
-          readme,
-          interactionDocs,
-          usageDocs,
-          relatedComponentsDocs,
-          visualDesignDocs,
-          contentDocs,
-          anatomyDocs,
-          technologyHtmlDocs,
-          privacyDocs,
-          failurePerceivableFocusDocs,
-          failureNoContextGoalDocs,
-          failureNoLangDocs,
-          failureNoAriaCurrentDocs,
-          failureUnecessaryHomeLinkDocs,
-          failureNoHrefDocs,
-          referencesDocs,
-          wcagDocs,
-        ]),
+        component: replaceMarkdown(
+          mergeMarkdown([
+            readme,
+            interactionDocs,
+            usageDocs,
+            relatedComponentsDocs,
+            visualDesignDocs,
+            contentDocs,
+            anatomyDocs,
+            technologyHtmlDocs,
+            privacyDocs,
+            failurePerceivableFocusDocs,
+            failureNoContextGoalDocs,
+            failureNoLangDocs,
+            failureNoAriaCurrentDocs,
+            failureUnecessaryHomeLinkDocs,
+            failureNoHrefDocs,
+            referencesDocs,
+            wcagDocs,
+          ]),
+          'utrecht',
+          'rhc',
+        ),
       },
     },
     // TODO: add Figma and NL DesignSystem links

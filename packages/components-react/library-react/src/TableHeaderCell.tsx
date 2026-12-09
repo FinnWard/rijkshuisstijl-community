@@ -31,6 +31,7 @@ export const TableHeaderCell = ({
   <UtrechtTableHeaderCell
     ref={ref}
     className={clsx(
+      'rhc-table__header-cell',
       {
         'utrecht-table__header--cell-row': scope === 'row',
       },

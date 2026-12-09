@@ -19,3 +19,17 @@ describe('TableCaption', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('TableCaption class names', () => {
+  it('renders the rhc class name on TableCaption', () => {
+    const { container } = render(
+      <table>
+        <TableCaption className="custom" dir="rtl" />
+      </table>,
+    );
+    const element = container.querySelector('caption');
+    expect(element).toHaveClass('rhc-table__caption');
+    expect(element).toHaveClass('utrecht-table__caption--rtl');
+    expect(element).toHaveClass('custom');
+  });
+});

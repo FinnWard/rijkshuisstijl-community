@@ -15,3 +15,13 @@ describe('Root', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Root class names', () => {
+  it('renders the rhc class name on Root', () => {
+    const { container } = render(<Root Component="div" className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-root');
+    expect(element).toHaveClass('utrecht-root');
+    expect(element).toHaveClass('custom');
+  });
+});

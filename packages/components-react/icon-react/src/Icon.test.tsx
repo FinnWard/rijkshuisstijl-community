@@ -72,3 +72,13 @@ describe('Icon', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Icon class names', () => {
+  it('renders the rhc class name on Icon', () => {
+    const { container } = render(<Icon className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-icon');
+    expect(element).toHaveClass('utrecht-icon');
+    expect(element).toHaveClass('custom');
+  });
+});

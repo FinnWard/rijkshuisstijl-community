@@ -15,3 +15,13 @@ describe('Body', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Body class names', () => {
+  it('renders the rhc class name on Body', () => {
+    const { container } = render(<Body Component="div" className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-body');
+    expect(element).toHaveClass('utrecht-body');
+    expect(element).toHaveClass('custom');
+  });
+});

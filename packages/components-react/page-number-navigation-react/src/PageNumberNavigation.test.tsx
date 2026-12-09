@@ -28,3 +28,15 @@ describe('Pagination', () => {
     expect(page2Link).toHaveAttribute('href', '/2');
   });
 });
+
+describe('PageNumberNavigation class names', () => {
+  it('renders the rhc class name on PageNumberNavigation', () => {
+    const { container } = render(
+      <PageNumberNavigation className="custom" linkTemplate={(page: number) => `/${page}`} page={1} totalPages={3} />,
+    );
+    const element = container.querySelector('nav');
+    expect(element).toHaveClass('rhc-page-number-navigation');
+    expect(element).toHaveClass('ams-pagination');
+    expect(element).toHaveClass('custom');
+  });
+});

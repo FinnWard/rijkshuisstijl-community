@@ -13,3 +13,13 @@ describe('ColumnLayout', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('ColumnLayout class names', () => {
+  it('renders the rhc class name on ColumnLayout', () => {
+    const { container } = render(<ColumnLayout className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-column-layout');
+    expect(element).toHaveClass('utrecht-column-layout');
+    expect(element).toHaveClass('custom');
+  });
+});

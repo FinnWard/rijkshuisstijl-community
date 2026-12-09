@@ -84,3 +84,21 @@ describe('TableHeaderCell', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('TableHeaderCell class names', () => {
+  it('renders the rhc class name on TableHeaderCell', () => {
+    const { container } = render(
+      <table>
+        <thead>
+          <tr>
+            <TableHeaderCell className="custom" />
+          </tr>
+        </thead>
+      </table>,
+    );
+    const element = container.querySelector('th');
+    expect(element).toHaveClass('rhc-table__header-cell');
+    expect(element).toHaveClass('utrecht-table__header-cell');
+    expect(element).toHaveClass('custom');
+  });
+});

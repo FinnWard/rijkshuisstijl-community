@@ -15,3 +15,13 @@ describe('FormFieldErrorMessage', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('FormFieldErrorMessage class names', () => {
+  it('renders the rhc class name on FormFieldErrorMessage', () => {
+    const { container } = render(<FormFieldErrorMessage className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-form-field-error-message');
+    expect(element).toHaveClass('utrecht-form-field-error-message');
+    expect(element).toHaveClass('custom');
+  });
+});

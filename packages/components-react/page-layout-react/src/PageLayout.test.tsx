@@ -15,3 +15,13 @@ describe('PageLayout', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('PageLayout class names', () => {
+  it('renders the rhc class name on PageLayout', () => {
+    const { container } = render(<PageLayout className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-page-layout');
+    expect(element).toHaveClass('utrecht-page-layout');
+    expect(element).toHaveClass('custom');
+  });
+});

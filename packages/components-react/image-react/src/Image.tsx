@@ -4,6 +4,7 @@
  */
 
 import { Image as UtrechtImage, type ImageProps as UtrechtImageProps } from '@utrecht/component-library-react';
+import clsx from 'clsx';
 import { Ref } from 'react';
 
 export interface ImageProps extends UtrechtImageProps {
@@ -18,7 +19,15 @@ export const Image = ({ ref, className, alt, presentation, ...restProps }: Image
     return null;
   }
 
-  return <UtrechtImage alt={presentation ? '' : alt} {...restProps} photo className={className} ref={ref} />;
+  return (
+    <UtrechtImage
+      alt={presentation ? '' : alt}
+      {...restProps}
+      photo
+      className={clsx('rhc-image', className)}
+      ref={ref}
+    />
+  );
 };
 
 Image.displayName = 'Image';

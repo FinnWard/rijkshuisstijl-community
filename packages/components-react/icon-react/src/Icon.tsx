@@ -4,6 +4,7 @@
  */
 
 import { Icon as UtrechtIcon, type IconProps as UtrechtIconProps } from '@utrecht/component-library-react';
+import clsx from 'clsx';
 import { ForwardedRef, forwardRef, PropsWithChildren, ReactNode } from 'react';
 import { RHCIconID } from './icon-sets/default-icons/RHCIconIDs';
 import { iconSet as defaultIconSet } from './icon-sets/default-icons/icon-set';
@@ -28,8 +29,8 @@ export interface IconProps extends UtrechtIconProps {
 }
 
 export const Icon = forwardRef(
-  ({ children, icon, ...restProps }: PropsWithChildren<IconProps>, ref: ForwardedRef<HTMLSpanElement>) => (
-    <UtrechtIcon ref={ref} {...restProps}>
+  ({ children, className, icon, ...restProps }: PropsWithChildren<IconProps>, ref: ForwardedRef<HTMLSpanElement>) => (
+    <UtrechtIcon className={clsx('rhc-icon', className)} ref={ref} {...restProps}>
       {icon && iconSet[icon]}
       {children}
     </UtrechtIcon>

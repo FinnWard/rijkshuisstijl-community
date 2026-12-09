@@ -18,3 +18,13 @@ describe('Drawer testcases', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('Drawer class names', () => {
+  it('renders the rhc class name on Drawer', () => {
+    const { container } = render(<Drawer className="custom" />);
+    const element = container.querySelector('dialog');
+    expect(element).toHaveClass('rhc-drawer');
+    expect(element).toHaveClass('utrecht-drawer');
+    expect(element).toHaveClass('custom');
+  });
+});

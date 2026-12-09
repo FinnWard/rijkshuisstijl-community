@@ -15,3 +15,13 @@ describe('Heading Group', () => {
 });
 
 afterEach(() => cleanup());
+
+describe('HeadingGroup class names', () => {
+  it('renders the rhc class name on HeadingGroup', () => {
+    const { container } = render(<HeadingGroup className="custom" />);
+    const element = container.querySelector(':only-child');
+    expect(element).toHaveClass('rhc-heading-group');
+    expect(element).toHaveClass('utrecht-heading-group');
+    expect(element).toHaveClass('custom');
+  });
+});
