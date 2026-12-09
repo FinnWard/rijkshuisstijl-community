@@ -29,7 +29,7 @@ misses="$(jq '[.tasks[] | select(.command != "<NONEXISTENT>" and .cache.status !
 total="$(jq '[.tasks[] | select(.command != "<NONEXISTENT>")] | length' "$dry_run")"
 
 echo "turbo cache: $((total - misses))/${total} tasks cached"
-jq -r '.tasks[] | select(.command != "<NONEXISTENT>" and .cache.status != "HIT") | "  miss: \(.taskId)"' "$dry_run" | head -n 50
+jq -r 'limit(50; .tasks[] | select(.command != "<NONEXISTENT>" and .cache.status != "HIT")) | "  miss: \(.taskId)"' "$dry_run"
 
 if [[ "$misses" -eq 0 ]]; then
   all_cached=true
