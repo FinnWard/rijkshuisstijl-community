@@ -62,7 +62,7 @@
   --rhc-card-inline-size: 100%;
 
   /* Use the same gap as the column layout */
-  --rhc-card-group-column-gap: var(--utrecht-column-layout-gap);
+  --rhc-card-group-column-gap: var(--rhc-column-layout-gap);
 
   display: grid;
   gap: var(--rhc-card-group-column-gap, var(--rhc-space-xl));
@@ -114,14 +114,14 @@
    * - Make the `box-shadow` value available, so components that have their own `box-shadow`
    *   can combine it with the focus ring box shadow.
    */
-  --_utrecht-focus-ring-box-shadow: 0 0 0 var(--utrecht-focus-outline-width, 0)
-    var(--utrecht-focus-inverse-outline-color, transparent);
+  --_utrecht-focus-ring-box-shadow: 0 0 0 var(--rhc-focus-outline-width, 0)
+    var(--rhc-focus-inverse-outline-color, transparent);
 
   box-shadow: var(--_utrecht-focus-ring-box-shadow);
-  outline-color: var(--utrecht-focus-outline-color, revert);
-  outline-offset: var(--utrecht-focus-outline-offset, revert);
-  outline-style: var(--utrecht-focus-outline-style, revert);
-  outline-width: var(--utrecht-focus-outline-width, revert);
+  outline-color: var(--rhc-focus-outline-color, revert);
+  outline-offset: var(--rhc-focus-outline-offset, revert);
+  outline-style: var(--rhc-focus-outline-style, revert);
+  outline-width: var(--rhc-focus-outline-width, revert);
   z-index: 1;
 }
 

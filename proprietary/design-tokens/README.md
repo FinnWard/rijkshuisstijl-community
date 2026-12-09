@@ -40,6 +40,16 @@ Hieronder vind je instructies hoe je de standaard Rijkshuisstijl-community token
    </body>
    ```
 
+## Namen van design tokens
+
+Alle design tokens heten `rhc.*` (CSS-variabelen `--rhc-*`) of `basis.*` (CSS-variabelen `--basis-*`). Gebruik alleen deze design tokens in je eigen project.
+
+Sommige componenten gebruiken CSS van andere design systems, die eigen CSS-variabelen gebruikt (bijvoorbeeld `--utrecht-*`). `index.css` laadt daarom ook `bridge.css`, die deze CSS-variabelen de waarde van de `rhc` design tokens geeft. Dat is een intern detail: gebruik die CSS-variabelen niet zelf.
+
+Design tokens die eerder de naam van een ander design system hadden, hebben een nieuwe naam gekregen. Zie [MIGRATION.md](./MIGRATION.md) voor de oude en nieuwe namen.
+
+Voeg je design tokens toe in Figma of in `figma/figma.tokens.json`, gebruik dan altijd de `rhc` namespace. De build controleert dat. Krijg je toch design tokens met een andere namespace binnen (bijvoorbeeld van een ander design system), dan zet `pnpm run rename-namespaces` ze om, met de regels uit `src/namespace-map.json`.
+
 ## Nieuw thema toevoegen
 
 Er zijn al verschillende bedrijfsthema's in de @rijkshuisstijl-community/design-tokens package waarvoor (gedeeltelijke) support is vanuit de Rijkshuisstijl-community. Hieronder volgt een uitleg hoe nog meer thema's kunnen worden toegevoegd.

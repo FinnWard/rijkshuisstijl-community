@@ -1,0 +1,4438 @@
+[
+  {
+    "legacy": "ams.pagination.font-family",
+    "rhc": "rhc.page-number-navigation.font-family"
+  },
+  {
+    "legacy": "ams.pagination.font-size",
+    "rhc": "rhc.page-number-navigation.font-size"
+  },
+  {
+    "legacy": "ams.pagination.font-weight",
+    "rhc": "rhc.page-number-navigation.font-weight"
+  },
+  {
+    "legacy": "ams.pagination.line-height",
+    "rhc": "rhc.page-number-navigation.line-height"
+  },
+  {
+    "legacy": "ams.pagination.link.color",
+    "rhc": "rhc.page-number-navigation.link.color"
+  },
+  {
+    "legacy": "ams.pagination.link.current.font-weight",
+    "rhc": "rhc.page-number-navigation.link.current.font-weight"
+  },
+  {
+    "legacy": "ams.pagination.link.gap",
+    "rhc": "rhc.page-number-navigation.link.gap"
+  },
+  {
+    "legacy": "ams.pagination.link.hover.color",
+    "rhc": "rhc.page-number-navigation.link.hover.color"
+  },
+  {
+    "legacy": "ams.pagination.link.hover.text-decoration-line",
+    "rhc": "rhc.page-number-navigation.link.hover.text-decoration-line"
+  },
+  {
+    "legacy": "ams.pagination.link.outline-offset",
+    "rhc": "rhc.page-number-navigation.link.outline-offset"
+  },
+  {
+    "legacy": "ams.pagination.link.padding-inline",
+    "rhc": "rhc.page-number-navigation.link.padding-inline"
+  },
+  {
+    "legacy": "ams.pagination.link.text-decoration-line",
+    "rhc": "rhc.page-number-navigation.link.text-decoration-line"
+  },
+  {
+    "legacy": "ams.pagination.link.text-decoration-thickness",
+    "rhc": "rhc.page-number-navigation.link.text-decoration-thickness"
+  },
+  {
+    "legacy": "ams.pagination.link.text-underline-offset",
+    "rhc": "rhc.page-number-navigation.link.text-underline-offset"
+  },
+  {
+    "legacy": "figma.link.icon.size",
+    "rhc": "rhc.link-draft.icon.size"
+  },
+  {
+    "legacy": "nl.button.border-radius",
+    "rhc": "rhc.button.border-radius"
+  },
+  {
+    "legacy": "nl.button.column-gap",
+    "rhc": "rhc.button.column-gap"
+  },
+  {
+    "legacy": "nl.button.default.active.background-color",
+    "rhc": "rhc.button.default.active.background-color"
+  },
+  {
+    "legacy": "nl.button.default.active.border-color",
+    "rhc": "rhc.button.default.active.border-color"
+  },
+  {
+    "legacy": "nl.button.default.active.color",
+    "rhc": "rhc.button.default.active.color"
+  },
+  {
+    "legacy": "nl.button.default.background-color",
+    "rhc": "rhc.button.default.background-color"
+  },
+  {
+    "legacy": "nl.button.default.border-color",
+    "rhc": "rhc.button.default.border-color"
+  },
+  {
+    "legacy": "nl.button.default.border-width",
+    "rhc": "rhc.button.default.border-width"
+  },
+  {
+    "legacy": "nl.button.default.color",
+    "rhc": "rhc.button.default.color"
+  },
+  {
+    "legacy": "nl.button.default.disabled.background-color",
+    "rhc": "rhc.button.default.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.default.disabled.border-color",
+    "rhc": "rhc.button.default.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.default.disabled.color",
+    "rhc": "rhc.button.default.disabled.color"
+  },
+  {
+    "legacy": "nl.button.default.font-size",
+    "rhc": "rhc.button.default.font-size"
+  },
+  {
+    "legacy": "nl.button.default.font-weight",
+    "rhc": "rhc.button.default.font-weight"
+  },
+  {
+    "legacy": "nl.button.default.hover.background-color",
+    "rhc": "rhc.button.default.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.default.hover.border-color",
+    "rhc": "rhc.button.default.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.default.hover.color",
+    "rhc": "rhc.button.default.hover.color"
+  },
+  {
+    "legacy": "nl.button.default.line-height",
+    "rhc": "rhc.button.default.line-height"
+  },
+  {
+    "legacy": "nl.button.default.pressed.active.background-color",
+    "rhc": "rhc.button.default.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.active.border-color",
+    "rhc": "rhc.button.default.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.active.color",
+    "rhc": "rhc.button.default.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.background-color",
+    "rhc": "rhc.button.default.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.border-color",
+    "rhc": "rhc.button.default.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.color",
+    "rhc": "rhc.button.default.pressed.color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.disabled.background-color",
+    "rhc": "rhc.button.default.pressed.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.disabled.border-color",
+    "rhc": "rhc.button.default.pressed.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.disabled.color",
+    "rhc": "rhc.button.default.pressed.disabled.color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.hover.background-color",
+    "rhc": "rhc.button.default.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.hover.border-color",
+    "rhc": "rhc.button.default.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.default.pressed.hover.color",
+    "rhc": "rhc.button.default.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.focus.background-color",
+    "rhc": "rhc.button.focus.background-color"
+  },
+  {
+    "legacy": "nl.button.focus.border-color",
+    "rhc": "rhc.button.focus.border-color"
+  },
+  {
+    "legacy": "nl.button.focus.color",
+    "rhc": "rhc.button.focus.color"
+  },
+  {
+    "legacy": "nl.button.font-family",
+    "rhc": "rhc.button.font-family"
+  },
+  {
+    "legacy": "nl.button.icon-only.padding-block-end",
+    "rhc": "rhc.button.icon-only.padding-block-end"
+  },
+  {
+    "legacy": "nl.button.icon-only.padding-block-start",
+    "rhc": "rhc.button.icon-only.padding-block-start"
+  },
+  {
+    "legacy": "nl.button.icon-only.padding-inline-end",
+    "rhc": "rhc.button.icon-only.padding-inline-end"
+  },
+  {
+    "legacy": "nl.button.icon-only.padding-inline-start",
+    "rhc": "rhc.button.icon-only.padding-inline-start"
+  },
+  {
+    "legacy": "nl.button.icon.size",
+    "rhc": "rhc.button.icon.size"
+  },
+  {
+    "legacy": "nl.button.min-block-size",
+    "rhc": "rhc.button.min-block-size"
+  },
+  {
+    "legacy": "nl.button.min-inline-size",
+    "rhc": "rhc.button.min-inline-size"
+  },
+  {
+    "legacy": "nl.button.padding-block-end",
+    "rhc": "rhc.button.padding-block-end"
+  },
+  {
+    "legacy": "nl.button.padding-block-start",
+    "rhc": "rhc.button.padding-block-start"
+  },
+  {
+    "legacy": "nl.button.padding-inline-end",
+    "rhc": "rhc.button.padding-inline-end"
+  },
+  {
+    "legacy": "nl.button.padding-inline-start",
+    "rhc": "rhc.button.padding-inline-start"
+  },
+  {
+    "legacy": "nl.button.primary.active.background-color",
+    "rhc": "rhc.button.primary.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.active.border-color",
+    "rhc": "rhc.button.primary.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.active.color",
+    "rhc": "rhc.button.primary.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.background-color",
+    "rhc": "rhc.button.primary.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.border-color",
+    "rhc": "rhc.button.primary.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.border-width",
+    "rhc": "rhc.button.primary.border-width"
+  },
+  {
+    "legacy": "nl.button.primary.color",
+    "rhc": "rhc.button.primary.color"
+  },
+  {
+    "legacy": "nl.button.primary.disabled.background-color",
+    "rhc": "rhc.button.primary.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.disabled.border-color",
+    "rhc": "rhc.button.primary.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.disabled.color",
+    "rhc": "rhc.button.primary.disabled.color"
+  },
+  {
+    "legacy": "nl.button.primary.font-size",
+    "rhc": "rhc.button.primary.font-size"
+  },
+  {
+    "legacy": "nl.button.primary.font-weight",
+    "rhc": "rhc.button.primary.font-weight"
+  },
+  {
+    "legacy": "nl.button.primary.hover.background-color",
+    "rhc": "rhc.button.primary.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.hover.border-color",
+    "rhc": "rhc.button.primary.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.hover.color",
+    "rhc": "rhc.button.primary.hover.color"
+  },
+  {
+    "legacy": "nl.button.primary.line-height",
+    "rhc": "rhc.button.primary.line-height"
+  },
+  {
+    "legacy": "nl.button.primary.negative.active.background-color",
+    "rhc": "rhc.button.primary.negative.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.active.border-color",
+    "rhc": "rhc.button.primary.negative.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.active.color",
+    "rhc": "rhc.button.primary.negative.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.background-color",
+    "rhc": "rhc.button.primary.negative.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.border-color",
+    "rhc": "rhc.button.primary.negative.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.color",
+    "rhc": "rhc.button.primary.negative.color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.hover.background-color",
+    "rhc": "rhc.button.primary.negative.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.hover.border-color",
+    "rhc": "rhc.button.primary.negative.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.hover.color",
+    "rhc": "rhc.button.primary.negative.hover.color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.active.background-color",
+    "rhc": "rhc.button.primary.negative.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.active.border-color",
+    "rhc": "rhc.button.primary.negative.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.active.color",
+    "rhc": "rhc.button.primary.negative.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.background-color",
+    "rhc": "rhc.button.primary.negative.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.border-color",
+    "rhc": "rhc.button.primary.negative.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.color",
+    "rhc": "rhc.button.primary.negative.pressed.color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.hover.background-color",
+    "rhc": "rhc.button.primary.negative.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.hover.border-color",
+    "rhc": "rhc.button.primary.negative.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.negative.pressed.hover.color",
+    "rhc": "rhc.button.primary.negative.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.active.background-color",
+    "rhc": "rhc.button.primary.positive.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.active.border-color",
+    "rhc": "rhc.button.primary.positive.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.active.color",
+    "rhc": "rhc.button.primary.positive.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.background-color",
+    "rhc": "rhc.button.primary.positive.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.border-color",
+    "rhc": "rhc.button.primary.positive.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.color",
+    "rhc": "rhc.button.primary.positive.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.hover.background-color",
+    "rhc": "rhc.button.primary.positive.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.hover.border-color",
+    "rhc": "rhc.button.primary.positive.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.hover.color",
+    "rhc": "rhc.button.primary.positive.hover.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.active.background-color",
+    "rhc": "rhc.button.primary.positive.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.active.border-color",
+    "rhc": "rhc.button.primary.positive.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.active.color",
+    "rhc": "rhc.button.primary.positive.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.background-color",
+    "rhc": "rhc.button.primary.positive.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.border-color",
+    "rhc": "rhc.button.primary.positive.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.color",
+    "rhc": "rhc.button.primary.positive.pressed.color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.hover.background-color",
+    "rhc": "rhc.button.primary.positive.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.hover.border-color",
+    "rhc": "rhc.button.primary.positive.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.positive.pressed.hover.color",
+    "rhc": "rhc.button.primary.positive.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.active.background-color",
+    "rhc": "rhc.button.primary.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.active.border-color",
+    "rhc": "rhc.button.primary.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.active.color",
+    "rhc": "rhc.button.primary.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.background-color",
+    "rhc": "rhc.button.primary.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.border-color",
+    "rhc": "rhc.button.primary.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.color",
+    "rhc": "rhc.button.primary.pressed.color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.disabled.background-color",
+    "rhc": "rhc.button.primary.pressed.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.disabled.border-color",
+    "rhc": "rhc.button.primary.pressed.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.disabled.color",
+    "rhc": "rhc.button.primary.pressed.disabled.color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.hover.background-color",
+    "rhc": "rhc.button.primary.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.hover.border-color",
+    "rhc": "rhc.button.primary.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.primary.pressed.hover.color",
+    "rhc": "rhc.button.primary.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.active.background-color",
+    "rhc": "rhc.button.secondary.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.active.border-color",
+    "rhc": "rhc.button.secondary.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.active.color",
+    "rhc": "rhc.button.secondary.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.background-color",
+    "rhc": "rhc.button.secondary.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.border-color",
+    "rhc": "rhc.button.secondary.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.border-width",
+    "rhc": "rhc.button.secondary.border-width"
+  },
+  {
+    "legacy": "nl.button.secondary.color",
+    "rhc": "rhc.button.secondary.color"
+  },
+  {
+    "legacy": "nl.button.secondary.disabled.background-color",
+    "rhc": "rhc.button.secondary.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.disabled.border-color",
+    "rhc": "rhc.button.secondary.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.disabled.color",
+    "rhc": "rhc.button.secondary.disabled.color"
+  },
+  {
+    "legacy": "nl.button.secondary.font-size",
+    "rhc": "rhc.button.secondary.font-size"
+  },
+  {
+    "legacy": "nl.button.secondary.font-weight",
+    "rhc": "rhc.button.secondary.font-weight"
+  },
+  {
+    "legacy": "nl.button.secondary.hover.background-color",
+    "rhc": "rhc.button.secondary.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.hover.border-color",
+    "rhc": "rhc.button.secondary.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.hover.color",
+    "rhc": "rhc.button.secondary.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.line-height",
+    "rhc": "rhc.button.secondary.line-height"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.active.background-color",
+    "rhc": "rhc.button.secondary.negative.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.active.border-color",
+    "rhc": "rhc.button.secondary.negative.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.active.color",
+    "rhc": "rhc.button.secondary.negative.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.background-color",
+    "rhc": "rhc.button.secondary.negative.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.border-color",
+    "rhc": "rhc.button.secondary.negative.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.color",
+    "rhc": "rhc.button.secondary.negative.color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.hover.background-color",
+    "rhc": "rhc.button.secondary.negative.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.hover.border-color",
+    "rhc": "rhc.button.secondary.negative.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.hover.color",
+    "rhc": "rhc.button.secondary.negative.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.active.background-color",
+    "rhc": "rhc.button.secondary.negative.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.active.border-color",
+    "rhc": "rhc.button.secondary.negative.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.active.color",
+    "rhc": "rhc.button.secondary.negative.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.background-color",
+    "rhc": "rhc.button.secondary.negative.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.border-color",
+    "rhc": "rhc.button.secondary.negative.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.color",
+    "rhc": "rhc.button.secondary.negative.pressed.color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.hover.background-color",
+    "rhc": "rhc.button.secondary.negative.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.hover.border-color",
+    "rhc": "rhc.button.secondary.negative.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.negative.pressed.hover.color",
+    "rhc": "rhc.button.secondary.negative.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.active.background-color",
+    "rhc": "rhc.button.secondary.positive.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.active.border-color",
+    "rhc": "rhc.button.secondary.positive.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.active.color",
+    "rhc": "rhc.button.secondary.positive.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.background-color",
+    "rhc": "rhc.button.secondary.positive.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.border-color",
+    "rhc": "rhc.button.secondary.positive.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.color",
+    "rhc": "rhc.button.secondary.positive.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.hover.background-color",
+    "rhc": "rhc.button.secondary.positive.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.hover.border-color",
+    "rhc": "rhc.button.secondary.positive.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.hover.color",
+    "rhc": "rhc.button.secondary.positive.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.active.background-color",
+    "rhc": "rhc.button.secondary.positive.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.active.border-color",
+    "rhc": "rhc.button.secondary.positive.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.active.color",
+    "rhc": "rhc.button.secondary.positive.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.background-color",
+    "rhc": "rhc.button.secondary.positive.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.border-color",
+    "rhc": "rhc.button.secondary.positive.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.color",
+    "rhc": "rhc.button.secondary.positive.pressed.color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.hover.background-color",
+    "rhc": "rhc.button.secondary.positive.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.hover.border-color",
+    "rhc": "rhc.button.secondary.positive.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.positive.pressed.hover.color",
+    "rhc": "rhc.button.secondary.positive.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.active.background-color",
+    "rhc": "rhc.button.secondary.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.active.border-color",
+    "rhc": "rhc.button.secondary.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.active.color",
+    "rhc": "rhc.button.secondary.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.background-color",
+    "rhc": "rhc.button.secondary.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.border-color",
+    "rhc": "rhc.button.secondary.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.color",
+    "rhc": "rhc.button.secondary.pressed.color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.disabled.background-color",
+    "rhc": "rhc.button.secondary.pressed.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.disabled.border-color",
+    "rhc": "rhc.button.secondary.pressed.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.disabled.color",
+    "rhc": "rhc.button.secondary.pressed.disabled.color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.hover.background-color",
+    "rhc": "rhc.button.secondary.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.hover.border-color",
+    "rhc": "rhc.button.secondary.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.secondary.pressed.hover.color",
+    "rhc": "rhc.button.secondary.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.active.background-color",
+    "rhc": "rhc.button.subtle.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.active.border-color",
+    "rhc": "rhc.button.subtle.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.active.color",
+    "rhc": "rhc.button.subtle.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.background-color",
+    "rhc": "rhc.button.subtle.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.border-color",
+    "rhc": "rhc.button.subtle.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.border-width",
+    "rhc": "rhc.button.subtle.border-width"
+  },
+  {
+    "legacy": "nl.button.subtle.color",
+    "rhc": "rhc.button.subtle.color"
+  },
+  {
+    "legacy": "nl.button.subtle.disabled.background-color",
+    "rhc": "rhc.button.subtle.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.disabled.border-color",
+    "rhc": "rhc.button.subtle.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.disabled.color",
+    "rhc": "rhc.button.subtle.disabled.color"
+  },
+  {
+    "legacy": "nl.button.subtle.font-size",
+    "rhc": "rhc.button.subtle.font-size"
+  },
+  {
+    "legacy": "nl.button.subtle.font-weight",
+    "rhc": "rhc.button.subtle.font-weight"
+  },
+  {
+    "legacy": "nl.button.subtle.hover.background-color",
+    "rhc": "rhc.button.subtle.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.hover.border-color",
+    "rhc": "rhc.button.subtle.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.hover.color",
+    "rhc": "rhc.button.subtle.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.line-height",
+    "rhc": "rhc.button.subtle.line-height"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.active.background-color",
+    "rhc": "rhc.button.subtle.negative.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.active.border-color",
+    "rhc": "rhc.button.subtle.negative.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.active.color",
+    "rhc": "rhc.button.subtle.negative.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.background-color",
+    "rhc": "rhc.button.subtle.negative.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.border-color",
+    "rhc": "rhc.button.subtle.negative.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.color",
+    "rhc": "rhc.button.subtle.negative.color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.hover.background-color",
+    "rhc": "rhc.button.subtle.negative.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.hover.border-color",
+    "rhc": "rhc.button.subtle.negative.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.hover.color",
+    "rhc": "rhc.button.subtle.negative.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.active.background-color",
+    "rhc": "rhc.button.subtle.negative.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.active.border-color",
+    "rhc": "rhc.button.subtle.negative.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.active.color",
+    "rhc": "rhc.button.subtle.negative.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.background-color",
+    "rhc": "rhc.button.subtle.negative.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.border-color",
+    "rhc": "rhc.button.subtle.negative.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.color",
+    "rhc": "rhc.button.subtle.negative.pressed.color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.hover.background-color",
+    "rhc": "rhc.button.subtle.negative.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.hover.border-color",
+    "rhc": "rhc.button.subtle.negative.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.negative.pressed.hover.color",
+    "rhc": "rhc.button.subtle.negative.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.active.background-color",
+    "rhc": "rhc.button.subtle.positive.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.active.border-color",
+    "rhc": "rhc.button.subtle.positive.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.active.color",
+    "rhc": "rhc.button.subtle.positive.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.background-color",
+    "rhc": "rhc.button.subtle.positive.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.border-color",
+    "rhc": "rhc.button.subtle.positive.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.color",
+    "rhc": "rhc.button.subtle.positive.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.hover.background-color",
+    "rhc": "rhc.button.subtle.positive.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.hover.border-color",
+    "rhc": "rhc.button.subtle.positive.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.hover.color",
+    "rhc": "rhc.button.subtle.positive.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.active.background-color",
+    "rhc": "rhc.button.subtle.positive.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.active.border-color",
+    "rhc": "rhc.button.subtle.positive.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.active.color",
+    "rhc": "rhc.button.subtle.positive.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.background-color",
+    "rhc": "rhc.button.subtle.positive.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.border-color",
+    "rhc": "rhc.button.subtle.positive.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.color",
+    "rhc": "rhc.button.subtle.positive.pressed.color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.hover.background-color",
+    "rhc": "rhc.button.subtle.positive.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.hover.border-color",
+    "rhc": "rhc.button.subtle.positive.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.positive.pressed.hover.color",
+    "rhc": "rhc.button.subtle.positive.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.active.background-color",
+    "rhc": "rhc.button.subtle.pressed.active.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.active.border-color",
+    "rhc": "rhc.button.subtle.pressed.active.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.active.color",
+    "rhc": "rhc.button.subtle.pressed.active.color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.background-color",
+    "rhc": "rhc.button.subtle.pressed.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.border-color",
+    "rhc": "rhc.button.subtle.pressed.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.color",
+    "rhc": "rhc.button.subtle.pressed.color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.disabled.background-color",
+    "rhc": "rhc.button.subtle.pressed.disabled.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.disabled.border-color",
+    "rhc": "rhc.button.subtle.pressed.disabled.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.disabled.color",
+    "rhc": "rhc.button.subtle.pressed.disabled.color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.hover.background-color",
+    "rhc": "rhc.button.subtle.pressed.hover.background-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.hover.border-color",
+    "rhc": "rhc.button.subtle.pressed.hover.border-color"
+  },
+  {
+    "legacy": "nl.button.subtle.pressed.hover.color",
+    "rhc": "rhc.button.subtle.pressed.hover.color"
+  },
+  {
+    "legacy": "nl.data-badge.background-color",
+    "rhc": "rhc.data-badge.background-color"
+  },
+  {
+    "legacy": "nl.data-badge.border-color",
+    "rhc": "rhc.data-badge.border-color"
+  },
+  {
+    "legacy": "nl.data-badge.border-radius",
+    "rhc": "rhc.data-badge.border-radius"
+  },
+  {
+    "legacy": "nl.data-badge.border-width",
+    "rhc": "rhc.data-badge.border-width"
+  },
+  {
+    "legacy": "nl.data-badge.color",
+    "rhc": "rhc.data-badge.color"
+  },
+  {
+    "legacy": "nl.data-badge.font-family",
+    "rhc": "rhc.data-badge.font-family"
+  },
+  {
+    "legacy": "nl.data-badge.font-size",
+    "rhc": "rhc.data-badge.font-size"
+  },
+  {
+    "legacy": "nl.data-badge.font-weight",
+    "rhc": "rhc.data-badge.font-weight"
+  },
+  {
+    "legacy": "nl.data-badge.line-height",
+    "rhc": "rhc.data-badge.line-height"
+  },
+  {
+    "legacy": "nl.data-badge.min-block-size",
+    "rhc": "rhc.data-badge.min-block-size"
+  },
+  {
+    "legacy": "nl.data-badge.min-inline-size",
+    "rhc": "rhc.data-badge.min-inline-size"
+  },
+  {
+    "legacy": "nl.data-badge.padding-block",
+    "rhc": "rhc.data-badge.padding-block"
+  },
+  {
+    "legacy": "nl.data-badge.padding-inline",
+    "rhc": "rhc.data-badge.padding-inline"
+  },
+  {
+    "legacy": "nl.heading.level-1.color",
+    "rhc": "rhc.heading.level-1.color"
+  },
+  {
+    "legacy": "nl.heading.level-1.font-family",
+    "rhc": "rhc.heading.level-1.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-1.font-size",
+    "rhc": "rhc.heading.level-1.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-1.font-weight",
+    "rhc": "rhc.heading.level-1.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-1.line-height",
+    "rhc": "rhc.heading.level-1.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-1.margin-block-end",
+    "rhc": "rhc.heading.level-1.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-1.margin-block-start",
+    "rhc": "rhc.heading.level-1.margin-block-start"
+  },
+  {
+    "legacy": "nl.heading.level-2.color",
+    "rhc": "rhc.heading.level-2.color"
+  },
+  {
+    "legacy": "nl.heading.level-2.font-family",
+    "rhc": "rhc.heading.level-2.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-2.font-size",
+    "rhc": "rhc.heading.level-2.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-2.font-weight",
+    "rhc": "rhc.heading.level-2.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-2.line-height",
+    "rhc": "rhc.heading.level-2.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-2.margin-block-end",
+    "rhc": "rhc.heading.level-2.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-2.margin-block-start",
+    "rhc": "rhc.heading.level-2.margin-block-start"
+  },
+  {
+    "legacy": "nl.heading.level-3.color",
+    "rhc": "rhc.heading.level-3.color"
+  },
+  {
+    "legacy": "nl.heading.level-3.font-family",
+    "rhc": "rhc.heading.level-3.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-3.font-size",
+    "rhc": "rhc.heading.level-3.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-3.font-weight",
+    "rhc": "rhc.heading.level-3.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-3.line-height",
+    "rhc": "rhc.heading.level-3.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-3.margin-block-end",
+    "rhc": "rhc.heading.level-3.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-3.margin-block-start",
+    "rhc": "rhc.heading.level-3.margin-block-start"
+  },
+  {
+    "legacy": "nl.heading.level-4.color",
+    "rhc": "rhc.heading.level-4.color"
+  },
+  {
+    "legacy": "nl.heading.level-4.font-family",
+    "rhc": "rhc.heading.level-4.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-4.font-size",
+    "rhc": "rhc.heading.level-4.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-4.font-weight",
+    "rhc": "rhc.heading.level-4.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-4.line-height",
+    "rhc": "rhc.heading.level-4.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-4.margin-block-end",
+    "rhc": "rhc.heading.level-4.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-4.margin-block-start",
+    "rhc": "rhc.heading.level-4.margin-block-start"
+  },
+  {
+    "legacy": "nl.heading.level-5.color",
+    "rhc": "rhc.heading.level-5.color"
+  },
+  {
+    "legacy": "nl.heading.level-5.font-family",
+    "rhc": "rhc.heading.level-5.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-5.font-size",
+    "rhc": "rhc.heading.level-5.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-5.font-weight",
+    "rhc": "rhc.heading.level-5.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-5.line-height",
+    "rhc": "rhc.heading.level-5.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-5.margin-block-end",
+    "rhc": "rhc.heading.level-5.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-5.margin-block-start",
+    "rhc": "rhc.heading.level-5.margin-block-start"
+  },
+  {
+    "legacy": "nl.heading.level-6.color",
+    "rhc": "rhc.heading.level-6.color"
+  },
+  {
+    "legacy": "nl.heading.level-6.font-family",
+    "rhc": "rhc.heading.level-6.font-family"
+  },
+  {
+    "legacy": "nl.heading.level-6.font-size",
+    "rhc": "rhc.heading.level-6.font-size"
+  },
+  {
+    "legacy": "nl.heading.level-6.font-weight",
+    "rhc": "rhc.heading.level-6.font-weight"
+  },
+  {
+    "legacy": "nl.heading.level-6.line-height",
+    "rhc": "rhc.heading.level-6.line-height"
+  },
+  {
+    "legacy": "nl.heading.level-6.margin-block-end",
+    "rhc": "rhc.heading.level-6.margin-block-end"
+  },
+  {
+    "legacy": "nl.heading.level-6.margin-block-start",
+    "rhc": "rhc.heading.level-6.margin-block-start"
+  },
+  {
+    "legacy": "nl.link.active.color",
+    "rhc": "rhc.link.active.color"
+  },
+  {
+    "legacy": "nl.link.color",
+    "rhc": "rhc.link.color"
+  },
+  {
+    "legacy": "nl.link.current.cursor",
+    "rhc": "rhc.link.current.cursor"
+  },
+  {
+    "legacy": "nl.link.disabled.color",
+    "rhc": "rhc.link.disabled.color"
+  },
+  {
+    "legacy": "nl.link.disabled.cursor",
+    "rhc": "rhc.link.disabled.cursor"
+  },
+  {
+    "legacy": "nl.link.hover.color",
+    "rhc": "rhc.link.hover.color"
+  },
+  {
+    "legacy": "nl.link.hover.text-decoration-line",
+    "rhc": "rhc.link.hover.text-decoration-line"
+  },
+  {
+    "legacy": "nl.link.hover.text-decoration-thickness",
+    "rhc": "rhc.link.hover.text-decoration-thickness"
+  },
+  {
+    "legacy": "nl.link.text-decoration-color",
+    "rhc": "rhc.link.text-decoration-color"
+  },
+  {
+    "legacy": "nl.link.text-decoration-line",
+    "rhc": "rhc.link.text-decoration-line"
+  },
+  {
+    "legacy": "nl.link.text-decoration-thickness",
+    "rhc": "rhc.link.text-decoration-thickness"
+  },
+  {
+    "legacy": "nl.link.text-underline-offset",
+    "rhc": "rhc.link.text-underline-offset"
+  },
+  {
+    "legacy": "nl.number-badge.background-color",
+    "rhc": "rhc.number-badge.background-color"
+  },
+  {
+    "legacy": "nl.number-badge.border-color",
+    "rhc": "rhc.number-badge.border-color"
+  },
+  {
+    "legacy": "nl.number-badge.border-radius",
+    "rhc": "rhc.number-badge.border-radius"
+  },
+  {
+    "legacy": "nl.number-badge.border-width",
+    "rhc": "rhc.number-badge.border-width"
+  },
+  {
+    "legacy": "nl.number-badge.color",
+    "rhc": "rhc.number-badge.color"
+  },
+  {
+    "legacy": "nl.number-badge.font-family",
+    "rhc": "rhc.number-badge.font-family"
+  },
+  {
+    "legacy": "nl.number-badge.font-size",
+    "rhc": "rhc.number-badge.font-size"
+  },
+  {
+    "legacy": "nl.number-badge.font-weight",
+    "rhc": "rhc.number-badge.font-weight"
+  },
+  {
+    "legacy": "nl.number-badge.min-block-size",
+    "rhc": "rhc.number-badge.min-block-size"
+  },
+  {
+    "legacy": "nl.number-badge.min-inline-size",
+    "rhc": "rhc.number-badge.min-inline-size"
+  },
+  {
+    "legacy": "nl.number-badge.padding-block",
+    "rhc": "rhc.number-badge.padding-block"
+  },
+  {
+    "legacy": "nl.number-badge.padding-inline",
+    "rhc": "rhc.number-badge.padding-inline"
+  },
+  {
+    "legacy": "nl.paragraph.color",
+    "rhc": "rhc.paragraph.color"
+  },
+  {
+    "legacy": "nl.paragraph.font-family",
+    "rhc": "rhc.paragraph.font-family"
+  },
+  {
+    "legacy": "nl.paragraph.font-size",
+    "rhc": "rhc.paragraph.font-size"
+  },
+  {
+    "legacy": "nl.paragraph.font-weight",
+    "rhc": "rhc.paragraph.font-weight"
+  },
+  {
+    "legacy": "nl.paragraph.lead.font-size",
+    "rhc": "rhc.paragraph.lead.font-size"
+  },
+  {
+    "legacy": "nl.paragraph.lead.font-weight",
+    "rhc": "rhc.paragraph.lead.font-weight"
+  },
+  {
+    "legacy": "nl.paragraph.lead.line-height",
+    "rhc": "rhc.paragraph.lead.line-height"
+  },
+  {
+    "legacy": "nl.paragraph.lead.margin-block-end",
+    "rhc": "rhc.paragraph.lead.margin-block-end"
+  },
+  {
+    "legacy": "nl.paragraph.lead.margin-block-start",
+    "rhc": "rhc.paragraph.lead.margin-block-start"
+  },
+  {
+    "legacy": "nl.paragraph.line-height",
+    "rhc": "rhc.paragraph.line-height"
+  },
+  {
+    "legacy": "nl.paragraph.margin-block-end",
+    "rhc": "rhc.paragraph.margin-block-end"
+  },
+  {
+    "legacy": "nl.paragraph.margin-block-start",
+    "rhc": "rhc.paragraph.margin-block-start"
+  },
+  {
+    "legacy": "nl.skip-link.background-color",
+    "rhc": "rhc.skip-link.background-color"
+  },
+  {
+    "legacy": "nl.skip-link.color",
+    "rhc": "rhc.skip-link.color"
+  },
+  {
+    "legacy": "nl.skip-link.font-size",
+    "rhc": "rhc.skip-link.font-size"
+  },
+  {
+    "legacy": "nl.skip-link.line-height",
+    "rhc": "rhc.skip-link.line-height"
+  },
+  {
+    "legacy": "nl.skip-link.min-block-size",
+    "rhc": "rhc.skip-link.min-block-size"
+  },
+  {
+    "legacy": "nl.skip-link.min-inline-size",
+    "rhc": "rhc.skip-link.min-inline-size"
+  },
+  {
+    "legacy": "nl.skip-link.padding-block",
+    "rhc": "rhc.skip-link.padding-block"
+  },
+  {
+    "legacy": "nl.skip-link.padding-inline",
+    "rhc": "rhc.skip-link.padding-inline"
+  },
+  {
+    "legacy": "nl.skip-link.text-decoration-thickness",
+    "rhc": "rhc.skip-link.text-decoration-thickness"
+  },
+  {
+    "legacy": "nl.skip-link.text-underline-offset",
+    "rhc": "rhc.skip-link.text-underline-offset"
+  },
+  {
+    "legacy": "todo.accordion.button.font-family",
+    "rhc": "rhc.accordion.button.font-family"
+  },
+  {
+    "legacy": "todo.accordion.button.font-size",
+    "rhc": "rhc.accordion.button.font-size"
+  },
+  {
+    "legacy": "todo.accordion.button.font-weight",
+    "rhc": "rhc.accordion.button.font-weight"
+  },
+  {
+    "legacy": "todo.accordion.button.line-height",
+    "rhc": "rhc.accordion.button.line-height"
+  },
+  {
+    "legacy": "todo.checkbox.checked.active.background-color",
+    "rhc": "rhc.checkbox.checked.active.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.active.border-color",
+    "rhc": "rhc.checkbox.checked.active.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.active.border-width",
+    "rhc": "rhc.checkbox.checked.active.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.checked.active.color",
+    "rhc": "rhc.checkbox.checked.active.color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.disabled.background-color",
+    "rhc": "rhc.checkbox.checked.disabled.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.disabled.border-color",
+    "rhc": "rhc.checkbox.checked.disabled.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.disabled.color",
+    "rhc": "rhc.checkbox.checked.disabled.color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.focus-visible.background-color",
+    "rhc": "rhc.checkbox.checked.focus-visible.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.focus-visible.border-color",
+    "rhc": "rhc.checkbox.checked.focus-visible.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.focus-visible.border-width",
+    "rhc": "rhc.checkbox.checked.focus-visible.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.checked.focus-visible.color",
+    "rhc": "rhc.checkbox.checked.focus-visible.color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.hover.background-color",
+    "rhc": "rhc.checkbox.checked.hover.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.hover.border-color",
+    "rhc": "rhc.checkbox.checked.hover.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.checked.hover.border-width",
+    "rhc": "rhc.checkbox.checked.hover.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.checked.hover.color",
+    "rhc": "rhc.checkbox.checked.hover.color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.active.background-color",
+    "rhc": "rhc.checkbox.indeterminate.active.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.active.border-color",
+    "rhc": "rhc.checkbox.indeterminate.active.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.active.border-width",
+    "rhc": "rhc.checkbox.indeterminate.active.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.active.color",
+    "rhc": "rhc.checkbox.indeterminate.active.color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.disabled.background-color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.disabled.border-color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.disabled.color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.focus-visible.background-color",
+    "rhc": "rhc.checkbox.indeterminate.focus-visible.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.focus-visible.border-color",
+    "rhc": "rhc.checkbox.indeterminate.focus-visible.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.focus-visible.border-width",
+    "rhc": "rhc.checkbox.indeterminate.focus-visible.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.focus-visible.color",
+    "rhc": "rhc.checkbox.indeterminate.focus-visible.color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.hover.background-color",
+    "rhc": "rhc.checkbox.indeterminate.hover.background-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.hover.border-color",
+    "rhc": "rhc.checkbox.indeterminate.hover.border-color"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.hover.border-width",
+    "rhc": "rhc.checkbox.indeterminate.hover.border-width"
+  },
+  {
+    "legacy": "todo.checkbox.indeterminate.hover.color",
+    "rhc": "rhc.checkbox.indeterminate.hover.color"
+  },
+  {
+    "legacy": "todo.figure.row-gap",
+    "rhc": "rhc.figure.row-gap"
+  },
+  {
+    "legacy": "todo.form-field-error-message.column-gap",
+    "rhc": "rhc.form-field-error-message.column-gap"
+  },
+  {
+    "legacy": "todo.form-field-error-message.icon.size",
+    "rhc": "rhc.form-field-error-message.icon.size"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.color",
+    "rhc": "rhc.form-field-label-suffix.color"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.font-family",
+    "rhc": "rhc.form-field-label-suffix.font-family"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.font-size",
+    "rhc": "rhc.form-field-label-suffix.font-size"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.font-weight",
+    "rhc": "rhc.form-field-label-suffix.font-weight"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.line-height",
+    "rhc": "rhc.form-field-label-suffix.line-height"
+  },
+  {
+    "legacy": "todo.form-field-label-suffix.margin-inline-start",
+    "rhc": "rhc.form-field-label-suffix.margin-inline-start"
+  },
+  {
+    "legacy": "todo.form-field-option-label.color",
+    "rhc": "rhc.form-field-option-label.color"
+  },
+  {
+    "legacy": "todo.form-field-option-label.disabled.color",
+    "rhc": "rhc.form-field-option-label.disabled.color"
+  },
+  {
+    "legacy": "todo.form-field-option-label.font-family",
+    "rhc": "rhc.form-field-option-label.font-family"
+  },
+  {
+    "legacy": "todo.form-field-option-label.font-size",
+    "rhc": "rhc.form-field-option-label.font-size"
+  },
+  {
+    "legacy": "todo.form-field-option-label.font-weight",
+    "rhc": "rhc.form-field-option-label.font-weight"
+  },
+  {
+    "legacy": "todo.form-field-option-label.line-height",
+    "rhc": "rhc.form-field-option-label.line-height"
+  },
+  {
+    "legacy": "todo.link-list.link.hover.text-decoration",
+    "rhc": "rhc.link-list.link.hover.text-decoration"
+  },
+  {
+    "legacy": "todo.radio-button.checked.disabled.background-color",
+    "rhc": "rhc.radio.checked.disabled.background-color"
+  },
+  {
+    "legacy": "todo.radio-button.checked.disabled.border-color",
+    "rhc": "rhc.radio.checked.disabled.border-color"
+  },
+  {
+    "legacy": "todo.radio-button.checked.disabled.color",
+    "rhc": "rhc.radio.checked.disabled.color"
+  },
+  {
+    "legacy": "todo.textarea.hover.background-color",
+    "rhc": "rhc.textarea.hover.background-color"
+  },
+  {
+    "legacy": "todo.textarea.hover.border-color",
+    "rhc": "rhc.textarea.hover.border-color"
+  },
+  {
+    "legacy": "todo.textarea.hover.color",
+    "rhc": "rhc.textarea.hover.color"
+  },
+  {
+    "legacy": "todo.textbox.hover.background-color",
+    "rhc": "rhc.text-input.hover.background-color"
+  },
+  {
+    "legacy": "todo.textbox.hover.border-color",
+    "rhc": "rhc.text-input-draft.hover.border-color"
+  },
+  {
+    "legacy": "todo.textbox.hover.color",
+    "rhc": "rhc.text-input.hover.color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.active.background-color",
+    "rhc": "rhc.accordion.button.active.background-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.active.border-color",
+    "rhc": "rhc.accordion.button.active.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.active.color",
+    "rhc": "rhc.accordion.button.active.color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.background-color",
+    "rhc": "rhc.accordion.button.background-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.border-color",
+    "rhc": "rhc.accordion.button.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.border-radius",
+    "rhc": "rhc.accordion.button.border-radius"
+  },
+  {
+    "legacy": "utrecht.accordion.button.border-width",
+    "rhc": "rhc.accordion.button.border-width"
+  },
+  {
+    "legacy": "utrecht.accordion.button.color",
+    "rhc": "rhc.accordion.button.color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.focus-visible.background-color",
+    "rhc": "rhc.accordion.button.focus-visible.background-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.focus-visible.border-color",
+    "rhc": "rhc.accordion.button.focus-visible.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.focus-visible.border-width",
+    "rhc": "rhc.accordion.button.focus-visible.border-width"
+  },
+  {
+    "legacy": "utrecht.accordion.button.focus-visible.color",
+    "rhc": "rhc.accordion.button.focus-visible.color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.gap",
+    "rhc": "rhc.accordion.button.gap"
+  },
+  {
+    "legacy": "utrecht.accordion.button.hover.background-color",
+    "rhc": "rhc.accordion.button.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.hover.border-color",
+    "rhc": "rhc.accordion.button.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.hover.color",
+    "rhc": "rhc.accordion.button.hover.color"
+  },
+  {
+    "legacy": "utrecht.accordion.button.icon.size",
+    "rhc": "rhc.accordion.button.icon.size"
+  },
+  {
+    "legacy": "utrecht.accordion.button.padding-block-end",
+    "rhc": "rhc.accordion.button.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.accordion.button.padding-block-start",
+    "rhc": "rhc.accordion.button.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.accordion.button.padding-inline-end",
+    "rhc": "rhc.accordion.button.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.accordion.button.padding-inline-start",
+    "rhc": "rhc.accordion.button.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.accordion.margin-block-end",
+    "rhc": "rhc.accordion.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.accordion.margin-block-start",
+    "rhc": "rhc.accordion.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.border-color",
+    "rhc": "rhc.accordion.panel.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.border-width",
+    "rhc": "rhc.accordion.panel.border-width"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.padding-block-end",
+    "rhc": "rhc.accordion.panel.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.padding-block-start",
+    "rhc": "rhc.accordion.panel.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.padding-inline-end",
+    "rhc": "rhc.accordion.panel.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.accordion.panel.padding-inline-start",
+    "rhc": "rhc.accordion.panel.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.accordion.row-gap",
+    "rhc": "rhc.accordion.row-gap"
+  },
+  {
+    "legacy": "utrecht.accordion.section.border-color",
+    "rhc": "rhc.accordion.section.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.section.border-width",
+    "rhc": "rhc.accordion.section.border-width"
+  },
+  {
+    "legacy": "utrecht.accordion.section.hover.border-color",
+    "rhc": "rhc.accordion.section.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.accordion.section.margin-block-end",
+    "rhc": "rhc.accordion.section.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.accordion.section.margin-block-start",
+    "rhc": "rhc.accordion.section.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.action-group.background-color",
+    "rhc": "rhc.action-group.background-color"
+  },
+  {
+    "legacy": "utrecht.action-group.column-gap",
+    "rhc": "rhc.action-group.column-gap"
+  },
+  {
+    "legacy": "utrecht.action-group.padding-block-end",
+    "rhc": "rhc.action-group.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.action-group.padding-block-start",
+    "rhc": "rhc.action-group.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.action-group.row-gap",
+    "rhc": "rhc.action-group.row-gap"
+  },
+  {
+    "legacy": "utrecht.action.activate.cursor",
+    "rhc": "rhc.action.activate.cursor"
+  },
+  {
+    "legacy": "utrecht.action.busy.cursor",
+    "rhc": "rhc.action.busy.cursor"
+  },
+  {
+    "legacy": "utrecht.action.disabled.cursor",
+    "rhc": "rhc.action.disabled.cursor"
+  },
+  {
+    "legacy": "utrecht.action.inert.cursor",
+    "rhc": "rhc.action.inert.cursor"
+  },
+  {
+    "legacy": "utrecht.action.navigate.cursor",
+    "rhc": "rhc.action.navigate.cursor"
+  },
+  {
+    "legacy": "utrecht.action.submit.cursor",
+    "rhc": "rhc.action.submit.cursor"
+  },
+  {
+    "legacy": "utrecht.alert.background-color",
+    "rhc": "rhc.alert.background-color"
+  },
+  {
+    "legacy": "utrecht.alert.border-color",
+    "rhc": "rhc.alert.border-color"
+  },
+  {
+    "legacy": "utrecht.alert.border-radius",
+    "rhc": "rhc.alert.border-radius"
+  },
+  {
+    "legacy": "utrecht.alert.border-width",
+    "rhc": "rhc.alert.border-width"
+  },
+  {
+    "legacy": "utrecht.alert.color",
+    "rhc": "rhc.alert.color"
+  },
+  {
+    "legacy": "utrecht.alert.column-gap",
+    "rhc": "rhc.alert.column-gap"
+  },
+  {
+    "legacy": "utrecht.alert.content.row-gap",
+    "rhc": "rhc.alert.content.row-gap"
+  },
+  {
+    "legacy": "utrecht.alert.error.background-color",
+    "rhc": "rhc.alert.error.background-color"
+  },
+  {
+    "legacy": "utrecht.alert.error.border-color",
+    "rhc": "rhc.alert.error.border-color"
+  },
+  {
+    "legacy": "utrecht.alert.error.color",
+    "rhc": "rhc.alert.error.color"
+  },
+  {
+    "legacy": "utrecht.alert.icon.color",
+    "rhc": "rhc.alert.icon.color"
+  },
+  {
+    "legacy": "utrecht.alert.icon.error.color",
+    "rhc": "rhc.alert.icon.error.color"
+  },
+  {
+    "legacy": "utrecht.alert.icon.info.color",
+    "rhc": "rhc.alert.icon.info.color"
+  },
+  {
+    "legacy": "utrecht.alert.icon.inset-block-start",
+    "rhc": "rhc.alert.icon.inset-block-start"
+  },
+  {
+    "legacy": "utrecht.alert.icon.ok.color",
+    "rhc": "rhc.alert.icon.ok.color"
+  },
+  {
+    "legacy": "utrecht.alert.icon.size",
+    "rhc": "rhc.alert.icon.size"
+  },
+  {
+    "legacy": "utrecht.alert.icon.warning.color",
+    "rhc": "rhc.alert.icon.warning.color"
+  },
+  {
+    "legacy": "utrecht.alert.info.background-color",
+    "rhc": "rhc.alert.info.background-color"
+  },
+  {
+    "legacy": "utrecht.alert.info.border-color",
+    "rhc": "rhc.alert.info.border-color"
+  },
+  {
+    "legacy": "utrecht.alert.info.color",
+    "rhc": "rhc.alert.info.color"
+  },
+  {
+    "legacy": "utrecht.alert.margin-block-end",
+    "rhc": "rhc.alert.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.alert.margin-block-start",
+    "rhc": "rhc.alert.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.alert.message.row-gap",
+    "rhc": "rhc.alert.message.row-gap"
+  },
+  {
+    "legacy": "utrecht.alert.ok.background-color",
+    "rhc": "rhc.alert.ok.background-color"
+  },
+  {
+    "legacy": "utrecht.alert.ok.border-color",
+    "rhc": "rhc.alert.ok.border-color"
+  },
+  {
+    "legacy": "utrecht.alert.ok.color",
+    "rhc": "rhc.alert.ok.color"
+  },
+  {
+    "legacy": "utrecht.alert.padding-block-end",
+    "rhc": "rhc.alert.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.alert.padding-block-start",
+    "rhc": "rhc.alert.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.alert.padding-inline-end",
+    "rhc": "rhc.alert.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.alert.padding-inline-start",
+    "rhc": "rhc.alert.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.alert.warning.background-color",
+    "rhc": "rhc.alert.warning.background-color"
+  },
+  {
+    "legacy": "utrecht.alert.warning.border-color",
+    "rhc": "rhc.alert.warning.border-color"
+  },
+  {
+    "legacy": "utrecht.alert.warning.color",
+    "rhc": "rhc.alert.warning.color"
+  },
+  {
+    "legacy": "utrecht.article.font-size",
+    "rhc": "rhc.article.font-size"
+  },
+  {
+    "legacy": "utrecht.article.max-inline-size",
+    "rhc": "rhc.article.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.backdrop.background-color",
+    "rhc": "rhc.drawer.backdrop.background-color"
+  },
+  {
+    "legacy": "utrecht.backdrop.color",
+    "rhc": "rhc.drawer.backdrop.color"
+  },
+  {
+    "legacy": "utrecht.backdrop.fade-in.animation-duration",
+    "rhc": "rhc.drawer.backdrop.fade-in.animation-duration"
+  },
+  {
+    "legacy": "utrecht.backdrop.opacity",
+    "rhc": "rhc.drawer.backdrop.opacity"
+  },
+  {
+    "legacy": "utrecht.backdrop.reduced-transparency.opacity",
+    "rhc": "rhc.drawer.backdrop.reduced-transparency.opacity"
+  },
+  {
+    "legacy": "utrecht.blockquote.attribution.color",
+    "rhc": "rhc.blockquote.attribution.color"
+  },
+  {
+    "legacy": "utrecht.blockquote.attribution.font-size",
+    "rhc": "rhc.blockquote.attribution.font-size"
+  },
+  {
+    "legacy": "utrecht.blockquote.background-color",
+    "rhc": "rhc.blockquote.background-color"
+  },
+  {
+    "legacy": "utrecht.blockquote.border-color",
+    "rhc": "rhc.blockquote.border-color"
+  },
+  {
+    "legacy": "utrecht.blockquote.border-inline-start-width",
+    "rhc": "rhc.blockquote.border-inline-start-width"
+  },
+  {
+    "legacy": "utrecht.blockquote.border-radius",
+    "rhc": "rhc.blockquote.border-radius"
+  },
+  {
+    "legacy": "utrecht.blockquote.border-width",
+    "rhc": "rhc.blockquote.border-width"
+  },
+  {
+    "legacy": "utrecht.blockquote.color",
+    "rhc": "rhc.blockquote.color"
+  },
+  {
+    "legacy": "utrecht.blockquote.content.color",
+    "rhc": "rhc.blockquote.content.color"
+  },
+  {
+    "legacy": "utrecht.blockquote.content.font-size",
+    "rhc": "rhc.blockquote.content.font-size"
+  },
+  {
+    "legacy": "utrecht.blockquote.font-family",
+    "rhc": "rhc.blockquote.font-family"
+  },
+  {
+    "legacy": "utrecht.blockquote.font-size",
+    "rhc": "rhc.blockquote.font-size"
+  },
+  {
+    "legacy": "utrecht.blockquote.padding-block-end",
+    "rhc": "rhc.blockquote.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.blockquote.padding-block-start",
+    "rhc": "rhc.blockquote.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.blockquote.padding-inline-end",
+    "rhc": "rhc.blockquote.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.blockquote.padding-inline-start",
+    "rhc": "rhc.blockquote.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.blockquote.row-gap",
+    "rhc": "rhc.blockquote.row-gap"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.font-family",
+    "rhc": "rhc.breadcrumb-nav.font-family"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.font-size",
+    "rhc": "rhc.breadcrumb-nav.font-size"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.item.first.padding-inline-start",
+    "rhc": "rhc.breadcrumb-nav.item.first.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.item.padding-block-end",
+    "rhc": "rhc.breadcrumb-nav.item.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.item.padding-block-start",
+    "rhc": "rhc.breadcrumb-nav.item.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.item.padding-inline-end",
+    "rhc": "rhc.breadcrumb-nav.item.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.item.padding-inline-start",
+    "rhc": "rhc.breadcrumb-nav.item.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.line-height",
+    "rhc": "rhc.breadcrumb-nav.line-height"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.active.color",
+    "rhc": "rhc.breadcrumb-nav.link.active.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.active.text-decoration",
+    "rhc": "rhc.breadcrumb-nav.link.active.text-decoration"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.color",
+    "rhc": "rhc.breadcrumb-nav.link.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.current.font-weight",
+    "rhc": "rhc.breadcrumb-nav.link.current.font-weight"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.disabled.color",
+    "rhc": "rhc.breadcrumb-nav.link.disabled.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.focus.background-color",
+    "rhc": "rhc.breadcrumb-nav.link.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.focus.color",
+    "rhc": "rhc.breadcrumb-nav.link.focus.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.focus.text-decoration",
+    "rhc": "rhc.breadcrumb-nav.link.focus.text-decoration"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.hover.color",
+    "rhc": "rhc.breadcrumb-nav.link.hover.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.hover.text-decoration",
+    "rhc": "rhc.breadcrumb-nav.link.hover.text-decoration"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.icon.size",
+    "rhc": "rhc.breadcrumb-nav.link.icon.size"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.link.text-decoration",
+    "rhc": "rhc.breadcrumb-nav.link.text-decoration"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.min-block-size",
+    "rhc": "rhc.breadcrumb-nav.min-block-size"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.separator.color",
+    "rhc": "rhc.breadcrumb-nav.separator.color"
+  },
+  {
+    "legacy": "utrecht.breadcrumb-nav.separator.icon.size",
+    "rhc": "rhc.breadcrumb-nav.separator.icon.size"
+  },
+  {
+    "legacy": "utrecht.button-group.margin-block-end",
+    "rhc": "rhc.button-group.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.button-group.margin-block-start",
+    "rhc": "rhc.button-group.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.button.active.background-color",
+    "rhc": "rhc.button-legacy.active.background-color"
+  },
+  {
+    "legacy": "utrecht.button.active.border-color",
+    "rhc": "rhc.button-legacy.active.border-color"
+  },
+  {
+    "legacy": "utrecht.button.active.color",
+    "rhc": "rhc.button-legacy.active.color"
+  },
+  {
+    "legacy": "utrecht.button.background-color",
+    "rhc": "rhc.button-legacy.background-color"
+  },
+  {
+    "legacy": "utrecht.button.border-color",
+    "rhc": "rhc.button-legacy.border-color"
+  },
+  {
+    "legacy": "utrecht.button.border-radius",
+    "rhc": "rhc.button-legacy.border-radius"
+  },
+  {
+    "legacy": "utrecht.button.border-width",
+    "rhc": "rhc.button-legacy.border-width"
+  },
+  {
+    "legacy": "utrecht.button.color",
+    "rhc": "rhc.button-legacy.color"
+  },
+  {
+    "legacy": "utrecht.button.column-gap",
+    "rhc": "rhc.button-legacy.column-gap"
+  },
+  {
+    "legacy": "utrecht.button.disabled.background-color",
+    "rhc": "rhc.button-legacy.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.button.disabled.border-color",
+    "rhc": "rhc.button-legacy.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.button.disabled.color",
+    "rhc": "rhc.button-legacy.disabled.color"
+  },
+  {
+    "legacy": "utrecht.button.focus.background-color",
+    "rhc": "rhc.button-legacy.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.button.focus.border-color",
+    "rhc": "rhc.button-legacy.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.button.focus.color",
+    "rhc": "rhc.button-legacy.focus.color"
+  },
+  {
+    "legacy": "utrecht.button.font-family",
+    "rhc": "rhc.button-legacy.font-family"
+  },
+  {
+    "legacy": "utrecht.button.font-size",
+    "rhc": "rhc.button-legacy.font-size"
+  },
+  {
+    "legacy": "utrecht.button.font-weight",
+    "rhc": "rhc.button-legacy.font-weight"
+  },
+  {
+    "legacy": "utrecht.button.hover.background-color",
+    "rhc": "rhc.button-legacy.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.button.hover.border-color",
+    "rhc": "rhc.button-legacy.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.button.hover.color",
+    "rhc": "rhc.button-legacy.hover.color"
+  },
+  {
+    "legacy": "utrecht.button.icon.size",
+    "rhc": "rhc.button-legacy.icon.size"
+  },
+  {
+    "legacy": "utrecht.button.line-height",
+    "rhc": "rhc.button-legacy.line-height"
+  },
+  {
+    "legacy": "utrecht.button.min-block-size",
+    "rhc": "rhc.button-legacy.min-block-size"
+  },
+  {
+    "legacy": "utrecht.button.min-inline-size",
+    "rhc": "rhc.button-legacy.min-inline-size"
+  },
+  {
+    "legacy": "utrecht.button.padding-block-end",
+    "rhc": "rhc.button-legacy.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.button.padding-block-start",
+    "rhc": "rhc.button-legacy.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.button.padding-inline-end",
+    "rhc": "rhc.button-legacy.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.button.padding-inline-start",
+    "rhc": "rhc.button-legacy.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.button.pressed.background-color",
+    "rhc": "rhc.button-legacy.pressed.background-color"
+  },
+  {
+    "legacy": "utrecht.button.pressed.border-color",
+    "rhc": "rhc.button-legacy.pressed.border-color"
+  },
+  {
+    "legacy": "utrecht.button.pressed.color",
+    "rhc": "rhc.button-legacy.pressed.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.active.background-color",
+    "rhc": "rhc.button-legacy.primary-action.active.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.active.border-color",
+    "rhc": "rhc.button-legacy.primary-action.active.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.active.color",
+    "rhc": "rhc.button-legacy.primary-action.active.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.background-color",
+    "rhc": "rhc.button-legacy.primary-action.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.border-color",
+    "rhc": "rhc.button-legacy.primary-action.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.color",
+    "rhc": "rhc.button-legacy.primary-action.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.disabled.background-color",
+    "rhc": "rhc.button-legacy.primary-action.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.disabled.border-color",
+    "rhc": "rhc.button-legacy.primary-action.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.disabled.color",
+    "rhc": "rhc.button-legacy.primary-action.disabled.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.focus.background-color",
+    "rhc": "rhc.button-legacy.primary-action.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.focus.border-color",
+    "rhc": "rhc.button-legacy.primary-action.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.focus.color",
+    "rhc": "rhc.button-legacy.primary-action.focus.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.font-size",
+    "rhc": "rhc.button-legacy.primary-action.font-size"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.font-weight",
+    "rhc": "rhc.button-legacy.primary-action.font-weight"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.hover.background-color",
+    "rhc": "rhc.button-legacy.primary-action.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.hover.border-color",
+    "rhc": "rhc.button-legacy.primary-action.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.hover.color",
+    "rhc": "rhc.button-legacy.primary-action.hover.color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.line-height",
+    "rhc": "rhc.button-legacy.primary-action.line-height"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.pressed.background-color",
+    "rhc": "rhc.button-legacy.primary-action.pressed.background-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.pressed.border-color",
+    "rhc": "rhc.button-legacy.primary-action.pressed.border-color"
+  },
+  {
+    "legacy": "utrecht.button.primary-action.pressed.color",
+    "rhc": "rhc.button-legacy.primary-action.pressed.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.active.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.active.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.active.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.active.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.active.color",
+    "rhc": "rhc.button-legacy.secondary-action.active.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.color",
+    "rhc": "rhc.button-legacy.secondary-action.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.disabled.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.disabled.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.disabled.color",
+    "rhc": "rhc.button-legacy.secondary-action.disabled.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.focus.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.focus.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.focus.color",
+    "rhc": "rhc.button-legacy.secondary-action.focus.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.font-size",
+    "rhc": "rhc.button-legacy.secondary-action.font-size"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.font-weight",
+    "rhc": "rhc.button-legacy.secondary-action.font-weight"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.hover.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.hover.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.hover.color",
+    "rhc": "rhc.button-legacy.secondary-action.hover.color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.line-height",
+    "rhc": "rhc.button-legacy.secondary-action.line-height"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.pressed.background-color",
+    "rhc": "rhc.button-legacy.secondary-action.pressed.background-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.pressed.border-color",
+    "rhc": "rhc.button-legacy.secondary-action.pressed.border-color"
+  },
+  {
+    "legacy": "utrecht.button.secondary-action.pressed.color",
+    "rhc": "rhc.button-legacy.secondary-action.pressed.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.active.background-color",
+    "rhc": "rhc.button-legacy.subtle.active.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.active.border-color",
+    "rhc": "rhc.button-legacy.subtle.active.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.active.color",
+    "rhc": "rhc.button-legacy.subtle.active.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.background-color",
+    "rhc": "rhc.button-legacy.subtle.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.border-color",
+    "rhc": "rhc.button-legacy.subtle.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.color",
+    "rhc": "rhc.button-legacy.subtle.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.disabled.background-color",
+    "rhc": "rhc.button-legacy.subtle.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.disabled.border-color",
+    "rhc": "rhc.button-legacy.subtle.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.disabled.color",
+    "rhc": "rhc.button-legacy.subtle.disabled.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.focus.background-color",
+    "rhc": "rhc.button-legacy.subtle.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.focus.border-color",
+    "rhc": "rhc.button-legacy.subtle.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.focus.color",
+    "rhc": "rhc.button-legacy.subtle.focus.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.font-size",
+    "rhc": "rhc.button-legacy.subtle.font-size"
+  },
+  {
+    "legacy": "utrecht.button.subtle.font-weight",
+    "rhc": "rhc.button-legacy.subtle.font-weight"
+  },
+  {
+    "legacy": "utrecht.button.subtle.hover.background-color",
+    "rhc": "rhc.button-legacy.subtle.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.hover.border-color",
+    "rhc": "rhc.button-legacy.subtle.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.hover.color",
+    "rhc": "rhc.button-legacy.subtle.hover.color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.line-height",
+    "rhc": "rhc.button-legacy.subtle.line-height"
+  },
+  {
+    "legacy": "utrecht.button.subtle.pressed.background-color",
+    "rhc": "rhc.button-legacy.subtle.pressed.background-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.pressed.border-color",
+    "rhc": "rhc.button-legacy.subtle.pressed.border-color"
+  },
+  {
+    "legacy": "utrecht.button.subtle.pressed.color",
+    "rhc": "rhc.button-legacy.subtle.pressed.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.active.background-color",
+    "rhc": "rhc.checkbox.active.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.active.border-color",
+    "rhc": "rhc.checkbox.active.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.active.border-width",
+    "rhc": "rhc.checkbox.active.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.background-color",
+    "rhc": "rhc.checkbox.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.border-color",
+    "rhc": "rhc.checkbox.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.border-radius",
+    "rhc": "rhc.checkbox.border-radius"
+  },
+  {
+    "legacy": "utrecht.checkbox.border-width",
+    "rhc": "rhc.checkbox.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.active.background-color",
+    "rhc": "rhc.checkbox.checked.active.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.active.border-color",
+    "rhc": "rhc.checkbox.checked.active.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.active.border-width",
+    "rhc": "rhc.checkbox.checked.active.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.active.color",
+    "rhc": "rhc.checkbox.checked.active.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.background-color",
+    "rhc": "rhc.checkbox.checked.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.border-color",
+    "rhc": "rhc.checkbox.checked.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.border-width",
+    "rhc": "rhc.checkbox.checked.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.color",
+    "rhc": "rhc.checkbox.checked.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.disabled.background-color",
+    "rhc": "rhc.checkbox.checked.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.disabled.border-color",
+    "rhc": "rhc.checkbox.checked.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.disabled.color",
+    "rhc": "rhc.checkbox.checked.disabled.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.focus.background-color",
+    "rhc": "rhc.checkbox.checked.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.focus.border-color",
+    "rhc": "rhc.checkbox.checked.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.focus.border-width",
+    "rhc": "rhc.checkbox.checked.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.focus.color",
+    "rhc": "rhc.checkbox.checked.focus.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.hover.background-color",
+    "rhc": "rhc.checkbox.checked.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.hover.border-color",
+    "rhc": "rhc.checkbox.checked.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.hover.border-width",
+    "rhc": "rhc.checkbox.checked.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.checked.hover.color",
+    "rhc": "rhc.checkbox.checked.hover.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.disabled.background-color",
+    "rhc": "rhc.checkbox.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.disabled.border-color",
+    "rhc": "rhc.checkbox.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.focus.background-color",
+    "rhc": "rhc.checkbox.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.focus.border-color",
+    "rhc": "rhc.checkbox.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.focus.border-width",
+    "rhc": "rhc.checkbox.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.hover.background-color",
+    "rhc": "rhc.checkbox.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.hover.border-color",
+    "rhc": "rhc.checkbox.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.hover.border-width",
+    "rhc": "rhc.checkbox.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.icon.size",
+    "rhc": "rhc.checkbox.icon.size"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.active.background-color",
+    "rhc": "rhc.checkbox.indeterminate.active.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.active.border-color",
+    "rhc": "rhc.checkbox.indeterminate.active.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.active.border-width",
+    "rhc": "rhc.checkbox.indeterminate.active.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.active.color",
+    "rhc": "rhc.checkbox.indeterminate.active.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.background-color",
+    "rhc": "rhc.checkbox.indeterminate.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.border-color",
+    "rhc": "rhc.checkbox.indeterminate.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.border-width",
+    "rhc": "rhc.checkbox.indeterminate.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.color",
+    "rhc": "rhc.checkbox.indeterminate.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.disabled.background-color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.disabled.border-color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.disabled.color",
+    "rhc": "rhc.checkbox.indeterminate.disabled.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.focus.background-color",
+    "rhc": "rhc.checkbox.indeterminate.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.focus.border-color",
+    "rhc": "rhc.checkbox.indeterminate.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.focus.border-width",
+    "rhc": "rhc.checkbox.indeterminate.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.focus.color",
+    "rhc": "rhc.checkbox.indeterminate.focus.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.hover.background-color",
+    "rhc": "rhc.checkbox.indeterminate.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.hover.border-color",
+    "rhc": "rhc.checkbox.indeterminate.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.hover.border-width",
+    "rhc": "rhc.checkbox.indeterminate.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.indeterminate.hover.color",
+    "rhc": "rhc.checkbox.indeterminate.hover.color"
+  },
+  {
+    "legacy": "utrecht.checkbox.invalid.background-color",
+    "rhc": "rhc.checkbox.invalid.background-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.invalid.border-color",
+    "rhc": "rhc.checkbox.invalid.border-color"
+  },
+  {
+    "legacy": "utrecht.checkbox.invalid.border-width",
+    "rhc": "rhc.checkbox.invalid.border-width"
+  },
+  {
+    "legacy": "utrecht.checkbox.margin-inline-end",
+    "rhc": "rhc.checkbox.margin-inline-end"
+  },
+  {
+    "legacy": "utrecht.checkbox.size",
+    "rhc": "rhc.checkbox.size"
+  },
+  {
+    "legacy": "utrecht.column-layout.column-rule-color",
+    "rhc": "rhc.column-layout.column-rule-color"
+  },
+  {
+    "legacy": "utrecht.column-layout.column-rule-width",
+    "rhc": "rhc.column-layout.column-rule-width"
+  },
+  {
+    "legacy": "utrecht.column-layout.column-width",
+    "rhc": "rhc.column-layout.column-width"
+  },
+  {
+    "legacy": "utrecht.column-layout.gap",
+    "rhc": "rhc.column-layout.gap"
+  },
+  {
+    "legacy": "utrecht.data-badge.background-color",
+    "rhc": "rhc.data-badge-button.background-color"
+  },
+  {
+    "legacy": "utrecht.data-badge.border-radius",
+    "rhc": "rhc.data-badge-button.border-radius"
+  },
+  {
+    "legacy": "utrecht.data-badge.color",
+    "rhc": "rhc.data-badge-button.color"
+  },
+  {
+    "legacy": "utrecht.data-badge.padding-block",
+    "rhc": "rhc.data-badge-button.padding-block"
+  },
+  {
+    "legacy": "utrecht.data-badge.padding-inline",
+    "rhc": "rhc.data-badge-button.padding-inline"
+  },
+  {
+    "legacy": "utrecht.document.background-color",
+    "rhc": "rhc.document.background-color"
+  },
+  {
+    "legacy": "utrecht.document.color",
+    "rhc": "rhc.document.color"
+  },
+  {
+    "legacy": "utrecht.document.font-family",
+    "rhc": "rhc.document.font-family"
+  },
+  {
+    "legacy": "utrecht.document.font-size",
+    "rhc": "rhc.document.font-size"
+  },
+  {
+    "legacy": "utrecht.document.font-weight",
+    "rhc": "rhc.document.font-weight"
+  },
+  {
+    "legacy": "utrecht.document.line-height",
+    "rhc": "rhc.document.line-height"
+  },
+  {
+    "legacy": "utrecht.drawer.background-color",
+    "rhc": "rhc.drawer.background-color"
+  },
+  {
+    "legacy": "utrecht.drawer.border-color",
+    "rhc": "rhc.drawer.border-color"
+  },
+  {
+    "legacy": "utrecht.drawer.border-width",
+    "rhc": "rhc.drawer.border-width"
+  },
+  {
+    "legacy": "utrecht.drawer.color",
+    "rhc": "rhc.drawer.color"
+  },
+  {
+    "legacy": "utrecht.drawer.max-block-size",
+    "rhc": "rhc.drawer.max-block-size"
+  },
+  {
+    "legacy": "utrecht.drawer.max-inline-size",
+    "rhc": "rhc.drawer.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.drawer.padding-block-end",
+    "rhc": "rhc.drawer.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.drawer.padding-block-start",
+    "rhc": "rhc.drawer.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.drawer.padding-inline-end",
+    "rhc": "rhc.drawer.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.drawer.padding-inline-start",
+    "rhc": "rhc.drawer.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.drawer.z-index",
+    "rhc": "rhc.drawer.z-index"
+  },
+  {
+    "legacy": "utrecht.figure.caption.color",
+    "rhc": "rhc.figure.caption.color"
+  },
+  {
+    "legacy": "utrecht.figure.caption.font-size",
+    "rhc": "rhc.figure.caption.font-size"
+  },
+  {
+    "legacy": "utrecht.figure.caption.line-height",
+    "rhc": "rhc.figure.caption.line-height"
+  },
+  {
+    "legacy": "utrecht.focus.inverse.outline-color",
+    "rhc": "rhc.focus.inverse.outline-color"
+  },
+  {
+    "legacy": "utrecht.focus.outline-color",
+    "rhc": "rhc.focus.outline-color"
+  },
+  {
+    "legacy": "utrecht.focus.outline-offset",
+    "rhc": "rhc.focus.outline-offset"
+  },
+  {
+    "legacy": "utrecht.focus.outline-style",
+    "rhc": "rhc.focus.outline-style"
+  },
+  {
+    "legacy": "utrecht.focus.outline-width",
+    "rhc": "rhc.focus.outline-width"
+  },
+  {
+    "legacy": "utrecht.form-field-description.color",
+    "rhc": "rhc.form-field-description.color"
+  },
+  {
+    "legacy": "utrecht.form-field-description.font-family",
+    "rhc": "rhc.form-field-description.font-family"
+  },
+  {
+    "legacy": "utrecht.form-field-description.font-size",
+    "rhc": "rhc.form-field-description.font-size"
+  },
+  {
+    "legacy": "utrecht.form-field-description.line-height",
+    "rhc": "rhc.form-field-description.line-height"
+  },
+  {
+    "legacy": "utrecht.form-field-description.margin-block-end",
+    "rhc": "rhc.form-field-description.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.form-field-description.margin-block-start",
+    "rhc": "rhc.form-field-description.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.background-color",
+    "rhc": "rhc.form-field-error-message.background-color"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.color",
+    "rhc": "rhc.form-field-error-message.color"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.font-family",
+    "rhc": "rhc.form-field-error-message.font-family"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.font-size",
+    "rhc": "rhc.form-field-error-message.font-size"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.font-weight",
+    "rhc": "rhc.form-field-error-message.font-weight"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.line-height",
+    "rhc": "rhc.form-field-error-message.line-height"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.margin-block-end",
+    "rhc": "rhc.form-field-error-message.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.margin-block-start",
+    "rhc": "rhc.form-field-error-message.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.padding-block-end",
+    "rhc": "rhc.form-field-error-message.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.padding-block-start",
+    "rhc": "rhc.form-field-error-message.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.padding-inline-end",
+    "rhc": "rhc.form-field-error-message.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.form-field-error-message.padding-inline-start",
+    "rhc": "rhc.form-field-error-message.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.form-field-label.margin-block-end",
+    "rhc": "rhc.form-field-label.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.form-field.font-size",
+    "rhc": "rhc.form-field.font-size"
+  },
+  {
+    "legacy": "utrecht.form-field.invalid.border-inline-start-color",
+    "rhc": "rhc.form-field.invalid.border-inline-start-color"
+  },
+  {
+    "legacy": "utrecht.form-field.invalid.border-inline-start-width",
+    "rhc": "rhc.form-field.invalid.border-inline-start-width"
+  },
+  {
+    "legacy": "utrecht.form-field.invalid.padding-inline-start",
+    "rhc": "rhc.form-field.invalid.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.form-field.margin-block-end",
+    "rhc": "rhc.form-field.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.form-field.margin-block-start",
+    "rhc": "rhc.form-field.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.invalid.border-inline-start-width",
+    "rhc": "rhc.fieldset.invalid.border-inline-start-width"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.invalid.border-inline-start.color",
+    "rhc": "rhc.fieldset.invalid.border-inline-start.color"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.invalid.padding-inline-start",
+    "rhc": "rhc.fieldset.invalid.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.color",
+    "rhc": "rhc.fieldset.legend.color"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.disabled.color",
+    "rhc": "rhc.fieldset.legend.disabled.color"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.font-family",
+    "rhc": "rhc.fieldset.legend.font-family"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.font-size",
+    "rhc": "rhc.fieldset.legend.font-size"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.font-weight",
+    "rhc": "rhc.fieldset.legend.font-weight"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.legend.line-height",
+    "rhc": "rhc.fieldset.legend.line-height"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.section.background-color",
+    "rhc": "rhc.fieldset.section.background-color"
+  },
+  {
+    "legacy": "utrecht.form-fieldset.section.color",
+    "rhc": "rhc.fieldset.section.color"
+  },
+  {
+    "legacy": "utrecht.form-label.checkbox.color",
+    "rhc": "rhc.form-label.checkbox.color"
+  },
+  {
+    "legacy": "utrecht.form-label.checkbox.font-weight",
+    "rhc": "rhc.form-label.checkbox.font-weight"
+  },
+  {
+    "legacy": "utrecht.form-label.checked.font-weight",
+    "rhc": "rhc.form-label.checked.font-weight"
+  },
+  {
+    "legacy": "utrecht.form-label.color",
+    "rhc": "rhc.form-label.color"
+  },
+  {
+    "legacy": "utrecht.form-label.disabled.color",
+    "rhc": "rhc.form-label.disabled.color"
+  },
+  {
+    "legacy": "utrecht.form-label.font-size",
+    "rhc": "rhc.form-label.font-size"
+  },
+  {
+    "legacy": "utrecht.form-label.font-weight",
+    "rhc": "rhc.form-label.font-weight"
+  },
+  {
+    "legacy": "utrecht.form-label.radio.color",
+    "rhc": "rhc.form-label.radio.color"
+  },
+  {
+    "legacy": "utrecht.form-label.radio.font-weight",
+    "rhc": "rhc.form-label.radio.font-weight"
+  },
+  {
+    "legacy": "utrecht.icon.baseline.inset-block-start",
+    "rhc": "rhc.icon.baseline.inset-block-start"
+  },
+  {
+    "legacy": "utrecht.icon.color",
+    "rhc": "rhc.icon.color"
+  },
+  {
+    "legacy": "utrecht.icon.inset-block-start",
+    "rhc": "rhc.icon.inset-block-start.default"
+  },
+  {
+    "legacy": "utrecht.icon.size",
+    "rhc": "rhc.icon.size"
+  },
+  {
+    "legacy": "utrecht.link-list.icon.inset-block-start",
+    "rhc": "rhc.link-list.icon.inset-block-start"
+  },
+  {
+    "legacy": "utrecht.link-list.icon.size",
+    "rhc": "rhc.link-list.icon.size"
+  },
+  {
+    "legacy": "utrecht.link-list.item.font-size",
+    "rhc": "rhc.link-list.item.font-size"
+  },
+  {
+    "legacy": "utrecht.link-list.link.column-gap",
+    "rhc": "rhc.link-list.link.column-gap"
+  },
+  {
+    "legacy": "utrecht.link-list.link.font-weight",
+    "rhc": "rhc.link-list.link.font-weight"
+  },
+  {
+    "legacy": "utrecht.link-list.link.text-decoration",
+    "rhc": "rhc.link-list.link.text-decoration"
+  },
+  {
+    "legacy": "utrecht.link-list.margin-block-end",
+    "rhc": "rhc.link-list.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.link-list.margin-block-start",
+    "rhc": "rhc.link-list.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.link-list.row-gap",
+    "rhc": "rhc.link-list.row-gap"
+  },
+  {
+    "legacy": "utrecht.link.active.color",
+    "rhc": "rhc.link.active.color"
+  },
+  {
+    "legacy": "utrecht.link.color",
+    "rhc": "rhc.link.color"
+  },
+  {
+    "legacy": "utrecht.link.column-gap",
+    "rhc": "rhc.link.column-gap"
+  },
+  {
+    "legacy": "utrecht.link.focus-visible.text-decoration",
+    "rhc": "rhc.link.focus-visible.text-decoration"
+  },
+  {
+    "legacy": "utrecht.link.focus-visible.text-decoration-thickness",
+    "rhc": "rhc.link.focus-visible.text-decoration-thickness"
+  },
+  {
+    "legacy": "utrecht.link.focus.background-color",
+    "rhc": "rhc.link.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.link.focus.color",
+    "rhc": "rhc.link.focus.color"
+  },
+  {
+    "legacy": "utrecht.link.hover.color",
+    "rhc": "rhc.link.hover.color"
+  },
+  {
+    "legacy": "utrecht.link.hover.text-decoration",
+    "rhc": "rhc.link.hover.text-decoration"
+  },
+  {
+    "legacy": "utrecht.link.hover.text-decoration-thickness",
+    "rhc": "rhc.link.hover.text-decoration-thickness"
+  },
+  {
+    "legacy": "utrecht.link.icon.size",
+    "rhc": "rhc.link.icon.size"
+  },
+  {
+    "legacy": "utrecht.link.text-decoration",
+    "rhc": "rhc.link.text-decoration"
+  },
+  {
+    "legacy": "utrecht.link.text-decoration-color",
+    "rhc": "rhc.link.text-decoration-color"
+  },
+  {
+    "legacy": "utrecht.link.text-decoration-thickness",
+    "rhc": "rhc.link.text-decoration-thickness"
+  },
+  {
+    "legacy": "utrecht.link.text-underline-offset",
+    "rhc": "rhc.link.text-underline-offset"
+  },
+  {
+    "legacy": "utrecht.link.visited.color",
+    "rhc": "rhc.link.visited.color"
+  },
+  {
+    "legacy": "utrecht.listbox.background-color",
+    "rhc": "rhc.listbox.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.border-color",
+    "rhc": "rhc.listbox.border-color"
+  },
+  {
+    "legacy": "utrecht.listbox.border-radius",
+    "rhc": "rhc.listbox.border-radius"
+  },
+  {
+    "legacy": "utrecht.listbox.border-width",
+    "rhc": "rhc.listbox.border-width"
+  },
+  {
+    "legacy": "utrecht.listbox.color",
+    "rhc": "rhc.listbox.color"
+  },
+  {
+    "legacy": "utrecht.listbox.font-weight",
+    "rhc": "rhc.listbox.font-weight"
+  },
+  {
+    "legacy": "utrecht.listbox.group-label.color",
+    "rhc": "rhc.listbox.group-label.color"
+  },
+  {
+    "legacy": "utrecht.listbox.group-label.font-size",
+    "rhc": "rhc.listbox.group-label.font-size"
+  },
+  {
+    "legacy": "utrecht.listbox.group-label.font-weight",
+    "rhc": "rhc.listbox.group-label.font-weight"
+  },
+  {
+    "legacy": "utrecht.listbox.group-label.line-height",
+    "rhc": "rhc.listbox.group-label.line-height"
+  },
+  {
+    "legacy": "utrecht.listbox.group-label.margin-inline-start",
+    "rhc": "rhc.listbox.group-label.margin-inline-start"
+  },
+  {
+    "legacy": "utrecht.listbox.group.margin-block-end",
+    "rhc": "rhc.listbox.group.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.listbox.icon.size",
+    "rhc": "rhc.listbox.icon.size"
+  },
+  {
+    "legacy": "utrecht.listbox.inline-size",
+    "rhc": "rhc.listbox.inline-size"
+  },
+  {
+    "legacy": "utrecht.listbox.max-block-size",
+    "rhc": "rhc.listbox.max-block-size"
+  },
+  {
+    "legacy": "utrecht.listbox.option.active.background-color",
+    "rhc": "rhc.listbox.option.active.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.active.color",
+    "rhc": "rhc.listbox.option.active.color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.background-color",
+    "rhc": "rhc.listbox.option.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.color",
+    "rhc": "rhc.listbox.option.color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.disabled.background-color",
+    "rhc": "rhc.listbox.option.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.disabled.color",
+    "rhc": "rhc.listbox.option.disabled.color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.hover.background-color",
+    "rhc": "rhc.listbox.option.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.hover.color",
+    "rhc": "rhc.listbox.option.hover.color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.min-block-size",
+    "rhc": "rhc.listbox.option.min-block-size"
+  },
+  {
+    "legacy": "utrecht.listbox.option.padding-block-end",
+    "rhc": "rhc.listbox.option.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.listbox.option.padding-block-start",
+    "rhc": "rhc.listbox.option.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.listbox.option.padding-inline-end",
+    "rhc": "rhc.listbox.option.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.listbox.option.padding-inline-start",
+    "rhc": "rhc.listbox.option.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.listbox.option.selected.background-color",
+    "rhc": "rhc.listbox.option.selected.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.selected.color",
+    "rhc": "rhc.listbox.option.selected.color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.selected.hover.background-color",
+    "rhc": "rhc.listbox.option.selected.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.listbox.option.selected.hover.color",
+    "rhc": "rhc.listbox.option.selected.hover.color"
+  },
+  {
+    "legacy": "utrecht.listbox.padding-block-end",
+    "rhc": "rhc.listbox.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.listbox.padding-block-start",
+    "rhc": "rhc.listbox.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.listbox.padding-inline-end",
+    "rhc": "rhc.listbox.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.listbox.padding-inline-start",
+    "rhc": "rhc.listbox.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.number-badge.background-color",
+    "rhc": "rhc.number-badge.background-color"
+  },
+  {
+    "legacy": "utrecht.number-badge.border-color",
+    "rhc": "rhc.number-badge.border-color"
+  },
+  {
+    "legacy": "utrecht.number-badge.border-radius",
+    "rhc": "rhc.number-badge.border-radius"
+  },
+  {
+    "legacy": "utrecht.number-badge.border-width",
+    "rhc": "rhc.number-badge.border-width"
+  },
+  {
+    "legacy": "utrecht.number-badge.color",
+    "rhc": "rhc.number-badge.color"
+  },
+  {
+    "legacy": "utrecht.number-badge.font-family",
+    "rhc": "rhc.number-badge.font-family"
+  },
+  {
+    "legacy": "utrecht.number-badge.font-size",
+    "rhc": "rhc.number-badge.font-size"
+  },
+  {
+    "legacy": "utrecht.number-badge.font-weight",
+    "rhc": "rhc.number-badge.font-weight"
+  },
+  {
+    "legacy": "utrecht.number-badge.min-block-size",
+    "rhc": "rhc.number-badge.min-block-size"
+  },
+  {
+    "legacy": "utrecht.number-badge.min-inline-size",
+    "rhc": "rhc.number-badge.min-inline-size"
+  },
+  {
+    "legacy": "utrecht.number-badge.padding-block",
+    "rhc": "rhc.number-badge.padding-block"
+  },
+  {
+    "legacy": "utrecht.number-badge.padding-inline",
+    "rhc": "rhc.number-badge.padding-inline"
+  },
+  {
+    "legacy": "utrecht.ordered-list.font-size",
+    "rhc": "rhc.ordered-list.font-size"
+  },
+  {
+    "legacy": "utrecht.ordered-list.item.margin-block-end",
+    "rhc": "rhc.ordered-list.item.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.ordered-list.item.margin-block-start",
+    "rhc": "rhc.ordered-list.item.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.ordered-list.item.padding-inline-start",
+    "rhc": "rhc.ordered-list.item.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.ordered-list.line-height",
+    "rhc": "rhc.ordered-list.line-height"
+  },
+  {
+    "legacy": "utrecht.ordered-list.margin-block-end",
+    "rhc": "rhc.ordered-list.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.ordered-list.margin-block-start",
+    "rhc": "rhc.ordered-list.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.ordered-list.padding-inline-start",
+    "rhc": "rhc.ordered-list.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.page-body.content.background-color",
+    "rhc": "rhc.page-body.content.background-color"
+  },
+  {
+    "legacy": "utrecht.page-body.content.color",
+    "rhc": "rhc.page-body.content.color"
+  },
+  {
+    "legacy": "utrecht.page-body.content.max-inline-size",
+    "rhc": "rhc.page-body.content.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.page-body.content.padding-block-end",
+    "rhc": "rhc.page-body.content.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.page-body.content.padding-block-start",
+    "rhc": "rhc.page-body.content.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.page-body.content.padding-inline-end",
+    "rhc": "rhc.page-body.content.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.page-body.content.padding-inline-start",
+    "rhc": "rhc.page-body.content.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.page-body.font-family",
+    "rhc": "rhc.page-body.font-family"
+  },
+  {
+    "legacy": "utrecht.page-body.font-size",
+    "rhc": "rhc.page-body.font-size"
+  },
+  {
+    "legacy": "utrecht.page-body.font-weight",
+    "rhc": "rhc.page-body.font-weight"
+  },
+  {
+    "legacy": "utrecht.page-body.line-height",
+    "rhc": "rhc.page-body.line-height"
+  },
+  {
+    "legacy": "utrecht.pointer-target.min-size",
+    "rhc": "rhc.pointer-target.min-size"
+  },
+  {
+    "legacy": "utrecht.pre-heading.color",
+    "rhc": "rhc.pre-heading.color"
+  },
+  {
+    "legacy": "utrecht.pre-heading.font-family",
+    "rhc": "rhc.pre-heading.font-family"
+  },
+  {
+    "legacy": "utrecht.pre-heading.font-size",
+    "rhc": "rhc.pre-heading.font-size"
+  },
+  {
+    "legacy": "utrecht.pre-heading.font-weight",
+    "rhc": "rhc.pre-heading.font-weight"
+  },
+  {
+    "legacy": "utrecht.pre-heading.line-height",
+    "rhc": "rhc.pre-heading.line-height"
+  },
+  {
+    "legacy": "utrecht.radio-button.active.background-color",
+    "rhc": "rhc.radio.active.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.active.border-color",
+    "rhc": "rhc.radio.active.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.active.border-width",
+    "rhc": "rhc.radio.active.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.active.color",
+    "rhc": "rhc.radio.active.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.background-color",
+    "rhc": "rhc.radio.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.border-color",
+    "rhc": "rhc.radio.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.border-width",
+    "rhc": "rhc.radio.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.active.background-color",
+    "rhc": "rhc.radio.checked.active.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.active.border-color",
+    "rhc": "rhc.radio.checked.active.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.active.border-width",
+    "rhc": "rhc.radio.checked.active.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.active.color",
+    "rhc": "rhc.radio.checked.active.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.background-color",
+    "rhc": "rhc.radio.checked.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.border-color",
+    "rhc": "rhc.radio.checked.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.border-width",
+    "rhc": "rhc.radio.checked.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.color",
+    "rhc": "rhc.radio.checked.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.focus.background-color",
+    "rhc": "rhc.radio.checked.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.focus.border-color",
+    "rhc": "rhc.radio.checked.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.focus.border-width",
+    "rhc": "rhc.radio.checked.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.focus.color",
+    "rhc": "rhc.radio.checked.focus.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.hover.background-color",
+    "rhc": "rhc.radio.checked.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.hover.border-color",
+    "rhc": "rhc.radio.checked.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.hover.border-width",
+    "rhc": "rhc.radio.checked.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.checked.hover.color",
+    "rhc": "rhc.radio.checked.hover.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.color",
+    "rhc": "rhc.radio.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.disabled.background-color",
+    "rhc": "rhc.radio.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.disabled.border-color",
+    "rhc": "rhc.radio.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.disabled.color",
+    "rhc": "rhc.radio.disabled.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.focus.background-color",
+    "rhc": "rhc.radio.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.focus.border-color",
+    "rhc": "rhc.radio.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.focus.border-width",
+    "rhc": "rhc.radio.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.focus.color",
+    "rhc": "rhc.radio.focus.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.hover.background-color",
+    "rhc": "rhc.radio.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.hover.border-color",
+    "rhc": "rhc.radio.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.hover.border-width",
+    "rhc": "rhc.radio.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.hover.color",
+    "rhc": "rhc.radio.hover.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.icon.size",
+    "rhc": "rhc.radio.icon.size"
+  },
+  {
+    "legacy": "utrecht.radio-button.invalid.background-color",
+    "rhc": "rhc.radio.invalid.background-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.invalid.border-color",
+    "rhc": "rhc.radio.invalid.border-color"
+  },
+  {
+    "legacy": "utrecht.radio-button.invalid.border-width",
+    "rhc": "rhc.radio.invalid.border-width"
+  },
+  {
+    "legacy": "utrecht.radio-button.invalid.color",
+    "rhc": "rhc.radio.invalid.color"
+  },
+  {
+    "legacy": "utrecht.radio-button.margin-inline-end",
+    "rhc": "rhc.radio.margin-inline-end"
+  },
+  {
+    "legacy": "utrecht.radio-button.size",
+    "rhc": "rhc.radio.size"
+  },
+  {
+    "legacy": "utrecht.rich-text.acquaintance.margin-block-end",
+    "rhc": "rhc.rich-text.acquaintance.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.rich-text.best-friend.margin-block-end",
+    "rhc": "rhc.rich-text.best-friend.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.rich-text.confidant.margin-block-end",
+    "rhc": "rhc.rich-text.confidant.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.rich-text.friend.margin-block-end",
+    "rhc": "rhc.rich-text.friend.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.rich-text.stranger.margin-block-end",
+    "rhc": "rhc.rich-text.stranger.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.root.background-color",
+    "rhc": "rhc.root.background-color"
+  },
+  {
+    "legacy": "utrecht.root.color",
+    "rhc": "rhc.root.color"
+  },
+  {
+    "legacy": "utrecht.root.font-family",
+    "rhc": "rhc.root.font-family"
+  },
+  {
+    "legacy": "utrecht.root.font-size",
+    "rhc": "rhc.root.font-size"
+  },
+  {
+    "legacy": "utrecht.root.font-weight",
+    "rhc": "rhc.root.font-weight"
+  },
+  {
+    "legacy": "utrecht.root.line-height",
+    "rhc": "rhc.root.line-height"
+  },
+  {
+    "legacy": "utrecht.select.background-color",
+    "rhc": "rhc.select.background-color"
+  },
+  {
+    "legacy": "utrecht.select.border-block-end-width",
+    "rhc": "rhc.select.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.select.border-color",
+    "rhc": "rhc.select.border-color"
+  },
+  {
+    "legacy": "utrecht.select.border-radius",
+    "rhc": "rhc.select.border-radius"
+  },
+  {
+    "legacy": "utrecht.select.border-width",
+    "rhc": "rhc.select.border-width"
+  },
+  {
+    "legacy": "utrecht.select.color",
+    "rhc": "rhc.select.color"
+  },
+  {
+    "legacy": "utrecht.select.disabled.background-color",
+    "rhc": "rhc.select.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.select.disabled.border-color",
+    "rhc": "rhc.select.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.select.disabled.color",
+    "rhc": "rhc.select.disabled.color"
+  },
+  {
+    "legacy": "utrecht.select.focus.background-color",
+    "rhc": "rhc.select.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.select.focus.border-color",
+    "rhc": "rhc.select.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.select.focus.border-width",
+    "rhc": "rhc.select.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.select.focus.color",
+    "rhc": "rhc.select.focus.color"
+  },
+  {
+    "legacy": "utrecht.select.font-family",
+    "rhc": "rhc.select.font-family"
+  },
+  {
+    "legacy": "utrecht.select.font-size",
+    "rhc": "rhc.select.font-size"
+  },
+  {
+    "legacy": "utrecht.select.font-weight",
+    "rhc": "rhc.select.font-weight"
+  },
+  {
+    "legacy": "utrecht.select.hover.background-color",
+    "rhc": "rhc.select.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.select.hover.border-color",
+    "rhc": "rhc.select.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.select.hover.color",
+    "rhc": "rhc.select.hover.color"
+  },
+  {
+    "legacy": "utrecht.select.icon.size",
+    "rhc": "rhc.select.icon.size"
+  },
+  {
+    "legacy": "utrecht.select.image-background-position",
+    "rhc": "rhc.select.image-background-position"
+  },
+  {
+    "legacy": "utrecht.select.invalid.background-color",
+    "rhc": "rhc.select.invalid.background-color"
+  },
+  {
+    "legacy": "utrecht.select.invalid.border-block-end-width",
+    "rhc": "rhc.select.invalid.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.select.invalid.border-color",
+    "rhc": "rhc.select.invalid.border-color"
+  },
+  {
+    "legacy": "utrecht.select.invalid.border-width",
+    "rhc": "rhc.select.invalid.border-width"
+  },
+  {
+    "legacy": "utrecht.select.line-height",
+    "rhc": "rhc.select.line-height"
+  },
+  {
+    "legacy": "utrecht.select.max-inline-size",
+    "rhc": "rhc.select.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.select.min-block-size",
+    "rhc": "rhc.select.min-block-size"
+  },
+  {
+    "legacy": "utrecht.select.padding-block-end",
+    "rhc": "rhc.select.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.select.padding-block-start",
+    "rhc": "rhc.select.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.select.padding-inline-end",
+    "rhc": "rhc.select.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.select.padding-inline-start",
+    "rhc": "rhc.select.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.separator.block-size",
+    "rhc": "rhc.separator.block-size"
+  },
+  {
+    "legacy": "utrecht.separator.color",
+    "rhc": "rhc.separator.color"
+  },
+  {
+    "legacy": "utrecht.separator.margin-block-end",
+    "rhc": "rhc.separator.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.separator.margin-block-start",
+    "rhc": "rhc.separator.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.status-badge.background-color",
+    "rhc": "rhc.status-badge.background-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.border-color",
+    "rhc": "rhc.status-badge.border-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.border-radius",
+    "rhc": "rhc.status-badge.border-radius"
+  },
+  {
+    "legacy": "utrecht.status-badge.border-width",
+    "rhc": "rhc.status-badge.border-width"
+  },
+  {
+    "legacy": "utrecht.status-badge.color",
+    "rhc": "rhc.status-badge.color"
+  },
+  {
+    "legacy": "utrecht.status-badge.font-family",
+    "rhc": "rhc.status-badge.font-family"
+  },
+  {
+    "legacy": "utrecht.status-badge.font-size",
+    "rhc": "rhc.status-badge.font-size"
+  },
+  {
+    "legacy": "utrecht.status-badge.font-weight",
+    "rhc": "rhc.status-badge.font-weight"
+  },
+  {
+    "legacy": "utrecht.status-badge.informative.background-color",
+    "rhc": "rhc.status-badge.informative.background-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.informative.border-color",
+    "rhc": "rhc.status-badge.informative.border-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.informative.color",
+    "rhc": "rhc.status-badge.informative.color"
+  },
+  {
+    "legacy": "utrecht.status-badge.line-height",
+    "rhc": "rhc.status-badge.line-height"
+  },
+  {
+    "legacy": "utrecht.status-badge.negative.background-color",
+    "rhc": "rhc.status-badge.negative.background-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.negative.border-color",
+    "rhc": "rhc.status-badge.negative.border-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.negative.color",
+    "rhc": "rhc.status-badge.negative.color"
+  },
+  {
+    "legacy": "utrecht.status-badge.padding-block",
+    "rhc": "rhc.status-badge.padding-block"
+  },
+  {
+    "legacy": "utrecht.status-badge.padding-inline",
+    "rhc": "rhc.status-badge.padding-inline"
+  },
+  {
+    "legacy": "utrecht.status-badge.positive.background-color",
+    "rhc": "rhc.status-badge.positive.background-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.positive.border-color",
+    "rhc": "rhc.status-badge.positive.border-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.positive.color",
+    "rhc": "rhc.status-badge.positive.color"
+  },
+  {
+    "legacy": "utrecht.status-badge.warning.background-color",
+    "rhc": "rhc.status-badge.warning.background-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.warning.border-color",
+    "rhc": "rhc.status-badge.warning.border-color"
+  },
+  {
+    "legacy": "utrecht.status-badge.warning.color",
+    "rhc": "rhc.status-badge.warning.color"
+  },
+  {
+    "legacy": "utrecht.table.caption.color",
+    "rhc": "rhc.table.caption.color"
+  },
+  {
+    "legacy": "utrecht.table.caption.font-family",
+    "rhc": "rhc.table.caption.font-family"
+  },
+  {
+    "legacy": "utrecht.table.caption.font-size",
+    "rhc": "rhc.table.caption.font-size"
+  },
+  {
+    "legacy": "utrecht.table.caption.font-weight",
+    "rhc": "rhc.table.caption.font-weight"
+  },
+  {
+    "legacy": "utrecht.table.caption.line-height",
+    "rhc": "rhc.table.caption.line-height"
+  },
+  {
+    "legacy": "utrecht.table.caption.margin-block-end",
+    "rhc": "rhc.table.caption.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.table.cell.line-height",
+    "rhc": "rhc.table.cell.line-height"
+  },
+  {
+    "legacy": "utrecht.table.cell.padding-block-end",
+    "rhc": "rhc.table.cell.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.table.cell.padding-block-start",
+    "rhc": "rhc.table.cell.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.table.cell.padding-inline-end",
+    "rhc": "rhc.table.cell.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.table.cell.padding-inline-start",
+    "rhc": "rhc.table.cell.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-end-shadow.blur",
+    "rhc": "rhc.table.container.box-inline-end-shadow.blur"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-end-shadow.color",
+    "rhc": "rhc.table.container.box-inline-end-shadow.color"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-end-shadow.spread",
+    "rhc": "rhc.table.container.box-inline-end-shadow.spread"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-end-shadow.x",
+    "rhc": "rhc.table.container.box-inline-end-shadow.x"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-end-shadow.y",
+    "rhc": "rhc.table.container.box-inline-end-shadow.y"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-start-shadow.blur",
+    "rhc": "rhc.table.container.box-inline-start-shadow.blur"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-start-shadow.color",
+    "rhc": "rhc.table.container.box-inline-start-shadow.color"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-start-shadow.spread",
+    "rhc": "rhc.table.container.box-inline-start-shadow.spread"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-start-shadow.x",
+    "rhc": "rhc.table.container.box-inline-start-shadow.x"
+  },
+  {
+    "legacy": "utrecht.table.container.box-inline-start-shadow.y",
+    "rhc": "rhc.table.container.box-inline-start-shadow.y"
+  },
+  {
+    "legacy": "utrecht.table.data-cell.color",
+    "rhc": "rhc.table.data-cell.color"
+  },
+  {
+    "legacy": "utrecht.table.data-cell.font-family",
+    "rhc": "rhc.table.data-cell.font-family"
+  },
+  {
+    "legacy": "utrecht.table.data-cell.font-size",
+    "rhc": "rhc.table.data-cell.font-size"
+  },
+  {
+    "legacy": "utrecht.table.data-cell.font-weight",
+    "rhc": "rhc.table.data-cell.font-weight"
+  },
+  {
+    "legacy": "utrecht.table.data-cell.line-height",
+    "rhc": "rhc.table.data-cell.line-height"
+  },
+  {
+    "legacy": "utrecht.table.font-size",
+    "rhc": "rhc.table.font-size"
+  },
+  {
+    "legacy": "utrecht.table.footer-cell.color",
+    "rhc": "rhc.table.footer-cell.color"
+  },
+  {
+    "legacy": "utrecht.table.footer-cell.font-family",
+    "rhc": "rhc.table.footer-cell.font-family"
+  },
+  {
+    "legacy": "utrecht.table.footer-cell.font-size",
+    "rhc": "rhc.table.footer-cell.font-size"
+  },
+  {
+    "legacy": "utrecht.table.footer-cell.font-weight",
+    "rhc": "rhc.table.footer-cell.font-weight"
+  },
+  {
+    "legacy": "utrecht.table.footer-cell.line-height",
+    "rhc": "rhc.table.footer-cell.line-height"
+  },
+  {
+    "legacy": "utrecht.table.footer.background-color",
+    "rhc": "rhc.table.footer.background-color"
+  },
+  {
+    "legacy": "utrecht.table.footer.border-block-end-color",
+    "rhc": "rhc.table.footer.border-block-end-color"
+  },
+  {
+    "legacy": "utrecht.table.footer.border-block-end-width",
+    "rhc": "rhc.table.footer.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.table.header-cell.color",
+    "rhc": "rhc.table.header-cell.color"
+  },
+  {
+    "legacy": "utrecht.table.header-cell.font-family",
+    "rhc": "rhc.table.header-cell.font-family"
+  },
+  {
+    "legacy": "utrecht.table.header-cell.font-size",
+    "rhc": "rhc.table.header-cell.font-size"
+  },
+  {
+    "legacy": "utrecht.table.header-cell.font-weight",
+    "rhc": "rhc.table.header-cell.font-weight"
+  },
+  {
+    "legacy": "utrecht.table.header-cell.line-height",
+    "rhc": "rhc.table.header-cell.line-height"
+  },
+  {
+    "legacy": "utrecht.table.header.background-color",
+    "rhc": "rhc.table.header.background-color"
+  },
+  {
+    "legacy": "utrecht.table.header.border-block-end-color",
+    "rhc": "rhc.table.header.border-block-end-color"
+  },
+  {
+    "legacy": "utrecht.table.header.border-block-end-width",
+    "rhc": "rhc.table.header.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.table.row.background-color",
+    "rhc": "rhc.table.row.background-color"
+  },
+  {
+    "legacy": "utrecht.table.row.border-block-end-color",
+    "rhc": "rhc.table.row.border-block-end-color"
+  },
+  {
+    "legacy": "utrecht.table.row.border-block-end-width",
+    "rhc": "rhc.table.row.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.textarea.background-color",
+    "rhc": "rhc.textarea.background-color"
+  },
+  {
+    "legacy": "utrecht.textarea.border-block-end-width",
+    "rhc": "rhc.textarea.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.textarea.border-color",
+    "rhc": "rhc.textarea.border-color"
+  },
+  {
+    "legacy": "utrecht.textarea.border-radius",
+    "rhc": "rhc.textarea.border-radius"
+  },
+  {
+    "legacy": "utrecht.textarea.border-width",
+    "rhc": "rhc.textarea.border-width"
+  },
+  {
+    "legacy": "utrecht.textarea.color",
+    "rhc": "rhc.textarea.color"
+  },
+  {
+    "legacy": "utrecht.textarea.disabled.background-color",
+    "rhc": "rhc.textarea.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.textarea.disabled.border-color",
+    "rhc": "rhc.textarea.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.textarea.disabled.color",
+    "rhc": "rhc.textarea.disabled.color"
+  },
+  {
+    "legacy": "utrecht.textarea.focus.background-color",
+    "rhc": "rhc.textarea.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.textarea.focus.border-color",
+    "rhc": "rhc.textarea.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.textarea.focus.color",
+    "rhc": "rhc.textarea.focus.color"
+  },
+  {
+    "legacy": "utrecht.textarea.font-family",
+    "rhc": "rhc.textarea.font-family"
+  },
+  {
+    "legacy": "utrecht.textarea.font-size",
+    "rhc": "rhc.textarea.font-size"
+  },
+  {
+    "legacy": "utrecht.textarea.font-weight",
+    "rhc": "rhc.textarea.font-weight"
+  },
+  {
+    "legacy": "utrecht.textarea.invalid.background-color",
+    "rhc": "rhc.textarea.invalid.background-color"
+  },
+  {
+    "legacy": "utrecht.textarea.invalid.border-block-end-width",
+    "rhc": "rhc.textarea.invalid.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.textarea.invalid.border-color",
+    "rhc": "rhc.textarea.invalid.border-color"
+  },
+  {
+    "legacy": "utrecht.textarea.invalid.border-width",
+    "rhc": "rhc.textarea.invalid.border-width"
+  },
+  {
+    "legacy": "utrecht.textarea.invalid.color",
+    "rhc": "rhc.textarea.invalid.color"
+  },
+  {
+    "legacy": "utrecht.textarea.line-height",
+    "rhc": "rhc.textarea.line-height"
+  },
+  {
+    "legacy": "utrecht.textarea.max-inline-size",
+    "rhc": "rhc.textarea.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.textarea.min-block-size",
+    "rhc": "rhc.textarea.min-block-size"
+  },
+  {
+    "legacy": "utrecht.textarea.padding-block-end",
+    "rhc": "rhc.textarea.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.textarea.padding-block-start",
+    "rhc": "rhc.textarea.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.textarea.padding-inline-end",
+    "rhc": "rhc.textarea.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.textarea.padding-inline-start",
+    "rhc": "rhc.textarea.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.textarea.placeholder.color",
+    "rhc": "rhc.textarea.placeholder.color"
+  },
+  {
+    "legacy": "utrecht.textarea.read-only.background-color",
+    "rhc": "rhc.textarea.read-only.background-color"
+  },
+  {
+    "legacy": "utrecht.textarea.read-only.border-color",
+    "rhc": "rhc.textarea.read-only.border-color"
+  },
+  {
+    "legacy": "utrecht.textarea.read-only.color",
+    "rhc": "rhc.textarea.read-only.color"
+  },
+  {
+    "legacy": "utrecht.textbox.background-color",
+    "rhc": "rhc.text-input.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.border-block-end-width",
+    "rhc": "rhc.text-input.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.textbox.border-color",
+    "rhc": "rhc.text-input.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.border-radius",
+    "rhc": "rhc.text-input.border-radius"
+  },
+  {
+    "legacy": "utrecht.textbox.border-width",
+    "rhc": "rhc.text-input.border-width"
+  },
+  {
+    "legacy": "utrecht.textbox.color",
+    "rhc": "rhc.text-input.color"
+  },
+  {
+    "legacy": "utrecht.textbox.disabled.background-color",
+    "rhc": "rhc.text-input.disabled.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.disabled.border-color",
+    "rhc": "rhc.text-input.disabled.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.disabled.color",
+    "rhc": "rhc.text-input.disabled.color"
+  },
+  {
+    "legacy": "utrecht.textbox.focus.background-color",
+    "rhc": "rhc.text-input.focus.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.focus.border-color",
+    "rhc": "rhc.text-input.focus.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.focus.border-width",
+    "rhc": "rhc.text-input.focus.border-width"
+  },
+  {
+    "legacy": "utrecht.textbox.focus.color",
+    "rhc": "rhc.text-input.focus.color"
+  },
+  {
+    "legacy": "utrecht.textbox.font-family",
+    "rhc": "rhc.text-input.font-family"
+  },
+  {
+    "legacy": "utrecht.textbox.font-size",
+    "rhc": "rhc.text-input.font-size"
+  },
+  {
+    "legacy": "utrecht.textbox.font-weight",
+    "rhc": "rhc.text-input.font-weight"
+  },
+  {
+    "legacy": "utrecht.textbox.hover.background-color",
+    "rhc": "rhc.text-input.hover.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.hover.border-color",
+    "rhc": "rhc.text-input.hover.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.hover.border-width",
+    "rhc": "rhc.text-input.hover.border-width"
+  },
+  {
+    "legacy": "utrecht.textbox.hover.color",
+    "rhc": "rhc.text-input.hover.color"
+  },
+  {
+    "legacy": "utrecht.textbox.invalid.background-color",
+    "rhc": "rhc.text-input.invalid.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.invalid.border-block-end-width",
+    "rhc": "rhc.text-input.invalid.border-block-end-width"
+  },
+  {
+    "legacy": "utrecht.textbox.invalid.border-color",
+    "rhc": "rhc.text-input.invalid.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.invalid.border-width",
+    "rhc": "rhc.text-input.invalid.border-width"
+  },
+  {
+    "legacy": "utrecht.textbox.invalid.color",
+    "rhc": "rhc.text-input.invalid.color"
+  },
+  {
+    "legacy": "utrecht.textbox.line-height",
+    "rhc": "rhc.text-input.line-height"
+  },
+  {
+    "legacy": "utrecht.textbox.max-inline-size",
+    "rhc": "rhc.text-input.max-inline-size"
+  },
+  {
+    "legacy": "utrecht.textbox.min-block-size",
+    "rhc": "rhc.text-input.min-block-size"
+  },
+  {
+    "legacy": "utrecht.textbox.padding-block-end",
+    "rhc": "rhc.text-input.padding-block-end"
+  },
+  {
+    "legacy": "utrecht.textbox.padding-block-start",
+    "rhc": "rhc.text-input.padding-block-start"
+  },
+  {
+    "legacy": "utrecht.textbox.padding-inline-end",
+    "rhc": "rhc.text-input.padding-inline-end"
+  },
+  {
+    "legacy": "utrecht.textbox.padding-inline-start",
+    "rhc": "rhc.text-input.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.textbox.placeholder.color",
+    "rhc": "rhc.text-input.placeholder.color"
+  },
+  {
+    "legacy": "utrecht.textbox.read-only.background-color",
+    "rhc": "rhc.text-input.read-only.background-color"
+  },
+  {
+    "legacy": "utrecht.textbox.read-only.border-color",
+    "rhc": "rhc.text-input.read-only.border-color"
+  },
+  {
+    "legacy": "utrecht.textbox.read-only.color",
+    "rhc": "rhc.text-input.read-only.color"
+  },
+  {
+    "legacy": "utrecht.unordered-list.font-size",
+    "rhc": "rhc.unordered-list.font-size"
+  },
+  {
+    "legacy": "utrecht.unordered-list.item.margin-block-end",
+    "rhc": "rhc.unordered-list.item.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.unordered-list.item.margin-block-start",
+    "rhc": "rhc.unordered-list.item.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.unordered-list.item.padding-inline-start",
+    "rhc": "rhc.unordered-list.item.padding-inline-start"
+  },
+  {
+    "legacy": "utrecht.unordered-list.line-height",
+    "rhc": "rhc.unordered-list.line-height"
+  },
+  {
+    "legacy": "utrecht.unordered-list.margin-block-end",
+    "rhc": "rhc.unordered-list.margin-block-end"
+  },
+  {
+    "legacy": "utrecht.unordered-list.margin-block-start",
+    "rhc": "rhc.unordered-list.margin-block-start"
+  },
+  {
+    "legacy": "utrecht.unordered-list.marker.color",
+    "rhc": "rhc.unordered-list.marker.color"
+  },
+  {
+    "legacy": "utrecht.unordered-list.padding-inline-start",
+    "rhc": "rhc.unordered-list.padding-inline-start"
+  }
+]

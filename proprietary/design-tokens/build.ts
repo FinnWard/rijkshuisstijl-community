@@ -4,9 +4,10 @@ import { registerHooks } from 'node:module';
 import { posix } from 'node:path';
 import { exit } from 'node:process';
 import StyleDictionary from 'style-dictionary';
-import type { TransformedTokens } from 'style-dictionary/types';
-import { convertTokenData, stripMeta, usesReferences } from 'style-dictionary/utils';
+import type { Dictionary, PlatformConfig, TransformedTokens } from 'style-dictionary/types';
+import { convertTokenData, fileHeader, stripMeta, usesReferences } from 'style-dictionary/utils';
 import { fixCSSFile } from './src/transforms/css/cssFixers.js';
+import { findForeignTokens, type LegacyName } from './src/transforms/rename-namespaces/rename.js';
 import { registerTokenStudioTransformGroup } from './src/transforms/styleDictonary/styleDictionaryTransforms.js';
 
 // Style Dictionary runs every javascript/* and typescript/* output through Prettier, which takes up
@@ -90,6 +91,85 @@ StyleDictionary.registerFormat({
   },
 });
 
+// Tokens from other design systems (e.g. `utrecht.*`, `nl.*`) are renamed to `rhc.*` by
+// `src/transforms/rename-namespaces/rename.ts`. Users only see `rhc` and `basis` design tokens.
+const PUBLIC_NAMESPACES = ['rhc', 'basis'];
+const legacyNames: LegacyName[] = JSON.parse(await readFile('./src/legacy-names.json', 'utf8'));
+
+const getTokenName = (transformName: string, path: string[], platformConfig: PlatformConfig) =>
+  StyleDictionary.hooks.transforms[transformName].transform(
+    { path, name: '', $value: '', value: '', original: { $value: '' }, filePath: '', isSource: true },
+    platformConfig,
+    {},
+  ) as string;
+
+/** Finds the built token for every legacy name, and the name the legacy token had in this platform. */
+const getLegacyTokens = (dictionary: Dictionary, platform: PlatformConfig, nameTransform: string) => {
+  const tokensByPath = new Map(dictionary.allTokens.map((token) => [token.path.join('.'), token]));
+  return legacyNames.flatMap(({ legacy, rhc }) => {
+    const token = tokensByPath.get(rhc);
+    if (!token) return [];
+    // Check that the transform we apply to the legacy name is the one that named the current token
+    if (getTokenName(nameTransform, token.path, platform) !== token.name) {
+      throw new Error(`Cannot determine the legacy name of "${legacy}": "${nameTransform}" did not name "${rhc}".`);
+    }
+    return [{ legacyName: getTokenName(nameTransform, legacy.split('.'), platform), token }];
+  });
+};
+
+// The CSS of the other design systems that our components use (e.g. `@utrecht/button-css`) reads their own
+// CSS variables. This internal, undocumented bridge gives those CSS variables the value of the rhc design token.
+StyleDictionary.registerFormat({
+  name: 'css/legacy-bridge',
+  format: async function ({ dictionary, file, options, platform }) {
+    const header = await fileHeader({ file });
+    const declarations = getLegacyTokens(dictionary, platform, 'name/kebab')
+      .map(({ legacyName, token }) => `  --${legacyName}: var(--${token.name});`)
+      .join('\n');
+    return `${header}${options['selectors'].join(',\n')} {\n${declarations}\n}\n`;
+  },
+});
+
+const deprecationComment = (name: string) => `/** @deprecated Gebruik \`${name}\`. */`;
+
+// Old JavaScript names of renamed design tokens, so existing imports keep working for one major version.
+StyleDictionary.registerFormat({
+  name: 'javascript/legacy-aliases',
+  format: async function ({ dictionary, file, platform }) {
+    const header = await fileHeader({ file });
+    const aliases = getLegacyTokens(dictionary, platform, 'name/camel').map(
+      ({ legacyName, token }) =>
+        `${deprecationComment(token.name)}\nexport const ${legacyName} = ${JSON.stringify(token.$value ?? token.value)};`,
+    );
+    return `${header}${aliases.join('\n')}\n`;
+  },
+});
+
+StyleDictionary.registerFormat({
+  name: 'typescript/legacy-aliases',
+  format: async function ({ dictionary, file, platform }) {
+    const header = await fileHeader({ file });
+    const aliases = getLegacyTokens(dictionary, platform, 'name/camel').map(
+      ({ legacyName, token }) =>
+        `${deprecationComment(token.name)}\nexport const ${legacyName}: ${typeof (token.$value ?? token.value) === 'number' ? 'number' : 'string'};`,
+    );
+    return `${header}${aliases.join('\n')}\n`;
+  },
+});
+
+StyleDictionary.registerFormat({
+  name: 'json/legacy-aliases',
+  format: function ({ dictionary, platform }) {
+    const aliases = Object.fromEntries(
+      getLegacyTokens(dictionary, platform, 'name/camel').map(({ legacyName, token }) => [
+        legacyName,
+        token.$value ?? token.value,
+      ]),
+    );
+    return `${JSON.stringify(aliases, null, 2)}\n`;
+  },
+});
+
 const excludes = [
   'components/avatar',
   'components/form-field-option-label',
@@ -105,7 +185,7 @@ const excludes = [
 registerTokenStudioTransformGroup(StyleDictionary);
 
 // Get the platforms config
-const getPlatformsConfig = (buildPath: string, themeName: string) => {
+const getPlatformsConfig = (buildPath: string, themeName: string, bridgeSelectors?: string[]) => {
   return {
     javascript: {
       transformGroup: 'tokens-studio',
@@ -139,6 +219,18 @@ const getPlatformsConfig = (buildPath: string, themeName: string) => {
         {
           destination: 'index.json',
           format: 'json/flat',
+        },
+        {
+          destination: 'deprecated.js',
+          format: 'javascript/legacy-aliases',
+        },
+        {
+          destination: 'deprecated.d.ts',
+          format: 'typescript/legacy-aliases',
+        },
+        {
+          destination: 'deprecated.json',
+          format: 'json/legacy-aliases',
         },
         {
           destination: 'tokens.json',
@@ -176,6 +268,15 @@ const getPlatformsConfig = (buildPath: string, themeName: string) => {
           destination: '_variables.scss',
           format: 'scss/variables',
         },
+        ...(bridgeSelectors
+          ? [
+              {
+                destination: 'bridge.css',
+                format: 'css/legacy-bridge',
+                options: { selectors: bridgeSelectors },
+              },
+            ]
+          : []),
       ],
     },
   };
@@ -184,9 +285,26 @@ const getPlatformsConfig = (buildPath: string, themeName: string) => {
 const darkModeCSS = await readFile('./src/dark-mode.css', 'utf8');
 const fluidCSS = await readFile('./src/fluid.css', 'utf8');
 
+// Every stylesheet with design tokens loads the bridge, so the CSS of the other design systems keeps working
+// without any changes for users. `@import` must come before all rules, so we put it right after the file header.
+async function importBridge(buildPath: string, bridgePath: string) {
+  for (const file of ['index.css', 'root.css']) {
+    const filePath = posix.join(buildPath, file);
+    const css = await readFile(filePath, 'utf8');
+    const headerEnd = css.startsWith('/**') ? css.indexOf('*/') + 2 : 0;
+    await writeFile(
+      filePath,
+      `${css.slice(0, headerEnd)}\n\n@import "${bridgePath}";\n${css.slice(headerEnd).replace(/^\n+/, '\n')}`,
+    );
+  }
+}
+
 // This will build the base theme lintblauw
 async function buildBaseTokens() {
-  const config = getPlatformsConfig('dist/', 'rhc-theme');
+  // The bridge is the same for every theme, so we build it once for all theme class names.
+  const themesJson = await readFile('./src/generated/themes.json', 'utf8');
+  const themeClassNames = Object.keys(JSON.parse(themesJson)).map((theme) => `.${normalizeThemeName(theme)}`);
+  const config = getPlatformsConfig('dist/', 'rhc-theme', [':root', '.rhc-theme', ...themeClassNames]);
   const StyleDictionaryBase = new StyleDictionary({
     log: { verbosity: 'verbose' },
     source: ['./src/**/base.tokens.json'],
@@ -202,6 +320,7 @@ async function buildBaseTokens() {
 
   await appendFile(`dist/index.css`, darkModeCSS);
   await appendFile(`dist/index.css`, fluidCSS);
+  await importBridge('dist/', './bridge.css');
 }
 
 // This will build the themes
@@ -243,10 +362,22 @@ async function buildThemes() {
       `dist/${themeName}/index.css`,
       `${darkModeCSS}\n${fluidCSS}`.replaceAll('.rhc-theme', `.${themeName}`),
     );
+    await importBridge(`dist/${themeName}/`, '../bridge.css');
+  }
+}
+
+async function checkNamespaces() {
+  const tokens = JSON.parse(await readFile('./figma/figma.tokens.json', 'utf8'));
+  const foreign = findForeignTokens(tokens, PUBLIC_NAMESPACES);
+  if (foreign.length > 0) {
+    throw new Error(
+      `These design tokens are not in the ${PUBLIC_NAMESPACES.join(' or ')} namespace, run "pnpm run rename-namespaces":\n${foreign.join('\n')}`,
+    );
   }
 }
 
 async function build() {
+  await checkNamespaces();
   removeUnitlessLineHeightTransform(); // This needs to happen before building anything
   await buildBaseTokens();
   await buildThemes();

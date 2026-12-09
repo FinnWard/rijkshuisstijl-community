@@ -1,0 +1,61 @@
+{
+  "$description": "Maps design tokens from other design systems (utrecht, nl, todo, ams, figma) to the public rhc namespace. The longest matching `from` prefix wins. Tokens that do not match any rule keep their namespace replaced by `rhc` (e.g. `utrecht.alert.color` -> `rhc.alert.color`). When two tokens end up with the same rhc name and have the same value (or one is a plain reference to the other), they are merged. Any other collision fails the rename, and needs an explicit rule here. See src/transforms/rename-namespaces/rename.ts.",
+  "namespaces": ["utrecht", "nl", "todo", "ams", "figma"],
+  "precedence": ["rhc", "nl", "utrecht", "todo", "ams", "figma"],
+  "rules": [
+    {
+      "from": "utrecht.button",
+      "to": "rhc.button-legacy",
+      "reason": "Used by the deprecated Utrecht button components; rhc.button belongs to the current (NL Design System candidate) Button."
+    },
+    {
+      "from": "utrecht.backdrop",
+      "to": "rhc.drawer.backdrop",
+      "reason": "The Utrecht backdrop is only used by Drawer; rhc.backdrop belongs to the navigation bar backdrop."
+    },
+    {
+      "from": "utrecht.data-badge",
+      "to": "rhc.data-badge-button",
+      "reason": "The Utrecht data badge is only used by DataBadgeButton; rhc.data-badge belongs to the NL Design System candidate data badge."
+    },
+    {
+      "from": "utrecht.form-fieldset",
+      "to": "rhc.fieldset"
+    },
+    {
+      "from": "utrecht.radio-button",
+      "to": "rhc.radio"
+    },
+    {
+      "from": "todo.radio-button",
+      "to": "rhc.radio"
+    },
+    {
+      "from": "utrecht.textbox",
+      "to": "rhc.text-input"
+    },
+    {
+      "from": "todo.textbox",
+      "to": "rhc.text-input"
+    },
+    {
+      "from": "todo.textbox.hover.border-color",
+      "to": "rhc.text-input-draft.hover.border-color",
+      "reason": "Draft value that is not used yet; rhc.text-input.hover.border-color keeps the value the Text input uses today."
+    },
+    {
+      "from": "utrecht.icon.inset-block-start",
+      "to": "rhc.icon.inset-block-start.default",
+      "reason": "rhc.icon.inset-block-start is already a group of (Figma-only) tokens per viewport size."
+    },
+    {
+      "from": "ams.pagination",
+      "to": "rhc.page-number-navigation"
+    },
+    {
+      "from": "figma.link",
+      "to": "rhc.link-draft",
+      "reason": "Figma-only token, not used in code; rhc.link.icon.size keeps the value the Link uses today."
+    }
+  ]
+}

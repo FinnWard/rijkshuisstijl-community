@@ -1,5 +1,5 @@
 .rhc-nav-bar__link--current {
-  background-color: var(--nl-link-color);
+  background-color: var(--rhc-link-color);
 }
 
 .rhc-nav-bar__link--current .rhc-nav-bar__label {
@@ -7,5 +7,5 @@
 }
 
 .rhc-nav-bar__link--current:hover .rhc-nav-bar__label {
-  color: var(--nl-link-color);
+  color: var(--rhc-link-color);
 }

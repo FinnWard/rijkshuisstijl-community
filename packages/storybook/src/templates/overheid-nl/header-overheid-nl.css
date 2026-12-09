@@ -38,7 +38,7 @@
     --nl-link-text-decoration-line: none;
 
     align-items: center;
-    border-radius: var(--utrecht-button-border-radius);
+    border-radius: var(--rhc-button-legacy-border-radius);
     display: flex;
     font-weight: var(--rhc-text-font-weight-bold);
     inline-size: 100%;
@@ -50,14 +50,14 @@
   .overheid-nl-header__button-item--secondary > .rhc-nav-bar__link {
     /* Wit volgens ontwerp; het Secondary Button-token is transparant en toont hier de menu-achtergrond. */
     background-color: var(--rhc-color-wit);
-    border: var(--rhc-border-width-md) solid var(--utrecht-button-secondary-action-border-color);
-    color: var(--utrecht-button-secondary-action-color, var(--rhc-navigation-bar-link-hover-color));
+    border: var(--rhc-border-width-md) solid var(--rhc-button-legacy-secondary-action-border-color);
+    color: var(--rhc-button-legacy-secondary-action-color, var(--rhc-navigation-bar-link-hover-color));
   }
 
   .overheid-nl-header__button-item--primary > .rhc-nav-bar__link {
-    background-color: var(--utrecht-button-primary-action-background-color, #0058b8);
+    background-color: var(--rhc-button-legacy-primary-action-background-color, #0058b8);
     border: var(--rhc-border-width-md) solid transparent;
-    color: var(--utrecht-button-primary-action-color, var(--rhc-color-wit));
+    color: var(--rhc-button-legacy-primary-action-color, var(--rhc-color-wit));
   }
 
   .overheid-nl-header__button-item .rhc-nav-bar__link:hover {
@@ -65,15 +65,15 @@
   }
 
   .overheid-nl-header__button-item--secondary > .rhc-nav-bar__link:hover {
-    background-color: var(--utrecht-button-secondary-action-hover-background-color);
-    border-color: var(--utrecht-button-secondary-action-border-color);
-    color: var(--utrecht-button-secondary-action-hover-color);
+    background-color: var(--rhc-button-legacy-secondary-action-hover-background-color);
+    border-color: var(--rhc-button-legacy-secondary-action-border-color);
+    color: var(--rhc-button-legacy-secondary-action-hover-color);
   }
 
   .overheid-nl-header__button-item--primary > .rhc-nav-bar__link:hover {
-    background-color: var(--utrecht-button-primary-action-hover-background-color);
-    border-color: var(--utrecht-button-primary-action-border-color);
-    color: var(--utrecht-button-primary-action-hover-color);
+    background-color: var(--rhc-button-legacy-primary-action-hover-background-color);
+    border-color: var(--rhc-button-legacy-primary-action-border-color);
+    color: var(--rhc-button-legacy-primary-action-hover-color);
   }
 
   .overheid-nl-header .rhc-nav-bar__menu:popover-open {
