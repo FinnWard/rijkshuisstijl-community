@@ -10,6 +10,11 @@
       "env": ["APP_ENV", "BASE_URL"],
       "outputs": ["dist/**", "!dist/cache/**"]
     },
+    "@rijkshuisstijl-community/website#build": {
+      "dependsOn": ["^build"],
+      "env": ["APP_ENV", "BASE_URL"],
+      "outputs": ["dist/**", "!dist/cache/**", ".next/types/**", "next-env.d.ts"]
+    },
     "@rijkshuisstijl-community/design-tokens#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "src/generated/**"]
