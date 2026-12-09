@@ -5,8 +5,9 @@
 
 import { Radio, RadioProps } from '@rijkshuisstijl-community/radio-react/no-side-effects';
 import clsx from 'clsx';
-import { ReactNode, Ref, useId } from 'react';
+import { ReactNode, Ref, useContext, useId } from 'react';
 import { FormField } from './FormField';
+import { FormFieldGroupContext } from './FormFieldGroupContext';
 
 export interface FormFieldRadioProps extends RadioProps {
   errorMessage?: string;
@@ -32,8 +33,10 @@ export const FormFieldRadio = ({
   inputInvalid,
   input,
   dir,
+  name,
   ...restProps
 }: FormFieldRadioProps) => {
+  const group = useContext(FormFieldGroupContext);
   const id = useId();
   const descriptionId = useId();
   const statusId = useId();
@@ -45,6 +48,7 @@ export const FormFieldRadio = ({
         dir={dir}
         id={id}
         invalid={inputInvalid || invalid}
+        name={name ?? group.name}
         ref={radioRef}
         aria-describedby={
           clsx({
@@ -61,20 +65,21 @@ export const FormFieldRadio = ({
     </div>
   );
   return (
+    // The other props belong to the radio input, so they are not passed on to the form field wrapper.
     <FormField
-      className="utrecht-form-field utrecht-form-field--radio rhc-radio"
+      className={clsx('utrecht-form-field utrecht-form-field--radio rhc-radio', restProps.className)}
       description={description}
       descriptionId={descriptionId}
       dir={dir}
       errorMessage={errorMessage}
       errorMessageId={errorMessageId}
       id={id}
+      input={input ?? inputComponent}
       invalid={invalid}
       label={label}
       ref={ref}
+      status={status}
       statusId={statusId}
-      {...restProps}
-      input={input ?? inputComponent}
     />
   );
 };

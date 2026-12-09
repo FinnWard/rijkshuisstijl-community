@@ -46,6 +46,30 @@ describe('TableCell', () => {
     const { getByText } = render(<TableCellInTable>Children</TableCellInTable>);
     expect(getByText('Children')).toBeInTheDocument();
   });
+
+  it('merges a custom style with the alignCell text alignment', () => {
+    const { container } = render(
+      <TableCellInTable alignCell="end" style={{ color: 'red', fontWeight: 'bold' }}>
+        Styled
+      </TableCellInTable>,
+    );
+    const cell = container.querySelector('td');
+    expect(cell).toHaveStyle({ color: 'rgb(255, 0, 0)', fontWeight: 'bold', textAlign: 'end' });
+  });
+
+  it('lets alignCell take precedence over a textAlign in the style prop', () => {
+    const { container } = render(
+      <TableCellInTable alignCell="center" style={{ textAlign: 'start' }}>
+        Styled
+      </TableCellInTable>,
+    );
+    expect(container.querySelector('td')).toHaveStyle('text-align: center');
+  });
+
+  it('keeps the textAlign of the style prop when alignCell is not set', () => {
+    const { container } = render(<TableCellInTable style={{ textAlign: 'end' }}>Styled</TableCellInTable>);
+    expect(container.querySelector('td')).toHaveStyle('text-align: end');
+  });
 });
 
 afterEach(() => cleanup());

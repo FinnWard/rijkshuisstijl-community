@@ -4,7 +4,6 @@
  */
 
 import { Fieldset, FieldsetLegend } from '@rijkshuisstijl-community/fieldset-react/no-side-effects';
-import clsx from 'clsx';
 import React, { PropsWithChildren, ReactNode, useState } from 'react';
 import { FormFieldCheckboxGroup, FormFieldCheckboxGroupProps } from './FormFieldCheckboxGroup';
 import { FormFieldCheckboxOption } from './FormFieldCheckboxOption';
@@ -56,26 +55,22 @@ export const ExpandableCheckboxGroup = ({
   );
 
   return (
-    <Fieldset>
+    <Fieldset className={className}>
       <FieldsetLegend>{legend}</FieldsetLegend>
       <FormFieldCheckboxGroup {...restProps}>
         <div>
           {actualVisibleOptions.map((option) => renderCheckboxOption(option))}
 
           {actualShowExpandable && (
-            <details className={clsx('rhc-expandable-checkbox-group__details', className)} onToggle={handleToggle}>
+            <details className="rhc-expandable-checkbox-group__details" onToggle={handleToggle}>
               <summary
                 aria-expanded={isExpanded}
                 aria-label={isExpanded ? closeText : `${expandText} (${actualExtraOptions.length})`}
-                className={clsx('rhc-expandable-checkbox-group__summary', className)}
+                className="rhc-expandable-checkbox-group__summary"
               >
                 {isExpanded ? closeText : `${expandText} (${actualExtraOptions.length})`}
               </summary>
-              <div
-                aria-label={extraOptionsText}
-                className={clsx('rhc-expandable-checkbox-group__extra-list', className)}
-                role="group"
-              >
+              <div aria-label={extraOptionsText} className="rhc-expandable-checkbox-group__extra-list" role="group">
                 {actualExtraOptions.map((option) => renderCheckboxOption(option))}
               </div>
             </details>

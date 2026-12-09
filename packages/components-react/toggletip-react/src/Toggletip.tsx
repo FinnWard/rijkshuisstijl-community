@@ -9,6 +9,11 @@ import clsx from 'clsx';
 import { DetailsHTMLAttributes, PropsWithChildren, ReactNode, Ref } from 'react';
 
 export interface ToggletipProps extends DetailsHTMLAttributes<HTMLDetailsElement> {
+  /**
+   * Accessible name of the button that opens and closes the toggletip.
+   * @default 'Meer informatie'
+   */
+  label?: string;
   ref?: Ref<HTMLDetailsElement>;
 }
 
@@ -24,10 +29,15 @@ const ToggletipContent = ({ children, ref }: { children: ReactNode; ref?: Ref<HT
 
 ToggletipContent.displayName = 'ToggletipContent';
 
-export const Toggletip = ({ children, className, ...restProps }: PropsWithChildren<ToggletipProps>) => {
+export const Toggletip = ({
+  children,
+  className,
+  label = 'Meer informatie',
+  ...restProps
+}: PropsWithChildren<ToggletipProps>) => {
   return (
     <details className={clsx('rhc-toggletip', className)} {...restProps}>
-      <summary aria-label="tooltip-content" className="rhc-toggletip__summary rhc-toggletip__button">
+      <summary aria-label={label} className="rhc-toggletip__summary rhc-toggletip__button">
         <Icon className="rhc-toggletip__icon" icon="info" />
       </summary>
       <ToggletipContent>{children}</ToggletipContent>

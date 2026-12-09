@@ -6,7 +6,7 @@ import '@rijkshuisstijl-community/section-css/dist/index.css';
 import '@rijkshuisstijl-community/grid-css/dist/index.css';
 
 export type TaglineProps = {
-  className: string;
+  className?: string;
   children: ReactNode;
   compact?: boolean;
 };

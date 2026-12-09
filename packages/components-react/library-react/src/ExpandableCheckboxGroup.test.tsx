@@ -62,10 +62,44 @@ describe('ExpandableCheckboxGroup', () => {
       />,
     );
 
-    const expandableCheckboxGroup = container.querySelector('details');
-    expect(expandableCheckboxGroup).toBeInTheDocument();
+    expect(container.firstChild).toHaveClass('utrecht-form-fieldset', 'rhc-custom-classname');
+    expect(container.querySelectorAll('.rhc-custom-classname')).toHaveLength(1);
+    expect(container.querySelector('details')).not.toHaveClass('rhc-custom-classname');
+    expect(container.querySelector('summary')).not.toHaveClass('rhc-custom-classname');
+  });
 
-    expect(expandableCheckboxGroup).toHaveClass('rhc-custom-classname');
+  it('applies custom classnames when there are no extra options', () => {
+    const { container } = render(
+      <ExpandableCheckboxGroup
+        className="rhc-custom-classname"
+        legend="Test"
+        options={testOptions}
+        selectedOptions={[]}
+        onOptionChange={vi.fn()}
+      />,
+    );
+
+    expect(container.querySelector('details')).not.toBeInTheDocument();
+    expect(container.firstChild).toHaveClass('rhc-custom-classname');
+  });
+
+  it('gives all options, including the extra options, the same name', () => {
+    const { container } = render(
+      <ExpandableCheckboxGroup
+        legend="Test"
+        maxVisible={2}
+        name="frameworks"
+        options={testOptions}
+        selectedOptions={[]}
+        onOptionChange={vi.fn()}
+      />,
+    );
+
+    const checkboxes = [...container.querySelectorAll('input[type="checkbox"]')];
+    expect(checkboxes).toHaveLength(testOptions.length);
+    for (const checkbox of checkboxes) {
+      expect(checkbox).toHaveAttribute('name', 'frameworks');
+    }
   });
 
   // test: only shows maxVisible options when not expanded

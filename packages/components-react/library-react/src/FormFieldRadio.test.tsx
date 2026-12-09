@@ -45,6 +45,30 @@ describe('FormFieldRadio', () => {
     render(<FormFieldRadio invalid label="Test Radio" />);
     expect(screen.getByLabelText('Test Radio')).toHaveAttribute('aria-invalid', 'true');
   });
+
+  it('calls onChange only once per click', () => {
+    const handleChange = vi.fn();
+    render(<FormFieldRadio label="Test Radio" onChange={handleChange} />);
+    screen.getByLabelText('Test Radio').click();
+    expect(handleChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps radio props on the input and off the form field wrapper', () => {
+    const { container } = render(<FormFieldRadio label="Test Radio" name="radio-name" value="radio-value" />);
+    expect(container.firstChild).not.toHaveAttribute('name');
+    expect(container.firstChild).not.toHaveAttribute('value');
+    expect(container.querySelectorAll('[name="radio-name"]')).toHaveLength(1);
+  });
+
+  it('keeps the radio form field classes when a className is given', () => {
+    const { container } = render(<FormFieldRadio className="custom-class" label="Test Radio" />);
+    expect(container.firstChild).toHaveClass('utrecht-form-field--radio', 'rhc-radio', 'custom-class');
+  });
+
+  it('renders the status', () => {
+    render(<FormFieldRadio label="Test Radio" status="Opgeslagen" />);
+    expect(screen.getByRole('radio', { name: 'Test Radio' })).toHaveAccessibleDescription('Opgeslagen');
+  });
 });
 
 afterEach(() => cleanup());

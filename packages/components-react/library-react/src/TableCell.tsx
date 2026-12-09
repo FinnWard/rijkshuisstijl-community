@@ -14,14 +14,8 @@ export interface TableCellProps extends UtrechtTableCellProps {
   ref?: Ref<HTMLTableCellElement>;
 }
 
-export const TableCell = ({ ref, children, alignCell, ...restProps }: PropsWithChildren<TableCellProps>) => (
-  <UtrechtTableCell
-    ref={ref}
-    style={{
-      textAlign: alignCell,
-    }}
-    {...restProps}
-  >
+export const TableCell = ({ ref, children, alignCell, style, ...restProps }: PropsWithChildren<TableCellProps>) => (
+  <UtrechtTableCell ref={ref} style={{ ...style, ...(alignCell && { textAlign: alignCell }) }} {...restProps}>
     {children}
   </UtrechtTableCell>
 );

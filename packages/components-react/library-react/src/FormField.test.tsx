@@ -54,5 +54,46 @@ describe('FormField', () => {
     expect(screen.getByTestId('child-element')).toBeInTheDocument();
   });
 
+  it('passes other props on to the root element', () => {
+    const { container } = render(
+      <FormField {...defaultProps} aria-live="polite" data-testid="form-field" title="Veld" />,
+    );
+
+    const root = container.firstChild;
+    expect(root).toBe(screen.getByTestId('form-field'));
+    expect(root).toHaveAttribute('aria-live', 'polite');
+    expect(root).toHaveAttribute('title', 'Veld');
+  });
+
+  it('can be hidden', () => {
+    const { container } = render(<FormField {...defaultProps} hidden />);
+    expect(container.firstChild).not.toBeVisible();
+  });
+
+  it('renders the description in an element with the descriptionId', () => {
+    const { container } = render(<FormField {...defaultProps} description="Test Description" />);
+
+    const description = container.querySelector('#description-id');
+    expect(description).toBeInTheDocument();
+    expect(description).toHaveTextContent('Test Description');
+  });
+
+  it('can be referenced by aria-describedby of the input', () => {
+    render(
+      <FormField
+        {...defaultProps}
+        description="Test Description"
+        id="input-id"
+        input={<input aria-describedby="description-id" id="input-id" />}
+      />,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Test Label' })).toHaveAccessibleDescription('Test Description');
+  });
+
+  it('does not render an element with the descriptionId without description', () => {
+    const { container } = render(<FormField {...defaultProps} />);
+    expect(container.querySelector('#description-id')).not.toBeInTheDocument();
+  });
   afterEach(() => cleanup());
 });

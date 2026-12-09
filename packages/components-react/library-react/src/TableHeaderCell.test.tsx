@@ -81,6 +81,34 @@ describe('TableHeaderCell', () => {
     );
     expect(container.querySelector('th')).toHaveClass('custom-class');
   });
+
+  it('sets aria-sort on the th element', () => {
+    const { container } = render(
+      <TableHeaderCellInTable withSorting aria-sort="ascending" scope="col">
+        Sorted
+      </TableHeaderCellInTable>,
+    );
+    expect(container.querySelector('th')).toHaveAttribute('aria-sort', 'ascending');
+  });
+
+  it('sets aria-sort on the th element without withSorting', () => {
+    const { container } = render(<TableHeaderCellInTable aria-sort="descending">Sorted</TableHeaderCellInTable>);
+    expect(container.querySelector('th')).toHaveAttribute('aria-sort', 'descending');
+  });
+
+  it('does not set aria-sort when it is not provided', () => {
+    const { container } = render(<TableHeaderCellInTable>Unsorted</TableHeaderCellInTable>);
+    expect(container.querySelector('th')).not.toHaveAttribute('aria-sort');
+  });
+
+  it('merges a custom style with the alignCell text alignment', () => {
+    const { container } = render(
+      <TableHeaderCellInTable alignCell="end" style={{ color: 'red' }}>
+        Styled
+      </TableHeaderCellInTable>,
+    );
+    expect(container.querySelector('th')).toHaveStyle({ color: 'rgb(255, 0, 0)', textAlign: 'end' });
+  });
 });
 
 afterEach(() => cleanup());

@@ -51,6 +51,41 @@ describe('Fieldset', () => {
     const legend = screen.getByText('Invalid Legend');
     expect(legend).toHaveClass('utrecht-form-fieldset__legend--invalid');
   });
+
+  it('sets disabled on the fieldset element', () => {
+    render(
+      <Fieldset disabled legend="Disabled Legend">
+        <input aria-label="Naam" />
+      </Fieldset>,
+    );
+    expect(screen.getByRole('group', { name: 'Disabled Legend' })).toBeDisabled();
+    expect(screen.getByRole('textbox', { name: 'Naam' })).toBeDisabled();
+  });
+
+  it('does not set disabled on the fieldset element by default', () => {
+    render(<Fieldset legend="Legend" />);
+    expect(screen.getByRole('group', { name: 'Legend' })).toBeEnabled();
+  });
+
+  it('sets aria-invalid on the fieldset element when invalid', () => {
+    render(<Fieldset invalid legend="Invalid Legend" />);
+    expect(screen.getByRole('group', { name: 'Invalid Legend' })).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('does not set aria-invalid on the fieldset element when valid', () => {
+    render(<Fieldset legend="Legend" />);
+    expect(screen.getByRole('group', { name: 'Legend' })).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('combines a custom className with the section class', () => {
+    const { container } = render(<Fieldset section className="custom-class" />);
+    expect(container.firstChild).toHaveClass('utrecht-form-fieldset', 'utrecht-form-fieldset--section', 'custom-class');
+  });
+
+  it('supports role="radiogroup" on the fieldset element', () => {
+    render(<Fieldset legend="Keuze" role="radiogroup" />);
+    expect(screen.getByRole('radiogroup', { name: 'Keuze' }).tagName).toBe('FIELDSET');
+  });
 });
 
 afterEach(() => cleanup());

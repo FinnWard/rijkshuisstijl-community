@@ -137,6 +137,33 @@ describe('Breadcrumb navigation', () => {
     expect(ref.current).toBe(list);
   });
 
+  describe('link class names', () => {
+    it('applies the className prop value to the link', () => {
+      render(
+        <BreadcrumbNavLink className="custom-link" href="/">
+          Home
+        </BreadcrumbNavLink>,
+      );
+
+      const link = screen.getByRole('link', { name: 'Home' });
+
+      expect(link).toHaveClass('custom-link');
+      expect(link).not.toHaveClass('className');
+    });
+
+    it('combines the className prop with the active and current modifiers', () => {
+      render(
+        <BreadcrumbNavLink active current className="custom-link" href="/">
+          Home
+        </BreadcrumbNavLink>,
+      );
+
+      const link = screen.getByRole('link', { name: 'Home' });
+
+      expect(link).toHaveClass('custom-link', 'rhc-breadcrumb-nav__link--active', 'rhc-breadcrumb-nav__link--current');
+    });
+  });
+
   describe('custom link component', () => {
     it('renders with custom link', () => {
       const { getByRole } = render(

@@ -34,14 +34,17 @@ export const FormField = ({
   status,
   id,
   errorMessage,
+  descriptionId,
   children,
+  ...restProps
 }: PropsWithChildren<CustomFormFieldProps>) => {
   const labelComponent = <FormLabel htmlFor={id}>{label}</FormLabel>;
 
   return (
     <UtrechtFormField
+      {...restProps}
       className={clsx('rhc-form-field', className)}
-      description={description}
+      description={description && <div id={descriptionId}>{description}</div>}
       dir={dir}
       invalid={invalid}
       label={labelComponent}

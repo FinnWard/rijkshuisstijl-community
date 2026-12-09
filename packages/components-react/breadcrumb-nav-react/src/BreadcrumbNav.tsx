@@ -29,11 +29,13 @@ export const BreadcrumbNavLink = ({ children, className, active, current, ...res
   <UtrechtBreadcrumbNavLink
     current={current}
     {...restProps}
-    className={clsx({
-      'rhc-breadcrumb-nav__link--active': active,
-      'rhc-breadcrumb-nav__link--current': current,
+    className={clsx(
+      {
+        'rhc-breadcrumb-nav__link--active': active,
+        'rhc-breadcrumb-nav__link--current': current,
+      },
       className,
-    })}
+    )}
   >
     {children}
   </UtrechtBreadcrumbNavLink>

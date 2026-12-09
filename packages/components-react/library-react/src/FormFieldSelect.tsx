@@ -60,6 +60,7 @@ export const FormFieldSelect = ({
   onBlur,
   onFocus,
   name,
+  required,
   ...restProps
 }: PropsWithChildren<FormFieldSelectProps>) => {
   const id = useId();
@@ -76,6 +77,7 @@ export const FormFieldSelect = ({
       invalid={invalid}
       name={name}
       ref={selectRef}
+      required={required}
       value={value}
       aria-describedby={
         clsx({

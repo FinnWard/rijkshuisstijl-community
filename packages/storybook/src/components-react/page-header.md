@@ -111,7 +111,9 @@ Zie SharedHeaderOverheidNl in het `overheid-nl`-template voor een volledig voorb
 
 ### PageHeader
 
-| Prop        | Type      | Default   | Beschrijving             |
-| ----------- | --------- | --------- | ------------------------ |
-| `children`  | ReactNode | verplicht | De inhoud van de header. |
-| `className` | string    | -         | Extra CSS class names    |
+| Prop        | Type                          | Default   | Beschrijving                                                           |
+| ----------- | ----------------------------- | --------- | ---------------------------------------------------------------------- |
+| `children`  | ReactNode                     | verplicht | De inhoud van de header.                                               |
+| `className` | string                        | -         | Extra CSS class names                                                  |
+| `ref`       | `Ref<HTMLElement>`            | -         | Ref naar het `<header>`-element.                                       |
+| ...         | `HTMLAttributes<HTMLElement>` | -         | Overige HTML-attributen worden doorgegeven aan het `<header>`-element. |

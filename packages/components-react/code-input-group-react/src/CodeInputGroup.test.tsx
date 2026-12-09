@@ -14,6 +14,33 @@ describe('CodeInputGroup', () => {
     expect(inputs).toHaveLength(codeLength);
   });
 
+  it('should give every input a unique id', async () => {
+    const codeLength = 6;
+    render(<CodeInputGroup codeLength={codeLength} />);
+    const inputs = await screen.findAllByTestId('rhc-code-input', { exact: false });
+    const ids = inputs.map((input) => input.id);
+
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(codeLength);
+  });
+
+  it('should use the id prop as prefix for the input ids', async () => {
+    render(<CodeInputGroup codeLength={3} id="verification-code" />);
+    const inputs = await screen.findAllByTestId('rhc-code-input', { exact: false });
+
+    expect(inputs.map((input) => input.id)).toEqual([
+      'verification-code-0',
+      'verification-code-1',
+      'verification-code-2',
+    ]);
+  });
+
+  it('should associate the label with the first input', () => {
+    render(<CodeInputGroup codeLength={4} label="Verificatiecode" />);
+
+    expect(screen.getByLabelText('Verificatiecode')).toBe(screen.getByTestId('rhc-code-input-0'));
+  });
+
   it('should set focus on next input', async () => {
     render(<CodeInputGroup codeLength={4} />);
 

@@ -74,6 +74,70 @@ describe('FormFieldCheckboxGroup', () => {
     );
     expect(ref).toHaveBeenCalled();
   });
+
+  it('gives all checkboxes a shared generated name', () => {
+    render(
+      <FormFieldCheckboxGroup label="Group">
+        <FormFieldCheckboxOption label="Option 1" />
+        <FormFieldCheckboxOption label="Option 2" />
+        <div>
+          <FormFieldCheckboxOption label="Option 3" />
+        </div>
+      </FormFieldCheckboxGroup>,
+    );
+    const names = screen.getAllByRole('checkbox').map((input) => input.getAttribute('name'));
+    expect(names).toHaveLength(3);
+    expect(names[0]).toBeTruthy();
+    expect(new Set(names).size).toBe(1);
+  });
+
+  it('gives every group its own generated name', () => {
+    render(
+      <>
+        <FormFieldCheckboxGroup label="Group 1">
+          <FormFieldCheckboxOption label="Option 1" />
+        </FormFieldCheckboxGroup>
+        <FormFieldCheckboxGroup label="Group 2">
+          <FormFieldCheckboxOption label="Option 2" />
+        </FormFieldCheckboxGroup>
+      </>,
+    );
+    expect(screen.getByLabelText('Option 1').getAttribute('name')).not.toBe(
+      screen.getByLabelText('Option 2').getAttribute('name'),
+    );
+  });
+
+  it('uses the name prop as shared name', () => {
+    render(
+      <FormFieldCheckboxGroup label="Group" name="group-name">
+        <FormFieldCheckboxOption label="Option 1" />
+        <FormFieldCheckboxOption label="Option 2" />
+      </FormFieldCheckboxGroup>,
+    );
+    for (const input of screen.getAllByRole('checkbox')) {
+      expect(input).toHaveAttribute('name', 'group-name');
+    }
+  });
+
+  it('lets the name of an option take precedence over the group name', () => {
+    render(
+      <FormFieldCheckboxGroup label="Group" name="group-name">
+        <FormFieldCheckboxOption label="Option 1" name="own-name" />
+        <FormFieldCheckboxOption label="Option 2" />
+      </FormFieldCheckboxGroup>,
+    );
+    expect(screen.getByLabelText('Option 1')).toHaveAttribute('name', 'own-name');
+    expect(screen.getByLabelText('Option 2')).toHaveAttribute('name', 'group-name');
+  });
+
+  it('does not put the name on the form field wrapper', () => {
+    const { container } = render(
+      <FormFieldCheckboxGroup label="Group" name="group-name">
+        <FormFieldCheckboxOption label="Option 1" />
+      </FormFieldCheckboxGroup>,
+    );
+    expect(container.querySelectorAll('[name="group-name"]')).toHaveLength(1);
+  });
 });
 
 afterEach(() => cleanup());

@@ -26,19 +26,19 @@ export const TableHeaderCell = ({
   scope,
   alignCell,
   'aria-sort': ariaSort,
+  style,
   ...restProps
 }: PropsWithChildren<TableHeaderCellProps>) => (
   <UtrechtTableHeaderCell
+    aria-sort={ariaSort}
     ref={ref}
+    style={{ ...style, ...(alignCell && { textAlign: alignCell }) }}
     className={clsx(
       {
         'utrecht-table__header--cell-row': scope === 'row',
       },
       className,
     )}
-    style={{
-      textAlign: alignCell,
-    }}
     {...restProps}
   >
     {withSorting ? (

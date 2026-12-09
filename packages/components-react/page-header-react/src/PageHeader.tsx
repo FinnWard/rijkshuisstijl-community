@@ -3,19 +3,20 @@
  * Copyright (c) 2026 Community for NL Design System
  */
 
-import { ReactNode } from 'react';
+import clsx from 'clsx';
+import { HTMLAttributes, ReactNode, Ref } from 'react';
 
 import '@rijkshuisstijl-community/page-header-css';
 
-type PageHeaderProps = {
+export interface PageHeaderProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
-  className?: string;
-};
+  ref?: Ref<HTMLElement>;
+}
 
-export const PageHeader = ({ children, className, ...restProps }: PageHeaderProps) => (
-  <header className={['rhc-page-header', className].filter(Boolean).join(' ')} {...restProps}>
+export const PageHeader = ({ children, className, ref, ...restProps }: PageHeaderProps) => (
+  <header className={clsx('rhc-page-header', className)} ref={ref} {...restProps}>
     {children}
   </header>
 );
 
-//export default PageHeader;
+PageHeader.displayName = 'PageHeader';

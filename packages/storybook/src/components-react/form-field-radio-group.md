@@ -11,11 +11,11 @@ Deze component is deel van [FormField](https://www.figma.com/design/txFX5MGRf4O9
 ```jsx
 import { FormFieldRadioGroup, FormFieldRadio } from '@rijkshuisstijl-community/components-react';
 
-<FormFieldRadioGroup>
-  <FormFieldRadio name="radio-group-name" label="Radio 1" />
-  <FormFieldRadio name="radio-group-name" label="Radio 2" />
-  <FormFieldRadio name="radio-group-name" label="Radio 3" />
+<FormFieldRadioGroup name="radio-group-name">
+  <FormFieldRadio label="Radio 1" />
+  <FormFieldRadio label="Radio 2" />
+  <FormFieldRadio label="Radio 3" />
 </FormFieldRadioGroup>;
 ```
 
-Om ervoor te zorgen dat er maar een van de radio options wordt geselecteerd, moet de name property in elke radio option dezelfde waarde worden geven.
+Alle radio options in een `FormFieldRadioGroup` krijgen dezelfde `name`, zodat er maar één optie tegelijk geselecteerd kan worden. Gebruik de `name` property van de group om die naam zelf te kiezen; zonder `name` wordt een unieke naam gegenereerd. Een `name` op een losse `FormFieldRadio` gaat voor de naam van de group.

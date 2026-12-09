@@ -5,7 +5,8 @@
 
 import { FormFieldCheckbox, type FormFieldCheckboxProps } from '@utrecht/component-library-react';
 import clsx from 'clsx';
-import { Ref, useId } from 'react';
+import { Ref, useContext, useId } from 'react';
+import { FormFieldGroupContext } from './FormFieldGroupContext';
 
 export interface FormFieldCheckboxOptionProps extends FormFieldCheckboxProps {
   ref?: Ref<HTMLDivElement>;
@@ -17,8 +18,10 @@ export const FormFieldCheckboxOption = ({
   inputInvalid,
   errorMessage,
   className,
+  name,
   ...restProps
 }: FormFieldCheckboxOptionProps) => {
+  const group = useContext(FormFieldGroupContext);
   const id = useId();
   const descriptionId = useId();
   const errorMessageId = useId();
@@ -30,6 +33,7 @@ export const FormFieldCheckboxOption = ({
       id={id}
       inputInvalid={inputInvalid}
       invalid={invalid}
+      name={name ?? group.name}
       aria-describedby={
         clsx({
           [descriptionId]: description,

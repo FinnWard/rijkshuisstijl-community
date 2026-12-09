@@ -65,4 +65,11 @@ const FooterFooterLinks = () => (
 | ----------- | --------- | --------- | ------------------------------------------------ |
 | `primary`   | ReactNode | -         | Inhoud voor het bovenste gedeelte van de footer. |
 | `secondary` | ReactNode | verplicht | Inhoud voor het onderste gedeelte van de footer. |
-| `className` | string    | -         | Extra CSS class names.                           |
+
+### Tagline
+
+| Prop        | Type      | Default   | Beschrijving                                 |
+| ----------- | --------- | --------- | -------------------------------------------- |
+| `children`  | ReactNode | verplicht | De tekst van de tagline.                     |
+| `className` | string    | -         | Extra CSS class names.                       |
+| `compact`   | boolean   | -         | Gebruik de compacte weergave van de tagline. |

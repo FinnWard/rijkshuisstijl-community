@@ -28,11 +28,14 @@ export const CodeInputGroup = ({
   onChange,
   pattern = '[a-zA-Z0-9]',
   capitalize = false,
+  id,
   ref,
   ...restProps
 }: PropsWithChildren<CodeInputGroupProps>) => {
   let values: (string | undefined)[] = [];
-  const inputIds = Array.from<string>({ length: codeLength }).fill(useId());
+  const generatedId = useId();
+  const idPrefix = id ?? generatedId;
+  const inputIds = Array.from({ length: codeLength }, (_, i) => `${idPrefix}-${i}`);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const regex = new RegExp(`^${pattern}$`);
   const fullPattern = `^${pattern}{1,${codeLength}}$`;

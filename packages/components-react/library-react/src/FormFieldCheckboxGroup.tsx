@@ -8,12 +8,18 @@ import { type FormFieldProps } from '@utrecht/component-library-react';
 import clsx from 'clsx';
 import { Children, PropsWithChildren, ReactNode, Ref, useId } from 'react';
 import { FormField } from './FormField';
+import { FormFieldGroupContext } from './FormFieldGroupContext';
 
 export interface FormFieldCheckboxGroupProps extends FormFieldProps {
   errorMessage?: string;
   status?: string;
   description?: ReactNode;
   label?: ReactNode;
+  /**
+   * The `name` shared by all options in the group. Options without their own `name` use this one.
+   * Defaults to a generated unique name.
+   */
+  name?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -30,6 +36,7 @@ export const FormFieldCheckboxGroup = ({
   status,
   invalid,
   dir,
+  name,
   children,
   ...restProps
 }: PropsWithChildren<FormFieldCheckboxGroupProps>) => {
@@ -37,6 +44,8 @@ export const FormFieldCheckboxGroup = ({
   const descriptionId = useId();
   const statusId = useId();
   const errorMessageId = useId();
+  const generatedName = useId();
+  const groupName = name ?? generatedName;
 
   const inputComponent: ReactNode = (
     <div className="utrecht-form-field__input">
@@ -52,7 +61,7 @@ export const FormFieldCheckboxGroup = ({
           }) || undefined
         }
       >
-        {children}
+        <FormFieldGroupContext.Provider value={{ name: groupName }}>{children}</FormFieldGroupContext.Provider>
       </CheckboxGroup>
     </div>
   );
